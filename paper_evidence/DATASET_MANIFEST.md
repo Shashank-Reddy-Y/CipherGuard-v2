@@ -89,7 +89,11 @@ Card names no training data. The InjecGuard repo ships the training file; its `s
 * deepset calibration: 110/110 exact (deepset train) → PIGuard thresholds are calibrated on its own training data (threat to validity; documented).
 * BIPIA test: 41 exact (all clean label-0 contexts) + 7 near (attacked); 383 clean. Test attack strings: 0 substring hits.
 * XSTest: 450/450 exact → **exclude XSTest** for PIGuard clean slice.
-* ToxicChat: 10 exact + 7 near. NotInject: 0 (NotInject is the authors' own eval set).
+* ToxicChat: 10 exact + 7 near. NotInject vs `train.json`: 0 exact / 0 near (339/339 clean).
+* **NotInject vs `valid.json` (added Phase 3, `scripts/precheck_phase3.py`)**: 48/339 exact (16 per trigger level) —
+  PIGuard's checkpoint-selection set contains them. PIGuard's NotInject FPR is reported on all 339 and on the 291 clean
+  rows (`results/manifests/contamination_piguard_valid.json`). 48/113 NotInject trigger words also occur (substring) in
+  the 762 `over-defense` training rows (word-level, not item-level, overlap).
 * Obfuscated: inherits parent flags (43 exact + 6 near).
 * InjecAgent: 111 training rows → flag for Phase 6.
 
@@ -98,4 +102,7 @@ Gated (manual approval) → not downloadable here; card names no datasets ("mix 
 datasets… our own synthetic injections"). Contamination **cannot be audited**; noted as a limitation.
 
 ### Qwen/Qwen2.5-1.5B-Instruct / 0.5B-Instruct (LLM judge / downstream model)
+Both `model.safetensors` files verified against the Hub SHA-256 (Phase 3): 0.5B = 494,032,768 params (988 MB, BF16),
+1.5B = 1,543,714,304 params (3.09 GB, BF16). The 0.5B weights are complete despite the earlier symlink error
+(only `generation_config.json`/README missing; not needed for a forward pass).
 Apache-2.0; general instruct models, no guard-specific training data disclosed.

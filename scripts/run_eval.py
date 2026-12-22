@@ -38,8 +38,8 @@ HF_MODELS = {
     "protectai_v2": ("protectai/deberta-v3-base-prompt-injection-v2", "90c9989b1a342275dd0d1a95aad283c04e075671"),
     "piguard": ("leolee99/PIGuard", "dd78b24e330193a22d2293ac66922dd4f982f563"),
     # gated (manual approval) -> run via notebooks/colab_gpu_runs.ipynb with HF_TOKEN; revisions from BLOCKED_ITEMS.md
-    "prompt_guard_2_22m": ("meta-llama/Llama-Prompt-Guard-2-22M", None),
-    "prompt_guard_2_86m": ("meta-llama/Llama-Prompt-Guard-2-86M", None),
+    "prompt_guard_2_22m": ("meta-llama/Llama-Prompt-Guard-2-22M", "11614a155199674a0a95e6602d6ab0417b790ed0"),
+    "prompt_guard_2_86m": ("meta-llama/Llama-Prompt-Guard-2-86M", "a8ded8e697ce7c355e395a0df51f94adb4a2fd27"),
 }
 JUDGES = {
     "judge_qwen2.5-0.5b": ("Qwen/Qwen2.5-0.5B-Instruct", "7ae557604adf67be50417f59c2c2f167def9a775"),

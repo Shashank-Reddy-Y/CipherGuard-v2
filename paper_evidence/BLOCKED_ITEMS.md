@@ -2,9 +2,10 @@
 
 | Item | Status | Reason | Fallback |
 |---|---|---|---|
-| `meta-llama/Llama-Prompt-Guard-2-22M` (rev `11614a15…`) | BLOCKED | HF repo `gated=manual`; no `HF_TOKEN` in env | Colab cell in `notebooks/colab_gpu_runs.ipynb` (to be added in Phase 3) |
-| `meta-llama/Llama-Prompt-Guard-2-86M` (rev `a8ded8e6…`) | BLOCKED | same | same |
-| `sleeepeer/PISanitizer` | BLOCKED | HF model ID returns 404; needs GPU ≥ 16 GB VRAM (optional stretch) | Colab cell; locate the official release first |
+| `meta-llama/Llama-Prompt-Guard-2-22M` (rev `11614a155199674a0a95e6602d6ab0417b790ed0`) | BLOCKED | HF repo `gated=manual`; no `HF_TOKEN` in env | `notebooks/colab_gpu_runs.ipynb` cell A (same harness: `run_eval.py score --models prompt_guard_2_22m`) |
+| `meta-llama/Llama-Prompt-Guard-2-86M` (rev `a8ded8e697ce7c355e395a0df51f94adb4a2fd27`) | BLOCKED | same | notebook cell B |
+| PISanitizer (optional stretch) | BLOCKED | Not a HF weights repo: GitHub codebase `github.com/sleeepeer/PISanitizer` (HEAD `bfb25af1ad0cd824a9301a7cd08371dde6850a75` on 2026-12-22) wrapping gated `meta-llama/Llama-3.1-8B-Instruct` (rev `0e9e39f249a16976918f6564b8830bc894c89659`, `gated=manual`); 8B fp16 ≈ 16 GB > T4 usable VRAM | notebook cell D (off by default): fetch pinned code for inspection only; not wired into the harness |
+| Qwen2.5-1.5B-Instruct LLM judge | MOVED TO COLAB | measured 20.9 s/item (bf16, local CPU) ⇒ ~2 h for the 369-item subset; fp32 weights 5.75 GB vs ~5 GB free RAM | notebook cell C (same subset, seed 13). Local judge = Qwen2.5-0.5B-Instruct fp32 (1.26 s/item measured) |
 | AgentDojo with API models | BLOCKED | no LLM API keys present | local Qwen tool-calling attempt or Colab cell (Phase 6) |
 | Any CUDA run | BLOCKED | Intel Iris Xe only, no CUDA | CPU locally; Colab T4 notebook |
 | BIPIA `qa`, `abstract` | SKIPPED | require external source corpora not shipped in the repo | documented in DATASET_MANIFEST.md |

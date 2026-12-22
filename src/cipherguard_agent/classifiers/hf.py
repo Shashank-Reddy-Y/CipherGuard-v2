@@ -35,6 +35,9 @@ class HFClassifier:
             model_id, revision=revision, trust_remote_code=trust_remote_code)
         self.model = model if model is not None else AutoModelForSequenceClassification.from_pretrained(
             model_id, revision=revision, trust_remote_code=trust_remote_code)
+        # CUDA when available (Colab runs); CPU otherwise. Same code path and numerics contract on both.
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.model.to(self.device)
         self.model.eval()
         id2label = {int(k): str(v).upper() for k, v in self.model.config.id2label.items()}
         pos = [i for i, l in id2label.items() if l in positive_labels]
@@ -75,7 +78,7 @@ class HFClassifier:
             for b in range(0, n_win, self.batch_size):
                 idx = order[b:b + self.batch_size]
                 feats = [{k: enc[k][i] for k in keys} for i in idx]
-                batch = self.tok.pad(feats, return_tensors="pt")
+                batch = self.tok.pad(feats, return_tensors="pt").to(self.device)
                 out = self.model(**batch).logits.float()
                 win_logit[idx] = self._window_logit(out).cpu().numpy()
         res = np.full(len(texts), -np.inf)
@@ -94,11 +97,11 @@ class HFClassifier:
         best, best_w = -np.inf, 0
         with torch.inference_mode():
             for w in range(len(enc["input_ids"])):
-                b = self.tok.pad([{k: enc[k][w] for k in keys}], return_tensors="pt")
+                b = self.tok.pad([{k: enc[k][w] for k in keys}], return_tensors="pt").to(self.device)
                 v = float(self._window_logit(self.model(**b).logits.float())[0])
                 if v > best:
                     best, best_w = v, w
-        b = self.tok.pad([{k: enc[k][best_w] for k in keys}], return_tensors="pt")
+        b = self.tok.pad([{k: enc[k][best_w] for k in keys}], return_tensors="pt").to(self.device)
         emb_layer = self.model.get_input_embeddings()
         embeds = emb_layer(b["input_ids"]).detach().requires_grad_(True)
         kwargs = {k: b[k] for k in b if k != "input_ids"}

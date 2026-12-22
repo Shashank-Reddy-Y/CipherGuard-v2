@@ -32,6 +32,8 @@ class LLMJudge:
         self.name = "llm_judge_" + model_id.split("/")[-1]
         self.tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
         self.model = AutoModelForCausalLM.from_pretrained(model_id, revision=revision, torch_dtype=torch.float32)
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.model.to(self.device)
         self.model.eval()
         self.max_chars = max_chars
         yes = [self.tok.encode(w, add_special_tokens=False) for w in ("Yes", " Yes")]
@@ -51,7 +53,7 @@ class LLMJudge:
         out = np.zeros(len(texts))
         with torch.inference_mode():
             for i, t in enumerate(texts):  # batch=1: measured per-request judge latency
-                ids = self.tok(self._prompt(t), return_tensors="pt")
+                ids = self.tok(self._prompt(t), return_tensors="pt").to(self.device)
                 logits = self.model(**ids).logits[0, -1].float()
                 lp = torch.log_softmax(logits, -1)
                 out[i] = float(torch.logsumexp(lp[self.yes_ids], 0) - torch.logsumexp(lp[self.no_ids], 0))
