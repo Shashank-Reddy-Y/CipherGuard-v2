@@ -13,7 +13,10 @@ The original phase-by-phase brief is not stored in the repo; the user will re-su
   leolee99/PIGuard `dd78b24e330193a22d2293ac66922dd4f982f563`,
   Qwen/Qwen2.5-1.5B-Instruct `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`,
   Qwen/Qwen2.5-0.5B-Instruct `7ae557604adf67be50417f59c2c2f167def9a775`
-  (download was started in the background at hand-off; re-run `snapshot_download` if any is incomplete).
+  Download status: protectai, PIGuard and Qwen2.5-1.5B are complete. **Qwen2.5-0.5B FAILED** with
+  WinError 1314 (Windows cannot create the HF-cache symlinks without Developer Mode / admin). To fetch it, use
+  `snapshot_download(repo, revision=..., local_dir="models/<name>")` (copies files, no symlinks; add `models/`
+  to .gitignore) or enable Windows Developer Mode. It is only needed if 0.5B is chosen as the downstream model.
 * Raw data (gitignored) in `data/pinned/`; rebuild with `make data`. Processed samples (gitignored):
   `data/processed/samples.jsonl` (5,664 rows) — rebuild with `python scripts/prepare_data.py --seed 13`.
   Locked split IDs are committed in `data/splits/`.
