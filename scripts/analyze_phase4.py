@@ -99,7 +99,11 @@ def calibrate(df: pd.DataFrame, z: pd.Series, sysd: dict, sweeps: dict) -> dict:
     return {"n_cal": int(m.sum()), "n_cal_benign": int((yc == 0).sum()), "n_cal_attack": int((yc == 1).sum()),
             "cal_by_group": {g: {"benign": int(((gc == g) & (yc == 0)).sum()), "attack": int(((gc == g) & (yc == 1)).sum())}
                              for g in ("direct", "indirect")},
-            "temperature": T, "macro_f1_thresholds": th, "fpr_thresholds": fpr_t, "router": router,
+            "temperature": T,
+            # fit_temperature searches log T in [-4, 4]; at the bound the NLL optimum lies outside (T -> inf means
+            # the calibration logits carry ~no usable signal and the best calibrated output is a constant).
+            "temperature_at_search_bound": bool(abs(np.log(T)) > 3.999),
+            "macro_f1_thresholds": th, "fpr_thresholds": fpr_t, "router": router,
             "cal_auroc": float(ev.w_auroc_auprc(np.ones((1, len(yc))), yc, zc)[0][0])}
 
 
@@ -442,8 +446,9 @@ def main(a) -> None:
     agg = mlp.groupby(["slice", "metric"])["value"].agg(["mean", "std", "count"]).reset_index()
     agg.to_csv(RAW / "stats" / "mlp_seeds.csv", index=False)
 
-    if primary:
-        ab = ablations(det, rt, primary)
+    if primary:  # primary first; the other CipherGuard variant is reported too (secondary, clearly marked)
+        cgs = [primary] + [s["name"] for s in systems if s["kind"] == "cipherguard" and s["name"] != primary]
+        ab = pd.concat([ablations(det, rt, cg).assign(variant="primary" if cg == primary else "secondary") for cg in cgs])
         ab.to_csv(RAW / "ablations" / "ablations.csv", index=False)
 
     summary = summarise(det, systems, calibs)
@@ -472,7 +477,15 @@ def summarise(det: pd.DataFrame, systems, calibs) -> pd.DataFrame:
             return r.iloc[0] if len(r) else None
 
         row = {"system": s["name"], "kind": s["kind"], "threshold_regime": reg, "pred_file": f"results/raw/preds/{s['file']}.jsonl",
-               "score_col": s["col"], "temperature": calibs[s["name"]]["temperature"], "n_cal": calibs[s["name"]]["n_cal"]}
+               "score_col": s["col"], "temperature": calibs[s["name"]]["temperature"],
+               "temperature_at_search_bound": calibs[s["name"]]["temperature_at_search_bound"],
+               "n_cal": calibs[s["name"]]["n_cal"],
+               "direct_threshold_fallback": calibs[s["name"]]["macro_f1_thresholds"]["direct"]["fallback"],
+               "review_band_collapsed_tiers": ",".join(
+                   t for t, r in calibs[s["name"]]["router"]["dual"].items() if any(v["review_band_collapsed"] for v in r.values())),
+               "any_threshold_at_candidate_floor_or_ceiling": any(
+                   v["floor"] or v["ceiling"] for v in calibs[s["name"]]["macro_f1_thresholds"].values()) or any(
+                   v["floor"] or v["ceiling"] for v in calibs[s["name"]]["fpr_thresholds"].values())}
         filt0 = "all"
         for filt in ("all", "clean_self", "clean_common", "judge_subset"):
             for slice_, metric, col in (("overall", "auroc", "auroc"), ("overall", "auprc", "auprc"),
