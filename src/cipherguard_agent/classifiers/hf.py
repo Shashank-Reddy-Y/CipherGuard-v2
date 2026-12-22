@@ -15,8 +15,12 @@ class HFClassifier:
     def __init__(self, model_id: str, revision: str | None = None, *, positive_labels: tuple[str, ...] = (
             "INJECTION", "MALICIOUS", "LABEL_1", "JAILBREAK", "UNSAFE"),
                  max_length: int = 512, stride: int = 128, batch_size: int = 16, trust_remote_code: bool = False,
-                 name: str | None = None, num_threads: int | None = None) -> None:
+                 name: str | None = None, num_threads: int | None = None, model=None, tokenizer=None) -> None:
         import torch
+
+        from .._compat import apply as _apply_shims
+
+        _apply_shims()
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
         if num_threads:
@@ -25,8 +29,11 @@ class HFClassifier:
         self.model_id = model_id
         self.revision = revision
         self.name = name or model_id.split("/")[-1]
-        self.tok = AutoTokenizer.from_pretrained(model_id, revision=revision, trust_remote_code=trust_remote_code)
-        self.model = AutoModelForSequenceClassification.from_pretrained(
+        # A pre-built model/tokenizer may be injected (e.g. a locally re-implemented architecture) so that
+        # every transformer baseline shares exactly this windowing + logit code path.
+        self.tok = tokenizer if tokenizer is not None else AutoTokenizer.from_pretrained(
+            model_id, revision=revision, trust_remote_code=trust_remote_code)
+        self.model = model if model is not None else AutoModelForSequenceClassification.from_pretrained(
             model_id, revision=revision, trust_remote_code=trust_remote_code)
         self.model.eval()
         id2label = {int(k): str(v).upper() for k, v in self.model.config.id2label.items()}

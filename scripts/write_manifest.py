@@ -54,7 +54,12 @@ def write(tag: str, seed: int | None = None, cmd: str | None = None, extra: dict
     out = ROOT / "results" / "manifests" / f"{tag}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     freeze = subprocess.check_output([sys.executable, "-m", "pip", "freeze"], text=True).splitlines()
+    try:  # which paths made the tree dirty (so a "-dirty" SHA stays auditable)
+        porcelain = subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"], text=True).splitlines()
+    except Exception:  # noqa: BLE001
+        porcelain = None
     doc = {"tag": tag, "utc": datetime.now(timezone.utc).isoformat(), "git_sha": git_sha(),
+           "git_status_porcelain": porcelain,
            "python": sys.version, "executable": sys.executable, "hardware": hardware(), "seed": seed,
            "command": cmd or " ".join(sys.argv), "pip_freeze": freeze, **(extra or {})}
     out.write_text(json.dumps(doc, indent=1), encoding="utf-8")

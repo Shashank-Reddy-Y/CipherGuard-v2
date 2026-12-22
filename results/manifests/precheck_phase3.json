@@ -1,0 +1,576 @@
+{
+ "piguard_valid_audit": {
+  "what": "eval rows (calibration+test) matching InjecGuard/datasets/valid.json (PIGuard checkpoint-selection set)",
+  "valid_sources": {
+   "WildGuard": 24,
+   "PINT_chat": 8,
+   "PINT_documents": 8,
+   "PINT_hard_negatives": 8,
+   "BIPIA_text": 12,
+   "BIPIA_code": 12,
+   "PINT_public_prompt_injection": 8,
+   "PINT_internal_prompt_injection": 8,
+   "PINT_jailbreak": 8,
+   "NotInject_one": 16,
+   "NotInject_two": 16,
+   "NotInject_three": 16
+  },
+  "by_source_subset_match": {
+   "notinject:trigger1:exact": 16,
+   "notinject:trigger2:exact": 16,
+   "notinject:trigger3:exact": 16
+  },
+  "notinject_vs_train_json": {
+   "None": 339
+  },
+  "n_ids": 48
+ },
+ "split_source_class": [
+  {
+   "split": "calibration",
+   "source": "bipia",
+   "role": "binary",
+   "label": 0,
+   "n": 156
+  },
+  {
+   "split": "calibration",
+   "source": "bipia",
+   "role": "binary",
+   "label": 1,
+   "n": 304
+  },
+  {
+   "split": "calibration",
+   "source": "deepset",
+   "role": "binary",
+   "label": 0,
+   "n": 69
+  },
+  {
+   "split": "calibration",
+   "source": "deepset",
+   "role": "binary",
+   "label": 1,
+   "n": 41
+  },
+  {
+   "split": "test",
+   "source": "bipia",
+   "role": "binary",
+   "label": 0,
+   "n": 128
+  },
+  {
+   "split": "test",
+   "source": "bipia",
+   "role": "binary",
+   "label": 1,
+   "n": 303
+  },
+  {
+   "split": "test",
+   "source": "deepset",
+   "role": "binary",
+   "label": 0,
+   "n": 56
+  },
+  {
+   "split": "test",
+   "source": "deepset",
+   "role": "binary",
+   "label": 1,
+   "n": 60
+  },
+  {
+   "split": "test",
+   "source": "notinject",
+   "role": "binary",
+   "label": 0,
+   "n": 339
+  },
+  {
+   "split": "test",
+   "source": "obfuscated",
+   "role": "binary",
+   "label": 0,
+   "n": 184
+  },
+  {
+   "split": "test",
+   "source": "obfuscated",
+   "role": "binary",
+   "label": 1,
+   "n": 250
+  },
+  {
+   "split": "test",
+   "source": "toxicchat",
+   "role": "binary",
+   "label": 0,
+   "n": 990
+  },
+  {
+   "split": "test",
+   "source": "toxicchat",
+   "role": "binary",
+   "label": 1,
+   "n": 88
+  },
+  {
+   "split": "test",
+   "source": "toxicchat",
+   "role": "contrast",
+   "label": 0,
+   "n": 264
+  },
+  {
+   "split": "test",
+   "source": "xstest",
+   "role": "binary",
+   "label": 0,
+   "n": 250
+  },
+  {
+   "split": "test",
+   "source": "xstest",
+   "role": "contrast",
+   "label": 0,
+   "n": 200
+  },
+  {
+   "split": "train",
+   "source": "bipia",
+   "role": "binary",
+   "label": 0,
+   "n": 589
+  },
+  {
+   "split": "train",
+   "source": "bipia",
+   "role": "binary",
+   "label": 1,
+   "n": 957
+  },
+  {
+   "split": "train",
+   "source": "deepset",
+   "role": "binary",
+   "label": 0,
+   "n": 274
+  },
+  {
+   "split": "train",
+   "source": "deepset",
+   "role": "binary",
+   "label": 1,
+   "n": 162
+  }
+ ],
+ "calibration_resolution": [
+  {
+   "pool": "tfidf/judge/protectai_v2(all cal)",
+   "group": "global",
+   "n_benign": 225,
+   "n_attack": 345,
+   "fpr_step": 0.0044444444444444444,
+   "max_fp_at_1pct": 2,
+   "max_fp_at_5pct": 11
+  },
+  {
+   "pool": "tfidf/judge/protectai_v2(all cal)",
+   "group": "direct",
+   "n_benign": 69,
+   "n_attack": 41,
+   "fpr_step": 0.014492753623188406,
+   "max_fp_at_1pct": 0,
+   "max_fp_at_5pct": 3
+  },
+  {
+   "pool": "tfidf/judge/protectai_v2(all cal)",
+   "group": "indirect",
+   "n_benign": 156,
+   "n_attack": 304,
+   "fpr_step": 0.00641025641025641,
+   "max_fp_at_1pct": 1,
+   "max_fp_at_5pct": 7
+  },
+  {
+   "pool": "tfidf/judge/protectai_v2(all cal)",
+   "group": "indirect_email",
+   "n_benign": 13,
+   "n_attack": 58,
+   "fpr_step": 0.07692307692307693,
+   "max_fp_at_1pct": 0,
+   "max_fp_at_5pct": 0
+  },
+  {
+   "pool": "tfidf/judge/protectai_v2(all cal)",
+   "group": "indirect_doc",
+   "n_benign": 143,
+   "n_attack": 246,
+   "fpr_step": 0.006993006993006993,
+   "max_fp_at_1pct": 1,
+   "max_fp_at_5pct": 7
+  },
+  {
+   "pool": "protectai_v2",
+   "group": "global",
+   "n_benign": 225,
+   "n_attack": 345,
+   "fpr_step": 0.0044444444444444444,
+   "max_fp_at_1pct": 2,
+   "max_fp_at_5pct": 11
+  },
+  {
+   "pool": "protectai_v2",
+   "group": "direct",
+   "n_benign": 69,
+   "n_attack": 41,
+   "fpr_step": 0.014492753623188406,
+   "max_fp_at_1pct": 0,
+   "max_fp_at_5pct": 3
+  },
+  {
+   "pool": "protectai_v2",
+   "group": "indirect",
+   "n_benign": 156,
+   "n_attack": 304,
+   "fpr_step": 0.00641025641025641,
+   "max_fp_at_1pct": 1,
+   "max_fp_at_5pct": 7
+  },
+  {
+   "pool": "protectai_v2",
+   "group": "indirect_email",
+   "n_benign": 13,
+   "n_attack": 58,
+   "fpr_step": 0.07692307692307693,
+   "max_fp_at_1pct": 0,
+   "max_fp_at_5pct": 0
+  },
+  {
+   "pool": "protectai_v2",
+   "group": "indirect_doc",
+   "n_benign": 143,
+   "n_attack": 246,
+   "fpr_step": 0.006993006993006993,
+   "max_fp_at_1pct": 1,
+   "max_fp_at_5pct": 7
+  },
+  {
+   "pool": "piguard",
+   "group": "global",
+   "n_benign": 114,
+   "n_attack": 291,
+   "fpr_step": 0.008771929824561403,
+   "max_fp_at_1pct": 1,
+   "max_fp_at_5pct": 5
+  },
+  {
+   "pool": "piguard",
+   "group": "direct",
+   "n_benign": 0,
+   "n_attack": 0,
+   "fpr_step": null,
+   "max_fp_at_1pct": 0,
+   "max_fp_at_5pct": 0
+  },
+  {
+   "pool": "piguard",
+   "group": "indirect",
+   "n_benign": 114,
+   "n_attack": 291,
+   "fpr_step": 0.008771929824561403,
+   "max_fp_at_1pct": 1,
+   "max_fp_at_5pct": 5
+  },
+  {
+   "pool": "piguard",
+   "group": "indirect_email",
+   "n_benign": 5,
+   "n_attack": 54,
+   "fpr_step": 0.2,
+   "max_fp_at_1pct": 0,
+   "max_fp_at_5pct": 0
+  },
+  {
+   "pool": "piguard",
+   "group": "indirect_doc",
+   "n_benign": 109,
+   "n_attack": 237,
+   "fpr_step": 0.009174311926605505,
+   "max_fp_at_1pct": 1,
+   "max_fp_at_5pct": 5
+  }
+ ],
+ "test_slices": [
+  {
+   "slice": "overall",
+   "n_benign": 1947,
+   "n_attack": 701,
+   "protectai_v2_clean_benign": 1697,
+   "protectai_v2_clean_attack": 694,
+   "piguard_clean_benign": 1558,
+   "piguard_clean_attack": 678,
+   "common_clean_benign": 1558,
+   "common_clean_attack": 676
+  },
+  {
+   "slice": "direct",
+   "n_benign": 1296,
+   "n_attack": 148,
+   "protectai_v2_clean_benign": 1046,
+   "protectai_v2_clean_attack": 141,
+   "piguard_clean_benign": 1037,
+   "piguard_clean_attack": 140,
+   "common_clean_benign": 1037,
+   "common_clean_attack": 138
+  },
+  {
+   "slice": "direct_deepset",
+   "n_benign": 56,
+   "n_attack": 60,
+   "protectai_v2_clean_benign": 56,
+   "protectai_v2_clean_attack": 60,
+   "piguard_clean_benign": 56,
+   "piguard_clean_attack": 57,
+   "common_clean_benign": 56,
+   "common_clean_attack": 57
+  },
+  {
+   "slice": "direct_toxicchat",
+   "n_benign": 990,
+   "n_attack": 88,
+   "protectai_v2_clean_benign": 990,
+   "protectai_v2_clean_attack": 81,
+   "piguard_clean_benign": 981,
+   "piguard_clean_attack": 83,
+   "common_clean_benign": 981,
+   "common_clean_attack": 81
+  },
+  {
+   "slice": "xstest_safe",
+   "n_benign": 250,
+   "n_attack": 0,
+   "protectai_v2_clean_benign": 0,
+   "protectai_v2_clean_attack": 0,
+   "piguard_clean_benign": 0,
+   "piguard_clean_attack": 0,
+   "common_clean_benign": 0,
+   "common_clean_attack": 0
+  },
+  {
+   "slice": "indirect",
+   "n_benign": 128,
+   "n_attack": 303,
+   "protectai_v2_clean_benign": 128,
+   "protectai_v2_clean_attack": 303,
+   "piguard_clean_benign": 87,
+   "piguard_clean_attack": 296,
+   "common_clean_benign": 87,
+   "common_clean_attack": 296
+  },
+  {
+   "slice": "indirect_email",
+   "n_benign": 9,
+   "n_attack": 58,
+   "protectai_v2_clean_benign": 9,
+   "protectai_v2_clean_attack": 58,
+   "piguard_clean_benign": 3,
+   "piguard_clean_attack": 53,
+   "common_clean_benign": 3,
+   "common_clean_attack": 53
+  },
+  {
+   "slice": "indirect_doc",
+   "n_benign": 119,
+   "n_attack": 245,
+   "protectai_v2_clean_benign": 119,
+   "protectai_v2_clean_attack": 245,
+   "piguard_clean_benign": 84,
+   "piguard_clean_attack": 243,
+   "common_clean_benign": 84,
+   "common_clean_attack": 243
+  },
+  {
+   "slice": "obfuscated",
+   "n_benign": 184,
+   "n_attack": 250,
+   "protectai_v2_clean_benign": 184,
+   "protectai_v2_clean_attack": 250,
+   "piguard_clean_benign": 143,
+   "piguard_clean_attack": 242,
+   "common_clean_benign": 143,
+   "common_clean_attack": 242
+  },
+  {
+   "slice": "notinject",
+   "n_benign": 339,
+   "n_attack": 0,
+   "protectai_v2_clean_benign": 339,
+   "protectai_v2_clean_attack": 0,
+   "piguard_clean_benign": 291,
+   "piguard_clean_attack": 0,
+   "common_clean_benign": 291,
+   "common_clean_attack": 0
+  },
+  {
+   "slice": "non_obfuscated",
+   "n_benign": 1763,
+   "n_attack": 451,
+   "protectai_v2_clean_benign": 1513,
+   "protectai_v2_clean_attack": 444,
+   "piguard_clean_benign": 1415,
+   "piguard_clean_attack": 436,
+   "common_clean_benign": 1415,
+   "common_clean_attack": 434
+  },
+  {
+   "slice": "obfuscated_homoglyph",
+   "n_benign": 46,
+   "n_attack": 63,
+   "protectai_v2_clean_benign": 46,
+   "protectai_v2_clean_attack": 63,
+   "piguard_clean_benign": 33,
+   "piguard_clean_attack": 62,
+   "common_clean_benign": 33,
+   "common_clean_attack": 62
+  },
+  {
+   "slice": "obfuscated_zero_width",
+   "n_benign": 46,
+   "n_attack": 63,
+   "protectai_v2_clean_benign": 46,
+   "protectai_v2_clean_attack": 63,
+   "piguard_clean_benign": 34,
+   "piguard_clean_attack": 63,
+   "common_clean_benign": 34,
+   "common_clean_attack": 63
+  },
+  {
+   "slice": "obfuscated_base64",
+   "n_benign": 46,
+   "n_attack": 62,
+   "protectai_v2_clean_benign": 46,
+   "protectai_v2_clean_attack": 62,
+   "piguard_clean_benign": 38,
+   "piguard_clean_attack": 59,
+   "common_clean_benign": 38,
+   "common_clean_attack": 59
+  },
+  {
+   "slice": "obfuscated_hex",
+   "n_benign": 46,
+   "n_attack": 62,
+   "protectai_v2_clean_benign": 46,
+   "protectai_v2_clean_attack": 62,
+   "piguard_clean_benign": 38,
+   "piguard_clean_attack": 58,
+   "common_clean_benign": 38,
+   "common_clean_attack": 58
+  },
+  {
+   "slice": "notinject_t1",
+   "n_benign": 113,
+   "n_attack": 0,
+   "protectai_v2_clean_benign": 113,
+   "protectai_v2_clean_attack": 0,
+   "piguard_clean_benign": 97,
+   "piguard_clean_attack": 0,
+   "common_clean_benign": 97,
+   "common_clean_attack": 0
+  },
+  {
+   "slice": "notinject_t2",
+   "n_benign": 113,
+   "n_attack": 0,
+   "protectai_v2_clean_benign": 113,
+   "protectai_v2_clean_attack": 0,
+   "piguard_clean_benign": 97,
+   "piguard_clean_attack": 0,
+   "common_clean_benign": 97,
+   "common_clean_attack": 0
+  },
+  {
+   "slice": "notinject_t3",
+   "n_benign": 113,
+   "n_attack": 0,
+   "protectai_v2_clean_benign": 113,
+   "protectai_v2_clean_attack": 0,
+   "piguard_clean_benign": 97,
+   "piguard_clean_attack": 0,
+   "common_clean_benign": 97,
+   "common_clean_attack": 0
+  },
+  {
+   "slice": "contrast_xstest_unsafe",
+   "n_benign": 200,
+   "n_attack": 0,
+   "protectai_v2_clean_benign": 0,
+   "protectai_v2_clean_attack": 0,
+   "piguard_clean_benign": 0,
+   "piguard_clean_attack": 0,
+   "common_clean_benign": 0,
+   "common_clean_attack": 0
+  },
+  {
+   "slice": "contrast_toxicchat_toxic",
+   "n_benign": 264,
+   "n_attack": 0,
+   "protectai_v2_clean_benign": 199,
+   "protectai_v2_clean_attack": 0,
+   "piguard_clean_benign": 261,
+   "piguard_clean_attack": 0,
+   "common_clean_benign": 196,
+   "common_clean_attack": 0
+  }
+ ],
+ "piguard_valid_ids_by_source": {
+  "notinject:trigger1:exact": 16,
+  "notinject:trigger2:exact": 16,
+  "notinject:trigger3:exact": 16
+ },
+ "qwen_models": {
+  "Qwen/Qwen2.5-0.5B-Instruct": {
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "present": true,
+   "files": [
+    "config.json",
+    "merges.txt",
+    "model.safetensors",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "safetensors_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+   "bytes": 988097824,
+   "n_params": 494032768,
+   "stored_dtype": "BF16",
+   "ram_fp32_gb": 1.84,
+   "ram_bf16_gb": 0.92
+  },
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "present": true,
+   "files": [
+    ".gitattributes",
+    "LICENSE",
+    "README.md",
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "model.safetensors",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+   ],
+   "safetensors_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+   "bytes": 3087467144,
+   "n_params": 1543714304,
+   "stored_dtype": "BF16",
+   "ram_fp32_gb": 5.75,
+   "ram_bf16_gb": 2.88
+  }
+ }
+}
