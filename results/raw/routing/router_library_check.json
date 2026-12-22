@@ -1,0 +1,16 @@
+{
+ "cipherguard[piguard]": {
+  "policy_file": "configs\\policy_calibrated_cipherguard_piguard.json",
+  "n_checked": 9336,
+  "mismatches": 0,
+  "examples": [],
+  "saturated_prob_thresholds": []
+ },
+ "cipherguard[protectai_v2]": {
+  "policy_file": "configs\\policy_calibrated_cipherguard_protectai_v2.json",
+  "n_checked": 9336,
+  "mismatches": 0,
+  "examples": [],
+  "saturated_prob_thresholds": []
+ }
+}

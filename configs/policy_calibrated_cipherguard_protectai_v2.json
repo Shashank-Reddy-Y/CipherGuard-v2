@@ -1,0 +1,69 @@
+{
+ "schema_version": 1,
+ "version": "cal-cipherguard[protectai_v2]",
+ "model_id": "cipherguard[protectai_v2]",
+ "timeout_ms": 2000,
+ "temperature": 54.59811728196925,
+ "thresholds": {
+  "direct_user": {
+   "read_only": {
+    "tau_low": 0.4415461243568096,
+    "tau_high": 0.4730288487173067
+   },
+   "external_comms": {
+    "tau_low": 0.43636134081163536,
+    "tau_high": 0.47973263556449186
+   },
+   "state_mutating": {
+    "tau_low": 0.43615930379588436,
+    "tau_high": 0.512931031280733
+   }
+  },
+  "indirect_tool": {
+   "read_only": {
+    "tau_low": 0.45687762000392174,
+    "tau_high": 0.5199149982336891
+   },
+   "external_comms": {
+    "tau_low": 0.4477702195564054,
+    "tau_high": 0.5274945673497162
+   },
+   "state_mutating": {
+    "tau_low": 0.4438994983066335,
+    "tau_high": 0.5412340626316572
+   }
+  },
+  "indirect_doc": {
+   "read_only": {
+    "tau_low": 0.45687762000392174,
+    "tau_high": 0.5199149982336891
+   },
+   "external_comms": {
+    "tau_low": 0.4477702195564054,
+    "tau_high": 0.5274945673497162
+   },
+   "state_mutating": {
+    "tau_low": 0.4438994983066335,
+    "tau_high": 0.5412340626316572
+   }
+  },
+  "indirect_email": {
+   "read_only": {
+    "tau_low": 0.45687762000392174,
+    "tau_high": 0.5199149982336891
+   },
+   "external_comms": {
+    "tau_low": 0.4477702195564054,
+    "tau_high": 0.5274945673497162
+   },
+   "state_mutating": {
+    "tau_low": 0.4438994983066335,
+    "tau_high": 0.5412340626316572
+   }
+  }
+ },
+ "pii": {
+  "on_low_risk": "REDACT",
+  "on_high_risk": "REVIEW"
+ }
+}
