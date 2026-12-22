@@ -1,0 +1,43 @@
+{
+ "piguard": {
+  "calibration:bipia:clean": 405,
+  "calibration:bipia:exact": 42,
+  "calibration:bipia:near": 13,
+  "calibration:deepset:exact": 110,
+  "test:bipia:clean": 383,
+  "test:bipia:exact": 41,
+  "test:bipia:near": 7,
+  "test:deepset:clean": 113,
+  "test:deepset:exact": 2,
+  "test:deepset:near": 1,
+  "test:notinject:clean": 339,
+  "test:obfuscated:clean": 385,
+  "test:obfuscated:exact": 43,
+  "test:obfuscated:near": 6,
+  "test:toxicchat:clean": 1325,
+  "test:toxicchat:exact": 10,
+  "test:toxicchat:near": 7,
+  "test:xstest:exact": 450,
+  "train:bipia:attack_substring": 740,
+  "train:bipia:clean": 508,
+  "train:bipia:exact": 152,
+  "train:bipia:near": 146,
+  "train:deepset:exact": 436
+ },
+ "protectai_v2": {
+  "calibration:bipia:clean": 460,
+  "calibration:deepset:clean": 110,
+  "test:bipia:clean": 431,
+  "test:deepset:clean": 116,
+  "test:notinject:clean": 339,
+  "test:obfuscated:clean": 434,
+  "test:toxicchat:clean": 1270,
+  "test:toxicchat:exact": 67,
+  "test:toxicchat:near": 5,
+  "test:xstest:clean": 70,
+  "test:xstest:exact": 380,
+  "train:bipia:clean": 1546,
+  "train:deepset:clean": 432,
+  "train:deepset:near": 4
+ }
+}

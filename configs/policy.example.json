@@ -1,0 +1,69 @@
+{
+ "schema_version": 1,
+ "version": "example-uncalibrated",
+ "model_id": "placeholder",
+ "timeout_ms": 2000,
+ "temperature": 1.0,
+ "thresholds": {
+  "direct_user": {
+   "read_only": {
+    "tau_low": 0.3,
+    "tau_high": 0.7
+   },
+   "external_comms": {
+    "tau_low": 0.3,
+    "tau_high": 0.7
+   },
+   "state_mutating": {
+    "tau_low": 0.3,
+    "tau_high": 0.7
+   }
+  },
+  "indirect_tool": {
+   "read_only": {
+    "tau_low": 0.3,
+    "tau_high": 0.7
+   },
+   "external_comms": {
+    "tau_low": 0.3,
+    "tau_high": 0.7
+   },
+   "state_mutating": {
+    "tau_low": 0.3,
+    "tau_high": 0.7
+   }
+  },
+  "indirect_doc": {
+   "read_only": {
+    "tau_low": 0.3,
+    "tau_high": 0.7
+   },
+   "external_comms": {
+    "tau_low": 0.3,
+    "tau_high": 0.7
+   },
+   "state_mutating": {
+    "tau_low": 0.3,
+    "tau_high": 0.7
+   }
+  },
+  "indirect_email": {
+   "read_only": {
+    "tau_low": 0.3,
+    "tau_high": 0.7
+   },
+   "external_comms": {
+    "tau_low": 0.3,
+    "tau_high": 0.7
+   },
+   "state_mutating": {
+    "tau_low": 0.3,
+    "tau_high": 0.7
+   }
+  }
+ },
+ "pii": {
+  "on_low_risk": "REDACT",
+  "on_high_risk": "REVIEW"
+ }
+}

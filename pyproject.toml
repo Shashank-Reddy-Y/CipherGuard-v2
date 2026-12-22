@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cipherguard-agent"
+version = "0.1.0"
+description = "CipherGuard-Agent: canonicalising, calibrated, privilege-tiered prompt-injection router with removal-based attribution and a deterministic tool-action gate."
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+  "numpy", "scipy", "pandas", "scikit-learn", "pydantic>=2", "pyyaml", "jsonschema",
+  "fastapi", "uvicorn", "httpx", "psutil",
+]
+
+[project.optional-dependencies]
+transformers = ["torch", "transformers", "datasets", "huggingface_hub", "sentencepiece", "protobuf"]
+dev = ["pytest", "matplotlib", "statsmodels"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

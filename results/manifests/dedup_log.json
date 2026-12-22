@@ -1,0 +1,18 @@
+{
+ "exact_within_split": {
+  "train:bipia": 134,
+  "calibration:bipia": 13,
+  "test:bipia": 13,
+  "test:toxicchat": 20
+ },
+ "cross_split_exact": {
+  "train->calibration:bipia": 68,
+  "train->test:bipia": 75,
+  "calibration->test:bipia": 20
+ },
+ "cross_split_near": {
+  "train->calibration:bipia": 19,
+  "train->test:bipia": 18,
+  "calibration->test:bipia": 3
+ }
+}

@@ -1,0 +1,24 @@
+# environments
+CipherGuard/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+# raw pinned benchmarks (manifest is committed)
+data/pinned/*
+!data/pinned/MANIFEST.json
+!data/pinned/README.md
+data/processed/
+# model caches
+.hf_cache/
+hf_cache/
+# large raw prediction files are committed only if < 20MB (see REPRODUCIBILITY.md)
+results/raw/**/*.npy
+# latex build
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
