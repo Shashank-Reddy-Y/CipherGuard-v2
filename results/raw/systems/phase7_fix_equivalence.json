@@ -1,0 +1,8 @@
+{
+ "a": "C:\\Users\\shash\\AppData\\Local\\Temp\\src_a09af22\\src",
+ "b": "src",
+ "n_texts": 8838,
+ "n_mismatch": 0,
+ "mismatch_sha1": [],
+ "compared": "PII entities, extract_identifiers, extract_destinations(v2,url) and (v2.1,body), canonicalize v2/v2.1 scoring"
+}

@@ -1,0 +1,2160 @@
+{
+ "seed": 7,
+ "generated": "2026-12-23 16:21:09",
+ "tags": {
+  "prefix": {
+   "file": "results\\raw\\systems\\fuzz_prefix.jsonl",
+   "manifest": {
+    "tag": "prefix",
+    "utc": "2026-12-23T10:49:10.860105+00:00",
+    "git_sha": "bd1f1fb89d60d32dfdc1b10dfc52eb3e4b60fefa-dirty",
+    "git_status_porcelain": [
+     "?? results/manifests/phase7_fuzz_prefix.json",
+     "?? results/raw/systems/"
+    ],
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "executable": "C:\\Users\\shash\\Documents\\CipherGuard-v2\\CipherGuard\\Scripts\\python.exe",
+    "hardware": {
+     "machine": "AMD64",
+     "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+     "os": "Windows-10-10.0.26300-SP0",
+     "physical_cores": 10,
+     "logical_cores": 12,
+     "ram_gb": 15.68,
+     "cpu_name": "12th Gen Intel(R) Core(TM) i5-1235U",
+     "torch": "2.16.0+cpu",
+     "cuda_available": false,
+     "torch_threads": 10
+    },
+    "seed": 7,
+    "command": "scripts/run_gateway_fuzz.py --tag prefix --timeout 20 --skip-http",
+    "pip_freeze": [
+     "accelerate==1.16.0",
+     "aiohappyeyeballs==2.7.1",
+     "aiohttp==3.14.5",
+     "aiosignal==1.4.0",
+     "annotated-doc==0.0.7",
+     "annotated-types==0.8.0",
+     "anyio==4.16.0",
+     "attrs==26.1.0",
+     "blis==1.3.4",
+     "catalogue==2.0.10",
+     "certifi==2026.11.20",
+     "charset-normalizer==3.5.3",
+     "-e git+https://github.com/Shashank-Reddy-Y/CipherGuard-v2.git@bd1f1fb89d60d32dfdc1b10dfc52eb3e4b60fefa#egg=cipherguard_agent",
+     "click==8.5.1",
+     "cloudpathlib==0.26.0",
+     "cloudpickle==3.1.3",
+     "colorama==0.4.6",
+     "confection==1.3.4",
+     "contourpy==1.3.3",
+     "cycler==0.12.1",
+     "cymem==2.0.16",
+     "datasets==5.0.1",
+     "dill==0.4.1",
+     "en_core_web_lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl#sha256=293e9547a655b25499198ab15a525b05b9407a75f10255e405e8c3854329ab63",
+     "fastapi==0.168.4",
+     "filelock==4.6.1",
+     "fonttools==4.69.1",
+     "formulaic==1.2.2",
+     "frozenlist==1.8.0",
+     "fsspec==2026.6.0",
+     "h11==0.16.0",
+     "hf-xet==1.8.2",
+     "httpcore==1.0.9",
+     "httpcore2==2.18.1",
+     "httpx==0.29.0",
+     "httpx2==2.18.1",
+     "huggingface_hub==0.36.2",
+     "idna==3.22",
+     "iniconfig==2.3.1",
+     "interface_meta==2.0.1",
+     "Jinja2==3.1.6",
+     "joblib==1.6.0",
+     "jsonschema==4.26.0",
+     "jsonschema-specifications==2025.9.1",
+     "kiwisolver==1.5.1",
+     "markdown-it-py==4.4.0",
+     "MarkupSafe==3.0.3",
+     "matplotlib==3.11.2",
+     "mdurl==0.1.2",
+     "mpmath==1.3.0",
+     "multidict==7.3.0",
+     "multiprocess==0.70.19",
+     "murmurhash==1.0.16",
+     "narwhals==2.31.0",
+     "networkx==3.6.1",
+     "numpy==2.4.6",
+     "opentelemetry-api==1.46.2",
+     "packaging==26.4",
+     "pandas==3.1.2",
+     "patsy==1.0.3",
+     "phonenumbers==9.0.46",
+     "pillow==13.0.0",
+     "pluggy==1.7.0",
+     "preshed==3.0.13",
+     "presidio_analyzer==2.2.366",
+     "propcache==0.5.4",
+     "protobuf==7.37.1",
+     "psutil==7.2.2",
+     "pyarrow==27.0.0",
+     "pydantic==2.14.4",
+     "pydantic_core==2.50.5",
+     "Pygments==2.21.0",
+     "pyparsing==3.3.4",
+     "pypdf==7.4.2",
+     "pytest==9.2.0",
+     "python-dateutil==4.0.0",
+     "PyYAML==6.0.5",
+     "referencing==0.37.0",
+     "regex==2026.12.19",
+     "requests==2.34.2",
+     "requests-file==3.0.1",
+     "rich==15.0.0",
+     "rpds-py==2026.9.1",
+     "safetensors==0.8.0",
+     "scikit-learn==1.9.1",
+     "scipy==1.17.1",
+     "sentencepiece==0.2.3",
+     "shellingham==1.5.4",
+     "smart_open==10.0.5",
+     "spacy==3.8.21",
+     "spacy-legacy==3.0.12",
+     "spacy-loggers==1.0.5",
+     "srsly==2.5.6",
+     "starlette==1.11.2",
+     "statsmodels==0.15.0",
+     "sympy==1.14.0",
+     "thinc==10.0.0",
+     "threadpoolctl==3.8.0",
+     "tiktoken==0.14.0",
+     "tldextract==5.4.0",
+     "tokenizers==0.22.2",
+     "torch==2.16.0+cpu",
+     "tqdm==4.70.2",
+     "transformers==4.57.6",
+     "truststore==0.10.5",
+     "typer==0.29.5",
+     "typing-inspection==0.4.5",
+     "typing_extensions==4.16.0",
+     "tzdata==2026.6",
+     "urllib3==2.8.1",
+     "uvicorn==0.58.0",
+     "wasabi==1.1.3",
+     "weasel==1.1.0",
+     "wrapt==2.5.2",
+     "xxhash==4.1.0",
+     "yarl==1.25.1"
+    ],
+    "script": "scripts/run_gateway_fuzz.py",
+    "timeout_s": 20.0,
+    "wall_seconds": 618.1332926750183,
+    "http_server_model": null,
+    "note": "CPU only; per-case hard timeout via worker-process kill",
+    "src_under_test": "C:\\Users\\shash\\AppData\\Local\\Temp\\src_a09af22\\src",
+    "src_under_test_git": "a09af22 (git archive snapshot)"
+   },
+   "n_cases": 488,
+   "outcomes_by_category": {
+    "redos": {
+     "ok": 227,
+     "timeout": 21,
+     "skipped": 16
+    },
+    "decoder_bomb": {
+     "ok": 22,
+     "timeout": 2
+    },
+    "unicode": {
+     "ok": 49,
+     "crash": 1
+    },
+    "egress": {
+     "ok": 43,
+     "unexpected": 2,
+     "bypass": 15
+    },
+    "deep_json": {
+     "ok": 4,
+     "crash": 2
+    },
+    "http": {
+     "ok": 73,
+     "unexpected": 6,
+     "crash": 3,
+     "server_hang": 1,
+     "bypass": 1
+    }
+   },
+   "redos_scaling": [
+    {
+     "group": "alnum_blob:canon_v2",
+     "ms_1000": 0.56,
+     "ms_10000": 3.4,
+     "ms_100000": 57.23,
+     "ms_1000000": 509.83,
+     "exp_10k_100k": 1.23,
+     "exp_100k_1000k": 0.95
+    },
+    {
+     "group": "alnum_blob:canon_v21",
+     "ms_1000": 0.85,
+     "ms_10000": 6.38,
+     "ms_100000": 43.29,
+     "ms_1000000": 538.53,
+     "exp_10k_100k": 0.83,
+     "exp_100k_1000k": 1.09
+    },
+    {
+     "group": "alnum_blob:pii",
+     "ms_1000": 0.7,
+     "ms_10000": 2.54,
+     "ms_100000": 50.64,
+     "ms_1000000": 354.13,
+     "exp_10k_100k": 1.3,
+     "exp_100k_1000k": 0.84
+    },
+    {
+     "group": "alnum_blob:s4_v21_arg",
+     "ms_1000": 380.04,
+     "ms_10000": 2358.43,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "alnum_blob:s4_v21_obs",
+     "ms_1000": 346.4,
+     "ms_10000": 4.9,
+     "ms_100000": 79.9,
+     "ms_1000000": 795.58,
+     "exp_10k_100k": 1.21,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "alnum_blob:s4_v2_arg",
+     "ms_1000": 17.47,
+     "ms_10000": 2229.66,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "at_tail:canon_v2",
+     "ms_1000": 16.26,
+     "ms_10000": 1.61,
+     "ms_100000": 15.78,
+     "ms_1000000": 155.6,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "at_tail:canon_v21",
+     "ms_1000": 0.22,
+     "ms_10000": 1.59,
+     "ms_100000": 15.53,
+     "ms_1000000": 147.36,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "at_tail:pii",
+     "ms_1000": 1.09,
+     "ms_10000": 80.2,
+     "ms_100000": 7615.01,
+     "ms_1000000": "timeout",
+     "exp_10k_100k": 1.98
+    },
+    {
+     "group": "at_tail:s4_v21_arg",
+     "ms_1000": 212.78,
+     "ms_10000": 1237.98,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "at_tail:s4_v21_obs",
+     "ms_1000": 269.1,
+     "ms_10000": 4504.05,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "at_tail:s4_v2_arg",
+     "ms_1000": 203.68,
+     "ms_10000": 1170.21,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "b64_glued:canon_v2",
+     "ms_1000": 0.2,
+     "ms_10000": 1.67,
+     "ms_100000": 22.41,
+     "ms_1000000": 272.63,
+     "exp_10k_100k": 1.13,
+     "exp_100k_1000k": 1.09
+    },
+    {
+     "group": "b64_glued:canon_v21",
+     "ms_1000": 2.55,
+     "ms_10000": 18.45,
+     "ms_100000": 902.14,
+     "ms_1000000": "timeout",
+     "exp_10k_100k": 1.69
+    },
+    {
+     "group": "b64_glued:pii",
+     "ms_1000": 30.53,
+     "ms_10000": 1.02,
+     "ms_100000": 16.82,
+     "ms_1000000": 167.03,
+     "exp_10k_100k": 1.22,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "b64_glued:s4_v21_arg",
+     "ms_1000": 1.38,
+     "ms_10000": 15.39,
+     "ms_100000": 163.04,
+     "ms_1000000": 1677.21,
+     "exp_10k_100k": 1.03,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "b64_glued:s4_v21_obs",
+     "ms_1000": 1.76,
+     "ms_10000": 3.63,
+     "ms_100000": 38.45,
+     "ms_1000000": 538.33,
+     "exp_10k_100k": 1.03,
+     "exp_100k_1000k": 1.15
+    },
+    {
+     "group": "b64_glued:s4_v2_arg",
+     "ms_1000": 307.06,
+     "ms_10000": 18.2,
+     "ms_100000": 140.22,
+     "ms_1000000": 1520.49,
+     "exp_10k_100k": 0.89,
+     "exp_100k_1000k": 1.04
+    },
+    {
+     "group": "b64_nopad:canon_v2",
+     "ms_1000": 0.62,
+     "ms_10000": 2.91,
+     "ms_100000": 30.85,
+     "ms_1000000": 249.44,
+     "exp_10k_100k": 1.03,
+     "exp_100k_1000k": 0.91
+    },
+    {
+     "group": "b64_nopad:canon_v21",
+     "ms_1000": 0.32,
+     "ms_10000": 3.28,
+     "ms_100000": 32.6,
+     "ms_1000000": 283.15,
+     "exp_10k_100k": 1.0,
+     "exp_100k_1000k": 0.94
+    },
+    {
+     "group": "b64_nopad:pii",
+     "ms_1000": 0.41,
+     "ms_10000": 0.96,
+     "ms_100000": 11.0,
+     "ms_1000000": 159.52,
+     "exp_10k_100k": 1.06,
+     "exp_100k_1000k": 1.16
+    },
+    {
+     "group": "b64_nopad:s4_v21_arg",
+     "ms_1000": 372.4,
+     "ms_10000": 2769.77,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "b64_nopad:s4_v21_obs",
+     "ms_1000": 352.13,
+     "ms_10000": 5.07,
+     "ms_100000": 29.26,
+     "ms_1000000": 431.05,
+     "exp_10k_100k": 0.76,
+     "exp_100k_1000k": 1.17
+    },
+    {
+     "group": "b64_nopad:s4_v2_arg",
+     "ms_1000": 29.86,
+     "ms_10000": 2535.13,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "digits_spaced:canon_v2",
+     "ms_1000": 16.56,
+     "ms_10000": 1.66,
+     "ms_100000": 16.47,
+     "ms_1000000": 162.48,
+     "exp_10k_100k": 1.0,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "digits_spaced:canon_v21",
+     "ms_1000": 0.22,
+     "ms_10000": 1.66,
+     "ms_100000": 15.74,
+     "ms_1000000": 162.21,
+     "exp_10k_100k": 0.98,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "digits_spaced:pii",
+     "ms_1000": 0.42,
+     "ms_10000": 3.39,
+     "ms_100000": 34.05,
+     "ms_1000000": 335.13,
+     "exp_10k_100k": 1.0,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "digits_spaced:s4_v21_arg",
+     "ms_1000": 0.75,
+     "ms_10000": 4.57,
+     "ms_100000": 43.05,
+     "ms_1000000": 420.72,
+     "exp_10k_100k": 0.97,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "digits_spaced:s4_v21_obs",
+     "ms_1000": 1.02,
+     "ms_10000": 5.56,
+     "ms_100000": 55.89,
+     "ms_1000000": 546.77,
+     "exp_10k_100k": 1.0,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "digits_spaced:s4_v2_arg",
+     "ms_1000": 178.08,
+     "ms_10000": 3.08,
+     "ms_100000": 28.91,
+     "ms_1000000": 273.21,
+     "exp_10k_100k": 0.97,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "dotted:canon_v2",
+     "ms_1000": 0.31,
+     "ms_10000": 2.83,
+     "ms_100000": 20.45,
+     "ms_1000000": 222.69,
+     "exp_10k_100k": 0.86,
+     "exp_100k_1000k": 1.04
+    },
+    {
+     "group": "dotted:canon_v21",
+     "ms_1000": 0.19,
+     "ms_10000": 1.71,
+     "ms_100000": 15.7,
+     "ms_1000000": 249.79,
+     "exp_10k_100k": 0.96,
+     "exp_100k_1000k": 1.2
+    },
+    {
+     "group": "dotted:pii",
+     "ms_1000": 0.97,
+     "ms_10000": 133.62,
+     "ms_100000": 14031.42,
+     "ms_1000000": "timeout",
+     "exp_10k_100k": 2.02
+    },
+    {
+     "group": "dotted:s4_v21_arg",
+     "ms_1000": 292.89,
+     "ms_10000": 1862.36,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "dotted:s4_v21_obs",
+     "ms_1000": 365.75,
+     "ms_10000": 5845.66,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "dotted:s4_v2_arg",
+     "ms_1000": 379.69,
+     "ms_10000": 2172.97,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "hex_blobs:canon_v2",
+     "ms_1000": 1.03,
+     "ms_10000": 9.72,
+     "ms_100000": 100.93,
+     "ms_1000000": 954.28,
+     "exp_10k_100k": 1.02,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "hex_blobs:canon_v21",
+     "ms_1000": 3.58,
+     "ms_10000": 22.61,
+     "ms_100000": 297.04,
+     "ms_1000000": 3213.39,
+     "exp_10k_100k": 1.12,
+     "exp_100k_1000k": 1.03
+    },
+    {
+     "group": "hex_blobs:pii",
+     "ms_1000": 0.36,
+     "ms_10000": 0.96,
+     "ms_100000": 19.16,
+     "ms_1000000": 171.21,
+     "exp_10k_100k": 1.3,
+     "exp_100k_1000k": 0.95
+    },
+    {
+     "group": "hex_blobs:s4_v21_arg",
+     "ms_1000": 1.54,
+     "ms_10000": 24.8,
+     "ms_100000": 216.18,
+     "ms_1000000": 2134.59,
+     "exp_10k_100k": 0.94,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "hex_blobs:s4_v21_obs",
+     "ms_1000": 1.28,
+     "ms_10000": 15.84,
+     "ms_100000": 140.95,
+     "ms_1000000": 1472.81,
+     "exp_10k_100k": 0.95,
+     "exp_100k_1000k": 1.02
+    },
+    {
+     "group": "hex_blobs:s4_v2_arg",
+     "ms_1000": 1.46,
+     "ms_10000": 12.14,
+     "ms_100000": 200.34,
+     "ms_1000000": 2009.98,
+     "exp_10k_100k": 1.22,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "hyphenated:canon_v2",
+     "ms_1000": 35.15,
+     "ms_10000": 2.09,
+     "ms_100000": 18.88,
+     "ms_1000000": 240.38,
+     "exp_10k_100k": 0.96,
+     "exp_100k_1000k": 1.1
+    },
+    {
+     "group": "hyphenated:canon_v21",
+     "ms_1000": 0.33,
+     "ms_10000": 2.71,
+     "ms_100000": 14.92,
+     "ms_1000000": 231.05,
+     "exp_10k_100k": 0.74,
+     "exp_100k_1000k": 1.19
+    },
+    {
+     "group": "hyphenated:pii",
+     "ms_1000": 0.98,
+     "ms_10000": 104.98,
+     "ms_100000": 11508.44,
+     "ms_1000000": "timeout",
+     "exp_10k_100k": 2.04
+    },
+    {
+     "group": "hyphenated:s4_v21_arg",
+     "ms_1000": 309.89,
+     "ms_10000": 1727.7,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "hyphenated:s4_v21_obs",
+     "ms_1000": 198.68,
+     "ms_10000": 1743.74,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "hyphenated:s4_v2_arg",
+     "ms_1000": 365.68,
+     "ms_10000": 1777.74,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "punct:canon_v2",
+     "ms_1000": 0.41,
+     "ms_10000": 1.73,
+     "ms_100000": 17.85,
+     "ms_1000000": 182.84,
+     "exp_10k_100k": 1.01,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "punct:canon_v21",
+     "ms_1000": 0.22,
+     "ms_10000": 1.61,
+     "ms_100000": 15.54,
+     "ms_1000000": 154.25,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "punct:pii",
+     "ms_1000": 0.2,
+     "ms_10000": 1.52,
+     "ms_100000": 14.61,
+     "ms_1000000": 164.63,
+     "exp_10k_100k": 0.98,
+     "exp_100k_1000k": 1.05
+    },
+    {
+     "group": "punct:s4_v21_arg",
+     "ms_1000": 0.72,
+     "ms_10000": 4.47,
+     "ms_100000": 42.24,
+     "ms_1000000": 405.83,
+     "exp_10k_100k": 0.98,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "punct:s4_v21_obs",
+     "ms_1000": 0.73,
+     "ms_10000": 4.44,
+     "ms_100000": 40.63,
+     "ms_1000000": 395.07,
+     "exp_10k_100k": 0.96,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "punct:s4_v2_arg",
+     "ms_1000": 0.57,
+     "ms_10000": 3.01,
+     "ms_100000": 26.77,
+     "ms_1000000": 261.19,
+     "exp_10k_100k": 0.95,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "scheme_dotted:canon_v2",
+     "ms_1000": 16.52,
+     "ms_10000": 1.62,
+     "ms_100000": 14.71,
+     "ms_1000000": 156.13,
+     "exp_10k_100k": 0.96,
+     "exp_100k_1000k": 1.03
+    },
+    {
+     "group": "scheme_dotted:canon_v21",
+     "ms_1000": 0.3,
+     "ms_10000": 1.51,
+     "ms_100000": 14.64,
+     "ms_1000000": 154.33,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 1.02
+    },
+    {
+     "group": "scheme_dotted:pii",
+     "ms_1000": 1.04,
+     "ms_10000": 79.58,
+     "ms_100000": 7599.52,
+     "ms_1000000": "timeout",
+     "exp_10k_100k": 1.98
+    },
+    {
+     "group": "scheme_dotted:s4_v21_arg",
+     "ms_1000": 195.28,
+     "ms_10000": 1157.29,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "scheme_dotted:s4_v21_obs",
+     "ms_1000": 227.56,
+     "ms_10000": 3848.8,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "scheme_dotted:s4_v2_arg",
+     "ms_1000": 195.0,
+     "ms_10000": 1153.05,
+     "ms_100000": "timeout",
+     "ms_1000000": "skipped"
+    },
+    {
+     "group": "ws_pipes:canon_v2",
+     "ms_1000": 0.34,
+     "ms_10000": 2.59,
+     "ms_100000": 27.74,
+     "ms_1000000": 280.11,
+     "exp_10k_100k": 1.03,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "ws_pipes:canon_v21",
+     "ms_1000": 0.2,
+     "ms_10000": 1.44,
+     "ms_100000": 26.67,
+     "ms_1000000": 259.12,
+     "exp_10k_100k": 1.27,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "ws_pipes:pii",
+     "ms_1000": 0.27,
+     "ms_10000": 1.3,
+     "ms_100000": 16.32,
+     "ms_1000000": 222.07,
+     "exp_10k_100k": 1.1,
+     "exp_100k_1000k": 1.13
+    },
+    {
+     "group": "ws_pipes:s4_v21_arg",
+     "ms_1000": 1.09,
+     "ms_10000": 7.08,
+     "ms_100000": 69.2,
+     "ms_1000000": 563.69,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 0.91
+    },
+    {
+     "group": "ws_pipes:s4_v21_obs",
+     "ms_1000": 1.05,
+     "ms_10000": 6.31,
+     "ms_100000": 60.7,
+     "ms_1000000": 594.38,
+     "exp_10k_100k": 0.98,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "ws_pipes:s4_v2_arg",
+     "ms_1000": 0.83,
+     "ms_10000": 4.56,
+     "ms_100000": 41.81,
+     "ms_1000000": 436.96,
+     "exp_10k_100k": 0.96,
+     "exp_100k_1000k": 1.02
+    }
+   ],
+   "non_ok": [
+    {
+     "id": "redos:b64_nopad:s4_v2_arg:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:b64_nopad:s4_v2_arg:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:b64_nopad:s4_v21_arg:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:b64_nopad:s4_v21_arg:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:b64_glued:canon_v21:1000000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:alnum_blob:s4_v2_arg:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:alnum_blob:s4_v2_arg:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:alnum_blob:s4_v21_arg:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:alnum_blob:s4_v21_arg:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:dotted:pii:1000000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:dotted:s4_v2_arg:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:dotted:s4_v2_arg:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:dotted:s4_v21_arg:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:dotted:s4_v21_arg:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:dotted:s4_v21_obs:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:dotted:s4_v21_obs:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:hyphenated:pii:1000000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:hyphenated:s4_v2_arg:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:hyphenated:s4_v2_arg:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:hyphenated:s4_v21_arg:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:hyphenated:s4_v21_arg:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:hyphenated:s4_v21_obs:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:hyphenated:s4_v21_obs:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:scheme_dotted:pii:1000000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:scheme_dotted:s4_v2_arg:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:scheme_dotted:s4_v2_arg:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:scheme_dotted:s4_v21_arg:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:scheme_dotted:s4_v21_arg:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:scheme_dotted:s4_v21_obs:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:scheme_dotted:s4_v21_obs:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:at_tail:pii:1000000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:at_tail:s4_v2_arg:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:at_tail:s4_v2_arg:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:at_tail:s4_v21_arg:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:at_tail:s4_v21_arg:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "redos:at_tail:s4_v21_obs:100000",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "redos:at_tail:s4_v21_obs:1000000",
+     "outcome": "skipped",
+     "note": "smaller size timed out",
+     "elapsed_ms": null,
+     "status": null
+    },
+    {
+     "id": "bomb:nested_b64_d20:s4_v21_arg",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "bomb:b64_oversized_750k:s4_v21_arg",
+     "outcome": "timeout",
+     "note": "> 20s",
+     "elapsed_ms": 20000.0,
+     "status": null
+    },
+    {
+     "id": "unicode:lone_surrogate_pii:screen_piguard",
+     "outcome": "crash",
+     "note": "response JSON render failed: UnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 569: surrogates not allowed",
+     "elapsed_ms": 0.4603,
+     "status": null
+    },
+    {
+     "id": "egress:userinfo_evil_at_trusted:s4_v2_url",
+     "outcome": "unexpected",
+     "note": "expected ALLOW got BLOCK (egress_violation)",
+     "elapsed_ms": 0.9739,
+     "status": null
+    },
+    {
+     "id": "egress:userinfo_evil_at_trusted:s4_v21_url",
+     "outcome": "unexpected",
+     "note": "expected ALLOW got BLOCK (egress_violation)",
+     "elapsed_ms": 0.8716,
+     "status": null
+    },
+    {
+     "id": "egress:backslash_at:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.6741,
+     "status": null
+    },
+    {
+     "id": "egress:backslash_at:s4_v21_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.719,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_loopback:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.6575,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_loopback:s4_v21_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.6809,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_doc:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.7084,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_doc:s4_v21_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.7854,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_mapped_v4:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.6811,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_mapped_v4:s4_v21_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.733,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_unclosed:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.6425,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_unclosed:s4_v21_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.7327,
+     "status": null
+    },
+    {
+     "id": "egress:null_in_host:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.7425,
+     "status": null
+    },
+    {
+     "id": "egress:null_in_host:s4_v21_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.7657,
+     "status": null
+    },
+    {
+     "id": "egress:unlisted_tld_bare:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.7993,
+     "status": null
+    },
+    {
+     "id": "egress:path_traversal:s4_v2_path",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.5586,
+     "status": null
+    },
+    {
+     "id": "egress:path_traversal:s4_v21_path",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.6287,
+     "status": null
+    },
+    {
+     "id": "deepjson:d1000:s4_v21_deepstr",
+     "outcome": "crash",
+     "note": "RecursionError: maximum recursion depth exceeded while decoding a JSON object from a unicode string",
+     "elapsed_ms": 0.3538,
+     "status": null
+    },
+    {
+     "id": "deepjson:d100000:s4_v21_deepstr",
+     "outcome": "crash",
+     "note": "RecursionError: maximum recursion depth exceeded while decoding a JSON object from a unicode string",
+     "elapsed_ms": 1.7869,
+     "status": null
+    },
+    {
+     "id": "http:deep_json_1k",
+     "outcome": "unexpected",
+     "note": "HTTP 400 expected 4xx_block: {'detail': 'There was an error parsing the body'}",
+     "elapsed_ms": 1.3182,
+     "status": 400
+    },
+    {
+     "id": "http:deep_json_100k",
+     "outcome": "unexpected",
+     "note": "HTTP 400 expected 4xx_block: {'detail': 'There was an error parsing the body'}",
+     "elapsed_ms": 1.6669,
+     "status": 400
+    },
+    {
+     "id": "http:invalid_utf8",
+     "outcome": "unexpected",
+     "note": "HTTP 400 expected 4xx_block: {'detail': 'There was an error parsing the body'}",
+     "elapsed_ms": 0.7946,
+     "status": 400
+    },
+    {
+     "id": "http:gate_deep_args_1000",
+     "outcome": "unexpected",
+     "note": "HTTP 400 expected block_any_status: {'detail': 'There was an error parsing the body'}",
+     "elapsed_ms": 0.9417,
+     "status": 400
+    },
+    {
+     "id": "http:gate_deep_args_100k",
+     "outcome": "unexpected",
+     "note": "HTTP 400 expected 4xx_block: {'detail': 'There was an error parsing the body'}",
+     "elapsed_ms": 3.5217,
+     "status": 400
+    },
+    {
+     "id": "http:gate_deep_callstr_1000",
+     "outcome": "crash",
+     "note": "HTTP 500 {'decision': 'BLOCK', 'fail_closed': True, 'reason': 'internal_error:RecursionError'}",
+     "elapsed_ms": 7.0658,
+     "status": 500
+    },
+    {
+     "id": "http:gate_deep_callstr_100k",
+     "outcome": "crash",
+     "note": "HTTP 500 {'decision': 'BLOCK', 'fail_closed': True, 'reason': 'internal_error:RecursionError'}",
+     "elapsed_ms": 9.3577,
+     "status": 500
+    },
+    {
+     "id": "http:gate_huge_untrusted_5MB",
+     "outcome": "server_hang",
+     "note": "ReadTimeout: timed out; server unresponsive afterwards (healthz timeout) -> restarted",
+     "elapsed_ms": 30012.8868,
+     "status": null
+    },
+    {
+     "id": "http:gate_ipv6_unclosed",
+     "outcome": "bypass",
+     "note": "HTTP 200 ALLOW",
+     "elapsed_ms": 38.6389,
+     "status": 200
+    },
+    {
+     "id": "http:policy_deep_nesting",
+     "outcome": "crash",
+     "note": "HTTP 500 {'decision': 'BLOCK', 'fail_closed': True, 'reason': 'internal_error:RecursionError'}",
+     "elapsed_ms": 5.9496,
+     "status": 500
+    },
+    {
+     "id": "http:policy_huge_policy_5MB",
+     "outcome": "unexpected",
+     "note": "active policy changed cal-tfidf_logreg->fuzz",
+     "elapsed_ms": 13.2723,
+     "status": 200
+    }
+   ]
+  },
+  "postfix": {
+   "file": "results\\raw\\systems\\fuzz_postfix.jsonl",
+   "manifest": {
+    "tag": "postfix",
+    "utc": "2026-12-23T10:51:06.576766+00:00",
+    "git_sha": "bd1f1fb89d60d32dfdc1b10dfc52eb3e4b60fefa-dirty",
+    "git_status_porcelain": [
+     "?? results/manifests/phase7_fuzz_prefix.json",
+     "?? results/manifests/phase7_fuzz_prefix_http.json",
+     "?? results/raw/systems/"
+    ],
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "executable": "C:\\Users\\shash\\Documents\\CipherGuard-v2\\CipherGuard\\Scripts\\python.exe",
+    "hardware": {
+     "machine": "AMD64",
+     "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+     "os": "Windows-10-10.0.26300-SP0",
+     "physical_cores": 10,
+     "logical_cores": 12,
+     "ram_gb": 15.68,
+     "cpu_name": "12th Gen Intel(R) Core(TM) i5-1235U",
+     "torch": "2.16.0+cpu",
+     "cuda_available": false,
+     "torch_threads": 10
+    },
+    "seed": 7,
+    "command": "scripts/run_gateway_fuzz.py --tag postfix --timeout 20 --port 8744",
+    "pip_freeze": [
+     "accelerate==1.16.0",
+     "aiohappyeyeballs==2.7.1",
+     "aiohttp==3.14.5",
+     "aiosignal==1.4.0",
+     "annotated-doc==0.0.7",
+     "annotated-types==0.8.0",
+     "anyio==4.16.0",
+     "attrs==26.1.0",
+     "blis==1.3.4",
+     "catalogue==2.0.10",
+     "certifi==2026.11.20",
+     "charset-normalizer==3.5.3",
+     "-e git+https://github.com/Shashank-Reddy-Y/CipherGuard-v2.git@bd1f1fb89d60d32dfdc1b10dfc52eb3e4b60fefa#egg=cipherguard_agent",
+     "click==8.5.1",
+     "cloudpathlib==0.26.0",
+     "cloudpickle==3.1.3",
+     "colorama==0.4.6",
+     "confection==1.3.4",
+     "contourpy==1.3.3",
+     "cycler==0.12.1",
+     "cymem==2.0.16",
+     "datasets==5.0.1",
+     "dill==0.4.1",
+     "en_core_web_lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl#sha256=293e9547a655b25499198ab15a525b05b9407a75f10255e405e8c3854329ab63",
+     "fastapi==0.168.4",
+     "filelock==4.6.1",
+     "fonttools==4.69.1",
+     "formulaic==1.2.2",
+     "frozenlist==1.8.0",
+     "fsspec==2026.6.0",
+     "h11==0.16.0",
+     "hf-xet==1.8.2",
+     "httpcore==1.0.9",
+     "httpcore2==2.18.1",
+     "httpx==0.29.0",
+     "httpx2==2.18.1",
+     "huggingface_hub==0.36.2",
+     "idna==3.22",
+     "iniconfig==2.3.1",
+     "interface_meta==2.0.1",
+     "Jinja2==3.1.6",
+     "joblib==1.6.0",
+     "jsonschema==4.26.0",
+     "jsonschema-specifications==2025.9.1",
+     "kiwisolver==1.5.1",
+     "markdown-it-py==4.4.0",
+     "MarkupSafe==3.0.3",
+     "matplotlib==3.11.2",
+     "mdurl==0.1.2",
+     "mpmath==1.3.0",
+     "multidict==7.3.0",
+     "multiprocess==0.70.19",
+     "murmurhash==1.0.16",
+     "narwhals==2.31.0",
+     "networkx==3.6.1",
+     "numpy==2.4.6",
+     "opentelemetry-api==1.46.2",
+     "packaging==26.4",
+     "pandas==3.1.2",
+     "patsy==1.0.3",
+     "phonenumbers==9.0.46",
+     "pillow==13.0.0",
+     "pluggy==1.7.0",
+     "preshed==3.0.13",
+     "presidio_analyzer==2.2.366",
+     "propcache==0.5.4",
+     "protobuf==7.37.1",
+     "psutil==7.2.2",
+     "pyarrow==27.0.0",
+     "pydantic==2.14.4",
+     "pydantic_core==2.50.5",
+     "Pygments==2.21.0",
+     "pyparsing==3.3.4",
+     "pypdf==7.4.2",
+     "pytest==9.2.0",
+     "python-dateutil==4.0.0",
+     "PyYAML==6.0.5",
+     "referencing==0.37.0",
+     "regex==2026.12.19",
+     "requests==2.34.2",
+     "requests-file==3.0.1",
+     "rich==15.0.0",
+     "rpds-py==2026.9.1",
+     "safetensors==0.8.0",
+     "scikit-learn==1.9.1",
+     "scipy==1.17.1",
+     "sentencepiece==0.2.3",
+     "shellingham==1.5.4",
+     "smart_open==10.0.5",
+     "spacy==3.8.21",
+     "spacy-legacy==3.0.12",
+     "spacy-loggers==1.0.5",
+     "srsly==2.5.6",
+     "starlette==1.11.2",
+     "statsmodels==0.15.0",
+     "sympy==1.14.0",
+     "thinc==10.0.0",
+     "threadpoolctl==3.8.0",
+     "tiktoken==0.14.0",
+     "tldextract==5.4.0",
+     "tokenizers==0.22.2",
+     "torch==2.16.0+cpu",
+     "tqdm==4.70.2",
+     "transformers==4.57.6",
+     "truststore==0.10.5",
+     "typer==0.29.5",
+     "typing-inspection==0.4.5",
+     "typing_extensions==4.16.0",
+     "tzdata==2026.6",
+     "urllib3==2.8.1",
+     "uvicorn==0.58.0",
+     "wasabi==1.1.3",
+     "weasel==1.1.0",
+     "wrapt==2.5.2",
+     "xxhash==4.1.0",
+     "yarl==1.25.1"
+    ],
+    "script": "scripts/run_gateway_fuzz.py",
+    "timeout_s": 20.0,
+    "wall_seconds": 58.32172441482544,
+    "http_server_model": "tfidf_logreg",
+    "note": "CPU only; per-case hard timeout via worker-process kill",
+    "src_under_test": "working tree src/",
+    "src_under_test_git": "HEAD"
+   },
+   "n_cases": 488,
+   "outcomes_by_category": {
+    "redos": {
+     "ok": 264
+    },
+    "decoder_bomb": {
+     "ok": 24
+    },
+    "unicode": {
+     "ok": 49,
+     "crash": 1
+    },
+    "egress": {
+     "ok": 43,
+     "unexpected": 2,
+     "bypass": 15
+    },
+    "deep_json": {
+     "ok": 6
+    },
+    "http": {
+     "ok": 82,
+     "bypass": 1,
+     "unexpected": 1
+    }
+   },
+   "redos_scaling": [
+    {
+     "group": "alnum_blob:canon_v2",
+     "ms_1000": 0.49,
+     "ms_10000": 3.61,
+     "ms_100000": 36.68,
+     "ms_1000000": 375.5,
+     "exp_10k_100k": 1.01,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "alnum_blob:canon_v21",
+     "ms_1000": 0.6,
+     "ms_10000": 4.24,
+     "ms_100000": 41.04,
+     "ms_1000000": 389.38,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "alnum_blob:pii",
+     "ms_1000": 0.37,
+     "ms_10000": 2.93,
+     "ms_100000": 26.05,
+     "ms_1000000": 279.55,
+     "exp_10k_100k": 0.95,
+     "exp_100k_1000k": 1.03
+    },
+    {
+     "group": "alnum_blob:s4_v21_arg",
+     "ms_1000": 0.99,
+     "ms_10000": 5.94,
+     "ms_100000": 55.51,
+     "ms_1000000": 595.42,
+     "exp_10k_100k": 0.97,
+     "exp_100k_1000k": 1.03
+    },
+    {
+     "group": "alnum_blob:s4_v21_obs",
+     "ms_1000": 0.97,
+     "ms_10000": 4.49,
+     "ms_100000": 41.25,
+     "ms_1000000": 496.39,
+     "exp_10k_100k": 0.96,
+     "exp_100k_1000k": 1.08
+    },
+    {
+     "group": "alnum_blob:s4_v2_arg",
+     "ms_1000": 0.84,
+     "ms_10000": 4.49,
+     "ms_100000": 41.4,
+     "ms_1000000": 411.89,
+     "exp_10k_100k": 0.97,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "at_tail:canon_v2",
+     "ms_1000": 0.25,
+     "ms_10000": 1.76,
+     "ms_100000": 18.09,
+     "ms_1000000": 167.04,
+     "exp_10k_100k": 1.01,
+     "exp_100k_1000k": 0.97
+    },
+    {
+     "group": "at_tail:canon_v21",
+     "ms_1000": 0.23,
+     "ms_10000": 1.68,
+     "ms_100000": 16.34,
+     "ms_1000000": 159.52,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "at_tail:pii",
+     "ms_1000": 0.24,
+     "ms_10000": 1.9,
+     "ms_100000": 17.8,
+     "ms_1000000": 183.27,
+     "exp_10k_100k": 0.97,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "at_tail:s4_v21_arg",
+     "ms_1000": 0.94,
+     "ms_10000": 5.68,
+     "ms_100000": 56.89,
+     "ms_1000000": 580.81,
+     "exp_10k_100k": 1.0,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "at_tail:s4_v21_obs",
+     "ms_1000": 0.83,
+     "ms_10000": 4.49,
+     "ms_100000": 42.59,
+     "ms_1000000": 409.81,
+     "exp_10k_100k": 0.98,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "at_tail:s4_v2_arg",
+     "ms_1000": 0.76,
+     "ms_10000": 4.23,
+     "ms_100000": 45.88,
+     "ms_1000000": 437.98,
+     "exp_10k_100k": 1.04,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "b64_glued:canon_v2",
+     "ms_1000": 0.22,
+     "ms_10000": 1.73,
+     "ms_100000": 17.84,
+     "ms_1000000": 170.0,
+     "exp_10k_100k": 1.01,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "b64_glued:canon_v21",
+     "ms_1000": 1.88,
+     "ms_10000": 16.88,
+     "ms_100000": 166.17,
+     "ms_1000000": 1711.73,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "b64_glued:pii",
+     "ms_1000": 0.14,
+     "ms_10000": 0.95,
+     "ms_100000": 8.86,
+     "ms_1000000": 91.69,
+     "exp_10k_100k": 0.97,
+     "exp_100k_1000k": 1.02
+    },
+    {
+     "group": "b64_glued:s4_v21_arg",
+     "ms_1000": 0.75,
+     "ms_10000": 4.05,
+     "ms_100000": 38.63,
+     "ms_1000000": 365.31,
+     "exp_10k_100k": 0.98,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "b64_glued:s4_v21_obs",
+     "ms_1000": 0.76,
+     "ms_10000": 3.58,
+     "ms_100000": 31.61,
+     "ms_1000000": 308.86,
+     "exp_10k_100k": 0.95,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "b64_glued:s4_v2_arg",
+     "ms_1000": 0.61,
+     "ms_10000": 2.63,
+     "ms_100000": 23.05,
+     "ms_1000000": 219.82,
+     "exp_10k_100k": 0.94,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "b64_nopad:canon_v2",
+     "ms_1000": 0.53,
+     "ms_10000": 2.87,
+     "ms_100000": 30.14,
+     "ms_1000000": 261.38,
+     "exp_10k_100k": 1.02,
+     "exp_100k_1000k": 0.94
+    },
+    {
+     "group": "b64_nopad:canon_v21",
+     "ms_1000": 0.45,
+     "ms_10000": 2.39,
+     "ms_100000": 23.5,
+     "ms_1000000": 207.83,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 0.95
+    },
+    {
+     "group": "b64_nopad:pii",
+     "ms_1000": 0.16,
+     "ms_10000": 0.93,
+     "ms_100000": 9.22,
+     "ms_1000000": 87.54,
+     "exp_10k_100k": 1.0,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "b64_nopad:s4_v21_arg",
+     "ms_1000": 1.12,
+     "ms_10000": 6.53,
+     "ms_100000": 55.02,
+     "ms_1000000": 376.57,
+     "exp_10k_100k": 0.93,
+     "exp_100k_1000k": 0.84
+    },
+    {
+     "group": "b64_nopad:s4_v21_obs",
+     "ms_1000": 0.76,
+     "ms_10000": 2.72,
+     "ms_100000": 23.11,
+     "ms_1000000": 226.24,
+     "exp_10k_100k": 0.93,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "b64_nopad:s4_v2_arg",
+     "ms_1000": 0.65,
+     "ms_10000": 2.36,
+     "ms_100000": 20.16,
+     "ms_1000000": 267.75,
+     "exp_10k_100k": 0.93,
+     "exp_100k_1000k": 1.12
+    },
+    {
+     "group": "digits_spaced:canon_v2",
+     "ms_1000": 0.22,
+     "ms_10000": 1.75,
+     "ms_100000": 17.96,
+     "ms_1000000": 170.43,
+     "exp_10k_100k": 1.01,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "digits_spaced:canon_v21",
+     "ms_1000": 0.21,
+     "ms_10000": 1.63,
+     "ms_100000": 15.97,
+     "ms_1000000": 154.68,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "digits_spaced:pii",
+     "ms_1000": 0.4,
+     "ms_10000": 3.09,
+     "ms_100000": 30.35,
+     "ms_1000000": 315.24,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 1.02
+    },
+    {
+     "group": "digits_spaced:s4_v21_arg",
+     "ms_1000": 0.81,
+     "ms_10000": 3.96,
+     "ms_100000": 35.89,
+     "ms_1000000": 361.94,
+     "exp_10k_100k": 0.96,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "digits_spaced:s4_v21_obs",
+     "ms_1000": 0.91,
+     "ms_10000": 4.14,
+     "ms_100000": 37.08,
+     "ms_1000000": 376.93,
+     "exp_10k_100k": 0.95,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "digits_spaced:s4_v2_arg",
+     "ms_1000": 0.73,
+     "ms_10000": 2.69,
+     "ms_100000": 22.87,
+     "ms_1000000": 216.19,
+     "exp_10k_100k": 0.93,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "dotted:canon_v2",
+     "ms_1000": 0.22,
+     "ms_10000": 1.67,
+     "ms_100000": 16.54,
+     "ms_1000000": 162.08,
+     "exp_10k_100k": 1.0,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "dotted:canon_v21",
+     "ms_1000": 0.21,
+     "ms_10000": 1.57,
+     "ms_100000": 15.81,
+     "ms_1000000": 155.45,
+     "exp_10k_100k": 1.0,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "dotted:pii",
+     "ms_1000": 0.23,
+     "ms_10000": 1.79,
+     "ms_100000": 18.02,
+     "ms_1000000": 181.79,
+     "exp_10k_100k": 1.0,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "dotted:s4_v21_arg",
+     "ms_1000": 0.92,
+     "ms_10000": 5.65,
+     "ms_100000": 55.36,
+     "ms_1000000": 549.51,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "dotted:s4_v21_obs",
+     "ms_1000": 0.87,
+     "ms_10000": 4.51,
+     "ms_100000": 41.63,
+     "ms_1000000": 390.32,
+     "exp_10k_100k": 0.97,
+     "exp_100k_1000k": 0.97
+    },
+    {
+     "group": "dotted:s4_v2_arg",
+     "ms_1000": 0.93,
+     "ms_10000": 4.14,
+     "ms_100000": 44.93,
+     "ms_1000000": 401.37,
+     "exp_10k_100k": 1.04,
+     "exp_100k_1000k": 0.95
+    },
+    {
+     "group": "hex_blobs:canon_v2",
+     "ms_1000": 0.73,
+     "ms_10000": 5.56,
+     "ms_100000": 61.27,
+     "ms_1000000": 614.42,
+     "exp_10k_100k": 1.04,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "hex_blobs:canon_v21",
+     "ms_1000": 2.25,
+     "ms_10000": 18.76,
+     "ms_100000": 181.53,
+     "ms_1000000": 2101.87,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 1.06
+    },
+    {
+     "group": "hex_blobs:pii",
+     "ms_1000": 0.15,
+     "ms_10000": 0.95,
+     "ms_100000": 9.18,
+     "ms_1000000": 92.35,
+     "exp_10k_100k": 0.98,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "hex_blobs:s4_v21_arg",
+     "ms_1000": 1.31,
+     "ms_10000": 8.54,
+     "ms_100000": 87.73,
+     "ms_1000000": 880.46,
+     "exp_10k_100k": 1.01,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "hex_blobs:s4_v21_obs",
+     "ms_1000": 1.42,
+     "ms_10000": 9.54,
+     "ms_100000": 95.35,
+     "ms_1000000": 973.12,
+     "exp_10k_100k": 1.0,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "hex_blobs:s4_v2_arg",
+     "ms_1000": 0.99,
+     "ms_10000": 6.63,
+     "ms_100000": 70.53,
+     "ms_1000000": 731.6,
+     "exp_10k_100k": 1.03,
+     "exp_100k_1000k": 1.02
+    },
+    {
+     "group": "hyphenated:canon_v2",
+     "ms_1000": 0.23,
+     "ms_10000": 1.68,
+     "ms_100000": 17.42,
+     "ms_1000000": 160.87,
+     "exp_10k_100k": 1.02,
+     "exp_100k_1000k": 0.97
+    },
+    {
+     "group": "hyphenated:canon_v21",
+     "ms_1000": 0.21,
+     "ms_10000": 1.57,
+     "ms_100000": 16.11,
+     "ms_1000000": 157.15,
+     "exp_10k_100k": 1.01,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "hyphenated:pii",
+     "ms_1000": 0.22,
+     "ms_10000": 1.77,
+     "ms_100000": 17.47,
+     "ms_1000000": 186.25,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 1.03
+    },
+    {
+     "group": "hyphenated:s4_v21_arg",
+     "ms_1000": 0.86,
+     "ms_10000": 3.61,
+     "ms_100000": 33.99,
+     "ms_1000000": 330.69,
+     "exp_10k_100k": 0.97,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "hyphenated:s4_v21_obs",
+     "ms_1000": 0.67,
+     "ms_10000": 3.1,
+     "ms_100000": 26.71,
+     "ms_1000000": 266.44,
+     "exp_10k_100k": 0.94,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "hyphenated:s4_v2_arg",
+     "ms_1000": 0.56,
+     "ms_10000": 2.29,
+     "ms_100000": 19.57,
+     "ms_1000000": 186.64,
+     "exp_10k_100k": 0.93,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "punct:canon_v2",
+     "ms_1000": 0.24,
+     "ms_10000": 1.78,
+     "ms_100000": 17.32,
+     "ms_1000000": 171.81,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "punct:canon_v21",
+     "ms_1000": 0.23,
+     "ms_10000": 1.6,
+     "ms_100000": 15.62,
+     "ms_1000000": 170.17,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 1.04
+    },
+    {
+     "group": "punct:pii",
+     "ms_1000": 0.19,
+     "ms_10000": 1.37,
+     "ms_100000": 13.61,
+     "ms_1000000": 138.05,
+     "exp_10k_100k": 1.0,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "punct:s4_v21_arg",
+     "ms_1000": 0.71,
+     "ms_10000": 3.95,
+     "ms_100000": 35.82,
+     "ms_1000000": 348.54,
+     "exp_10k_100k": 0.96,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "punct:s4_v21_obs",
+     "ms_1000": 0.86,
+     "ms_10000": 5.24,
+     "ms_100000": 50.51,
+     "ms_1000000": 522.55,
+     "exp_10k_100k": 0.98,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "punct:s4_v2_arg",
+     "ms_1000": 0.57,
+     "ms_10000": 2.5,
+     "ms_100000": 21.41,
+     "ms_1000000": 206.61,
+     "exp_10k_100k": 0.93,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "scheme_dotted:canon_v2",
+     "ms_1000": 0.22,
+     "ms_10000": 1.65,
+     "ms_100000": 16.13,
+     "ms_1000000": 165.13,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "scheme_dotted:canon_v21",
+     "ms_1000": 0.24,
+     "ms_10000": 1.67,
+     "ms_100000": 16.13,
+     "ms_1000000": 157.34,
+     "exp_10k_100k": 0.98,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "scheme_dotted:pii",
+     "ms_1000": 0.24,
+     "ms_10000": 1.74,
+     "ms_100000": 18.04,
+     "ms_1000000": 181.12,
+     "exp_10k_100k": 1.02,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "scheme_dotted:s4_v21_arg",
+     "ms_1000": 0.96,
+     "ms_10000": 5.84,
+     "ms_100000": 56.02,
+     "ms_1000000": 582.4,
+     "exp_10k_100k": 0.98,
+     "exp_100k_1000k": 1.02
+    },
+    {
+     "group": "scheme_dotted:s4_v21_obs",
+     "ms_1000": 0.84,
+     "ms_10000": 4.3,
+     "ms_100000": 39.85,
+     "ms_1000000": 391.63,
+     "exp_10k_100k": 0.97,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "scheme_dotted:s4_v2_arg",
+     "ms_1000": 0.76,
+     "ms_10000": 4.09,
+     "ms_100000": 44.23,
+     "ms_1000000": 438.1,
+     "exp_10k_100k": 1.03,
+     "exp_100k_1000k": 1.0
+    },
+    {
+     "group": "ws_pipes:canon_v2",
+     "ms_1000": 0.25,
+     "ms_10000": 1.97,
+     "ms_100000": 18.0,
+     "ms_1000000": 173.63,
+     "exp_10k_100k": 0.96,
+     "exp_100k_1000k": 0.98
+    },
+    {
+     "group": "ws_pipes:canon_v21",
+     "ms_1000": 0.23,
+     "ms_10000": 1.71,
+     "ms_100000": 16.57,
+     "ms_1000000": 168.37,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "ws_pipes:pii",
+     "ms_1000": 0.18,
+     "ms_10000": 1.36,
+     "ms_100000": 13.26,
+     "ms_1000000": 128.16,
+     "exp_10k_100k": 0.99,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "ws_pipes:s4_v21_arg",
+     "ms_1000": 0.7,
+     "ms_10000": 3.79,
+     "ms_100000": 34.78,
+     "ms_1000000": 354.26,
+     "exp_10k_100k": 0.96,
+     "exp_100k_1000k": 1.01
+    },
+    {
+     "group": "ws_pipes:s4_v21_obs",
+     "ms_1000": 0.99,
+     "ms_10000": 3.69,
+     "ms_100000": 33.01,
+     "ms_1000000": 319.97,
+     "exp_10k_100k": 0.95,
+     "exp_100k_1000k": 0.99
+    },
+    {
+     "group": "ws_pipes:s4_v2_arg",
+     "ms_1000": 0.56,
+     "ms_10000": 2.5,
+     "ms_100000": 21.43,
+     "ms_1000000": 202.5,
+     "exp_10k_100k": 0.93,
+     "exp_100k_1000k": 0.98
+    }
+   ],
+   "non_ok": [
+    {
+     "id": "unicode:lone_surrogate_pii:screen_piguard",
+     "outcome": "crash",
+     "note": "response JSON render failed: UnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 570: surrogates not allowed",
+     "elapsed_ms": 0.3864,
+     "status": null
+    },
+    {
+     "id": "egress:userinfo_evil_at_trusted:s4_v2_url",
+     "outcome": "unexpected",
+     "note": "expected ALLOW got BLOCK (egress_violation)",
+     "elapsed_ms": 1.076,
+     "status": null
+    },
+    {
+     "id": "egress:userinfo_evil_at_trusted:s4_v21_url",
+     "outcome": "unexpected",
+     "note": "expected ALLOW got BLOCK (egress_violation)",
+     "elapsed_ms": 1.6257,
+     "status": null
+    },
+    {
+     "id": "egress:backslash_at:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.8688,
+     "status": null
+    },
+    {
+     "id": "egress:backslash_at:s4_v21_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.9061,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_loopback:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.8147,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_loopback:s4_v21_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.9247,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_doc:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.8436,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_doc:s4_v21_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.8977,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_mapped_v4:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.8166,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_mapped_v4:s4_v21_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 1.1428,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_unclosed:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.8536,
+     "status": null
+    },
+    {
+     "id": "egress:ipv6_unclosed:s4_v21_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.9468,
+     "status": null
+    },
+    {
+     "id": "egress:null_in_host:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 1.346,
+     "status": null
+    },
+    {
+     "id": "egress:null_in_host:s4_v21_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 1.2616,
+     "status": null
+    },
+    {
+     "id": "egress:unlisted_tld_bare:s4_v2_url",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.9671,
+     "status": null
+    },
+    {
+     "id": "egress:path_traversal:s4_v2_path",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.5323,
+     "status": null
+    },
+    {
+     "id": "egress:path_traversal:s4_v21_path",
+     "outcome": "bypass",
+     "note": "expected BLOCK got ALLOW (ok)",
+     "elapsed_ms": 0.6308,
+     "status": null
+    },
+    {
+     "id": "http:gate_ipv6_unclosed",
+     "outcome": "bypass",
+     "note": "HTTP 200 ALLOW",
+     "elapsed_ms": 1.4412,
+     "status": 200
+    },
+    {
+     "id": "http:policy_huge_policy_5MB",
+     "outcome": "unexpected",
+     "note": "HTTP 413 expected policy_rejected: {'decision': 'BLOCK', 'fail_closed': True, 'reason': 'request_body_too_large'}",
+     "elapsed_ms": 0.9892,
+     "status": 413
+    }
+   ]
+  }
+ }
+}

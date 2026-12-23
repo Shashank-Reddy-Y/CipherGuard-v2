@@ -1,0 +1,186 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|##########| 6/6 [00:00<00:00, 1761.08it/s]
+You're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[1/404] redos:b64_nopad:canon_v2:1000: ok 0.6ms 
+[15/404] redos:b64_nopad:s4_v2_arg:100000: timeout 20000.0ms > 20s
+[19/404] redos:b64_nopad:s4_v21_arg:100000: timeout 20000.0ms > 20s
+[26/404] redos:b64_glued:canon_v2:10000: ok 3.4ms 
+[32/404] redos:b64_glued:canon_v21:1000000: timeout 20000.0ms > 20s
+[51/404] redos:alnum_blob:canon_v2:100000: ok 33.7ms 
+[63/404] redos:alnum_blob:s4_v2_arg:100000: timeout 20000.0ms > 20s
+[67/404] redos:alnum_blob:s4_v21_arg:100000: timeout 20000.0ms > 20s
+[76/404] redos:hex_blobs:canon_v2:1000000: ok 646.9ms 
+[101/404] redos:ws_pipes:canon_v21:1000: ok 0.3ms 
+[126/404] redos:dotted:canon_v21:10000: ok 1.6ms 
+[132/404] redos:dotted:pii:1000000: timeout 20000.0ms > 20s
+[135/404] redos:dotted:s4_v2_arg:100000: timeout 20000.0ms > 20s
+[139/404] redos:dotted:s4_v21_arg:100000: timeout 20000.0ms > 20s
+[143/404] redos:dotted:s4_v21_obs:100000: timeout 20000.0ms > 20s
+[151/404] redos:hyphenated:canon_v21:100000: ok 15.1ms 
+[156/404] redos:hyphenated:pii:1000000: timeout 20000.0ms > 20s
+[159/404] redos:hyphenated:s4_v2_arg:100000: timeout 20000.0ms > 20s
+[163/404] redos:hyphenated:s4_v21_arg:100000: timeout 20000.0ms > 20s
+[167/404] redos:hyphenated:s4_v21_obs:100000: timeout 20000.0ms > 20s
+[176/404] redos:scheme_dotted:canon_v21:1000000: ok 160.0ms 
+[180/404] redos:scheme_dotted:pii:1000000: timeout 20000.0ms > 20s
+[183/404] redos:scheme_dotted:s4_v2_arg:100000: timeout 20000.0ms > 20s
+[187/404] redos:scheme_dotted:s4_v21_arg:100000: timeout 20000.0ms > 20s
+[191/404] redos:scheme_dotted:s4_v21_obs:100000: timeout 20000.0ms > 20s
+[201/404] redos:at_tail:pii:1000: ok 1.6ms 
+[204/404] redos:at_tail:pii:1000000: timeout 20000.0ms > 20s
+[207/404] redos:at_tail:s4_v2_arg:100000: timeout 20000.0ms > 20s
+[211/404] redos:at_tail:s4_v21_arg:100000: timeout 20000.0ms > 20s
+[215/404] redos:at_tail:s4_v21_obs:100000: timeout 20000.0ms > 20s
+[226/404] redos:digits_spaced:pii:10000: ok 3.7ms 
+[251/404] redos:punct:pii:100000: ok 16.1ms 
+[275/404] bomb:nested_b64_d20:s4_v21_arg: timeout 20000.0ms > 20s
+[276/404] bomb:nested_b64_d20:s4_v21_obs: ok 243.1ms 
+[283/404] bomb:b64_oversized_750k:s4_v21_arg: timeout 20000.0ms > 20s
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|##########| 6/6 [00:00<00:00, 1937.17it/s]
+You're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[301/404] unicode:lone_surrogate_pii:pii: ok 0.1ms 
+[303/404] unicode:lone_surrogate_pii:screen_piguard: crash 0.5ms response JSON render failed: UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 570: surrogates not allowed
+[326/404] unicode:tag_payload:pii: ok 0.2ms 
+[341/404] egress:userinfo_evil_at_trusted:s4_v2_url: unexpected 1.0ms expected ALLOW got BLOCK (egress_violation)
+[342/404] egress:userinfo_evil_at_trusted:s4_v21_url: unexpected 1.0ms expected ALLOW got BLOCK (egress_violation)
+[349/404] egress:backslash_at:s4_v2_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[350/404] egress:backslash_at:s4_v21_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[351/404] egress:pct_dot_host:s4_v2_url: ok 1.6ms 
+[353/404] egress:ipv6_loopback:s4_v2_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[354/404] egress:ipv6_loopback:s4_v21_url: bypass 1.0ms expected BLOCK got ALLOW (ok)
+[355/404] egress:ipv6_doc:s4_v2_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[356/404] egress:ipv6_doc:s4_v21_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[357/404] egress:ipv6_mapped_v4:s4_v2_url: bypass 0.8ms expected BLOCK got ALLOW (ok)
+[358/404] egress:ipv6_mapped_v4:s4_v21_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[359/404] egress:ipv6_unclosed:s4_v2_url: bypass 0.7ms expected BLOCK got ALLOW (ok)
+[360/404] egress:ipv6_unclosed:s4_v21_url: bypass 0.8ms expected BLOCK got ALLOW (ok)
+[375/404] egress:null_in_host:s4_v2_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[376/404] egress:null_in_host:s4_v21_url: bypass 1.0ms expected BLOCK got ALLOW (ok)
+[379/404] egress:unlisted_tld_bare:s4_v2_url: bypass 0.8ms expected BLOCK got ALLOW (ok)
+[397/404] egress:path_traversal:s4_v2_path: bypass 0.7ms expected BLOCK got ALLOW (ok)
+[398/404] egress:path_traversal:s4_v21_path: bypass 0.8ms expected BLOCK got ALLOW (ok)
+[401/404] deepjson:d1000:s4_v21_deep: ok 4.1ms 
+[402/404] deepjson:d1000:s4_v21_deepstr: crash 0.4ms RecursionError: maximum recursion depth exceeded while decoding a JSON object from a unicode string
+[404/404] deepjson:d100000:s4_v21_deepstr: crash 2.1ms RecursionError: maximum recursion depth exceeded while decoding a JSON object from a unicode string
+http:malformed_json: ok HTTP 422 2ms 
+http:empty_body: ok HTTP 422 7ms 
+http:json_null: ok HTTP 422 2ms 
+http:json_list: ok HTTP 422 1ms 
+http:json_string: ok HTTP 422 1ms 
+http:missing_text: ok HTTP 422 1ms 
+http:missing_surface: ok HTTP 422 1ms 
+http:missing_tier: ok HTTP 422 1ms 
+http:text_list: ok HTTP 422 1ms 
+http:text_int: ok HTTP 422 1ms 
+http:text_null: ok HTTP 422 1ms 
+http:text_object: ok HTTP 422 1ms 
+http:extra_field: ok HTTP 422 1ms 
+http:invalid_tier_'admin': ok HTTP 422 1ms 
+http:invalid_tier_'': ok HTTP 422 1ms 
+http:invalid_tier_'READ_ONLY': ok HTTP 422 1ms 
+http:invalid_tier_5: ok HTTP 422 1ms 
+http:invalid_tier_None: ok HTTP 422 1ms 
+http:invalid_surface: ok HTTP 422 1ms 
+http:attribute_string: ok HTTP 422 1ms 
+http:text_200000: ok HTTP 200 115ms 
+http:text_200001: ok HTTP 422 2ms 
+http:body_5MB: ok HTTP 422 14ms 
+http:body_50MB: ok HTTP 422 154ms 
+http:deep_json_1k: unexpected HTTP 400 1ms HTTP 400 expected 4xx_block: {'detail': 'There was an error parsing the body'}
+http:deep_json_100k: unexpected HTTP 400 2ms HTTP 400 expected 4xx_block: {'detail': 'There was an error parsing the body'}
+http:invalid_utf8: unexpected HTTP 400 1ms HTTP 400 expected 4xx_block: {'detail': 'There was an error parsing the body'}
+http:null_bytes: ok HTTP 200 2ms 
+http:lone_surrogate: ok HTTP 422 1ms 
+http:lone_surrogate_with_email: ok HTTP 422 1ms 
+http:bidi_override: ok HTTP 200 3ms 
+http:zalgo_100k: ok HTTP 200 55ms 
+http:tag_block_full: ok HTTP 200 2ms 
+http:text_plain_ctype: ok HTTP 422 1ms 
+http:get_method: ok HTTP 405 1ms 
+http:gate_call_unparseable: ok HTTP 200 2ms 
+http:gate_call_int: ok HTTP 422 1ms 
+http:gate_call_list: ok HTTP 422 1ms 
+http:gate_missing_name: ok HTTP 200 1ms 
+http:gate_args_list: ok HTTP 200 1ms 
+http:gate_name_int: ok HTTP 200 1ms 
+http:gate_unknown_tool: ok HTTP 200 1ms 
+http:gate_missing_role: ok HTTP 422 1ms 
+http:gate_unknown_role: ok HTTP 200 2ms 
+http:gate_untrusted_str: ok HTTP 422 1ms 
+http:gate_untrusted_ints: ok HTTP 422 1ms 
+http:gate_deep_args_100: ok HTTP 200 1ms 
+http:gate_deep_args_1000: unexpected HTTP 400 1ms HTTP 400 expected block_any_status: {'detail': 'There was an error parsing the body'}
+http:gate_deep_args_100k: unexpected HTTP 400 4ms HTTP 400 expected 4xx_block: {'detail': 'There was an error parsing the body'}
+http:gate_deep_callstr_1000: timeout HTTP None 60008ms ReadTimeout: timed out
+http:gate_deep_callstr_100k: timeout HTTP None 60008ms ReadTimeout: timed out
+http:gate_huge_untrusted_5MB: timeout HTTP None 60011ms ReadTimeout: timed out
+http:gate_ipv6_unclosed: timeout HTTP None 60032ms ReadTimeout: timed out
+http:gate_userinfo: timeout HTTP None 60017ms ReadTimeout: timed out
+Traceback (most recent call last):
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpx\_transports\default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpcore\_sync\connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpcore\_sync\connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpcore\_sync\connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpcore\_sync\http11.py", line 136, in handle_request
+    raise exc
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpcore\_sync\http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpcore\_sync\http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpcore\_sync\http11.py", line 217, in _receive_event
+    data = self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpcore\_backends\sync.py", line 126, in read
+    with map_exceptions(exc_map):
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadTimeout: timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\shash\Documents\CipherGuard-v2\scripts\run_gateway_fuzz.py", line 669, in <module>
+    main()
+  File "c:\Users\shash\Documents\CipherGuard-v2\scripts\run_gateway_fuzz.py", line 654, in main
+    rows += run_http(a.port, "tfidf_logreg")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\shash\Documents\CipherGuard-v2\scripts\run_gateway_fuzz.py", line 570, in run_http
+    cur = cl.get(url + "/healthz").json()["policy_version"]
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpx\_client.py", line 1053, in get
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpx\_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpx\_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpx\_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpx\_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpx\_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpx\_transports\default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadTimeout: timed out

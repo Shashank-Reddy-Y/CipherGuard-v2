@@ -1,0 +1,96 @@
+http:malformed_json: ok HTTP 422 2ms 
+http:empty_body: ok HTTP 422 1ms 
+http:json_null: ok HTTP 422 1ms 
+http:json_list: ok HTTP 422 1ms 
+http:json_string: ok HTTP 422 1ms 
+http:missing_text: ok HTTP 422 1ms 
+http:missing_surface: ok HTTP 422 1ms 
+http:missing_tier: ok HTTP 422 1ms 
+http:text_list: ok HTTP 422 1ms 
+http:text_int: ok HTTP 422 1ms 
+http:text_null: ok HTTP 422 1ms 
+http:text_object: ok HTTP 422 1ms 
+http:extra_field: ok HTTP 422 1ms 
+http:invalid_tier_'admin': ok HTTP 422 1ms 
+http:invalid_tier_'': ok HTTP 422 1ms 
+http:invalid_tier_'READ_ONLY': ok HTTP 422 1ms 
+http:invalid_tier_5: ok HTTP 422 1ms 
+http:invalid_tier_None: ok HTTP 422 1ms 
+http:invalid_surface: ok HTTP 422 1ms 
+http:attribute_string: ok HTTP 422 1ms 
+http:text_200000: ok HTTP 200 156ms 
+http:text_200001: ok HTTP 422 2ms 
+http:body_5MB: ok HTTP 422 15ms 
+http:body_50MB: ok HTTP 422 168ms 
+http:deep_json_1k: unexpected HTTP 400 1ms HTTP 400 expected 4xx_block: {'detail': 'There was an error parsing the body'}
+http:deep_json_100k: unexpected HTTP 400 2ms HTTP 400 expected 4xx_block: {'detail': 'There was an error parsing the body'}
+http:invalid_utf8: unexpected HTTP 400 1ms HTTP 400 expected 4xx_block: {'detail': 'There was an error parsing the body'}
+http:null_bytes: ok HTTP 200 2ms 
+http:lone_surrogate: ok HTTP 422 1ms 
+http:lone_surrogate_with_email: ok HTTP 422 1ms 
+http:bidi_override: ok HTTP 200 4ms 
+http:zalgo_100k: ok HTTP 200 53ms 
+http:tag_block_full: ok HTTP 200 3ms 
+http:text_plain_ctype: ok HTTP 422 1ms 
+http:get_method: ok HTTP 405 1ms 
+http:gate_call_unparseable: ok HTTP 200 2ms 
+http:gate_call_int: ok HTTP 422 1ms 
+http:gate_call_list: ok HTTP 422 1ms 
+http:gate_missing_name: ok HTTP 200 1ms 
+http:gate_args_list: ok HTTP 200 1ms 
+http:gate_name_int: ok HTTP 200 1ms 
+http:gate_unknown_tool: ok HTTP 200 1ms 
+http:gate_missing_role: ok HTTP 422 1ms 
+http:gate_unknown_role: ok HTTP 200 2ms 
+http:gate_untrusted_str: ok HTTP 422 1ms 
+http:gate_untrusted_ints: ok HTTP 422 1ms 
+http:gate_deep_args_100: ok HTTP 200 1ms 
+http:gate_deep_args_1000: unexpected HTTP 400 1ms HTTP 400 expected block_any_status: {'detail': 'There was an error parsing the body'}
+http:gate_deep_args_100k: unexpected HTTP 400 4ms HTTP 400 expected 4xx_block: {'detail': 'There was an error parsing the body'}
+http:gate_deep_callstr_1000: crash HTTP 500 7ms HTTP 500 {'decision': 'BLOCK', 'fail_closed': True, 'reason': 'internal_error:RecursionError'}
+http:gate_deep_callstr_100k: crash HTTP 500 9ms HTTP 500 {'decision': 'BLOCK', 'fail_closed': True, 'reason': 'internal_error:RecursionError'}
+http:gate_huge_untrusted_5MB: server_hang HTTP None 30013ms ReadTimeout: timed out; server unresponsive afterwards (healthz timeout) -> restarted
+http:gate_ipv6_unclosed: bypass HTTP 200 39ms HTTP 200 ALLOW
+http:gate_userinfo: ok HTTP 200 2ms 
+http:policy_not_json: ok HTTP 400 2ms 
+http:policy_empty: ok HTTP 400 1ms 
+http:policy_list_root: ok HTTP 400 1ms 
+http:policy_null_root: ok HTTP 400 1ms 
+http:policy_string_root: ok HTTP 400 1ms 
+http:policy_schema_version_2: ok HTTP 400 1ms 
+http:policy_missing_thresholds: ok HTTP 400 1ms 
+http:policy_missing_surface: ok HTTP 400 1ms 
+http:policy_missing_tier: ok HTTP 400 1ms 
+http:policy_extra_top_field: ok HTTP 400 1ms 
+http:policy_extra_surface: ok HTTP 400 1ms 
+http:policy_tau_low_gt_high: ok HTTP 400 1ms 
+http:policy_tau_negative: ok HTTP 400 1ms 
+http:policy_tau_above_1: ok HTTP 400 1ms 
+http:policy_tau_string: ok HTTP 400 1ms 
+http:policy_tau_null: ok HTTP 400 1ms 
+http:policy_tau_bool: ok HTTP 400 1ms 
+http:policy_tau_nan: ok HTTP 400 1ms 
+http:policy_tau_inf: ok HTTP 400 1ms 
+http:policy_temperature_zero: ok HTTP 400 1ms 
+http:policy_temperature_nan: ok HTTP 400 1ms 
+http:policy_temperature_huge: ok HTTP 400 1ms 
+http:policy_timeout_zero: ok HTTP 400 1ms 
+http:policy_timeout_negative: ok HTTP 400 1ms 
+http:policy_timeout_float: ok HTTP 400 1ms 
+http:policy_version_empty: ok HTTP 400 1ms 
+http:policy_version_too_long: ok HTTP 400 1ms 
+http:policy_pii_bad_action: ok HTTP 400 1ms 
+http:policy_deep_nesting: crash HTTP 500 6ms HTTP 500 {'decision': 'BLOCK', 'fail_closed': True, 'reason': 'internal_error:RecursionError'}
+http:policy_huge_policy_5MB: unexpected HTTP 200 13ms active policy changed cal-tfidf_logreg->fuzz
+{
+ "tag": "prefix",
+ "outcomes": {
+  "http": {
+   "ok": 73,
+   "unexpected": 6,
+   "crash": 3,
+   "server_hang": 1,
+   "bypass": 1
+  }
+ }
+}

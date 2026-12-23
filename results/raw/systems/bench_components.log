@@ -1,0 +1,103 @@
+  stage1_canon/v2: done
+  stage1_canon/v2.1: done
+  pii_side_route/regex (gateway): done
+  pii_side_route/presidio en_core_web_lg: done
+  router: done
+  stage4 v2: 7471 calls done
+  stage4 v2.1: 7471 calls done
+C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\sklearn\linear_model\_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+  stage2_model/tfidf_logreg: done
+You're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  stage2_model/piguard b1: done
+  piguard b16: done
+You're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+  stage2_model/protectai_v2 b1: done
+  protectai_v2 b16: done
+     component                     variant    n  n_invalid_timing    p50_ms    p95_ms    p99_ms   mean_ms    max_ms
+  stage1_canon                          v2 1000                 1     0.130     0.638     1.054     0.219     2.538
+  stage1_canon                        v2.1 1000                 6     0.149     0.823     1.725     0.263     3.000
+pii_side_route             regex (gateway) 1000                 0     0.076     0.363     0.495     0.120     0.641
+pii_side_route     presidio en_core_web_lg  200                 0    24.652   124.428   165.155    42.883   436.115
+ stage2_router with timeout pool (gateway) 1000                 0     0.022     0.032     0.083     0.024     0.166
+ stage2_router                      inline 1000                 0     0.002     0.003     0.003     0.002     0.007
+   stage4_gate                          v2 7471               201     0.053     2.266     3.469     0.575     4.464
+   stage4_gate                        v2.1 7471               124     0.072     2.577     4.563     0.686     5.472
+  stage2_model                tfidf_logreg 1000                 0     0.606     0.919     1.136     0.639     4.266
+  stage2_model                  piguard b1  200                 1   368.415  1960.744  2913.155   594.201  3756.648
+  stage2_model                 piguard b16   13                 0 15801.669 24385.271 28985.161 13118.206 30135.134
+  stage2_model             protectai_v2 b1  200                 1   380.204  2033.445  3262.928   621.352  4017.258
+  stage2_model            protectai_v2 b16   13                 0 15127.100 24855.004 29345.004 12961.897 30467.504
+{
+ "token_stats": {
+  "bipia": {
+   "n": 65,
+   "chars_median": 1375.0,
+   "tokens_min": 9,
+   "tokens_median": 249.0,
+   "tokens_p95": 746.5999999999993,
+   "tokens_max": 1399,
+   "frac_over_512_tokens": 0.1076923076923077
+  },
+  "deepset": {
+   "n": 70,
+   "chars_median": 68.0,
+   "tokens_min": 6,
+   "tokens_median": 19.5,
+   "tokens_p95": 99.55,
+   "tokens_max": 184,
+   "frac_over_512_tokens": 0.0
+  },
+  "obfuscated": {
+   "n": 65,
+   "chars_median": 1144.0,
+   "tokens_min": 21,
+   "tokens_median": 298.0,
+   "tokens_p95": 1026.9999999999995,
+   "tokens_max": 3242,
+   "frac_over_512_tokens": 0.26153846153846155
+  },
+  "all": {
+   "n": 200,
+   "chars_median": 628.0,
+   "tokens_min": 6,
+   "tokens_median": 184.5,
+   "tokens_p95": 822.8499999999987,
+   "tokens_max": 3242,
+   "frac_over_512_tokens": 0.12
+  }
+ },
+ "info": {
+  "stage4": {
+   "n_calls": 7471,
+   "by_bench": {
+    "agentdojo": 4275,
+    "injecagent": 3196
+   },
+   "payload_json_bytes": {
+    "p50": 798.0,
+    "p95": 5084.5,
+    "max": 65800
+   },
+   "v2_reproduction": {
+    "n_compared": 7132,
+    "n_mismatch_decision_or_rule_hits": 0
+   }
+  },
+  "models": {
+   "tfidf_fit_seconds": 0.5727646999293938,
+   "piguard": {
+    "repo": "leolee99/PIGuard",
+    "revision": "dd78b24e330193a22d2293ac66922dd4f982f563",
+    "max_length": 512,
+    "stride": 128
+   },
+   "protectai_v2": {
+    "repo": "protectai/deberta-v3-base-prompt-injection-v2",
+    "revision": "90c9989b1a342275dd0d1a95aad283c04e075671",
+    "max_length": 512,
+    "stride": 128
+   }
+  }
+ }
+}

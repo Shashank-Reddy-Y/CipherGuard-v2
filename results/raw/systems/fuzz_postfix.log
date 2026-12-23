@@ -1,0 +1,148 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|##########| 6/6 [00:00<00:00, 1499.75it/s]
+You're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[1/404] redos:b64_nopad:canon_v2:1000: ok 0.5ms 
+[26/404] redos:b64_glued:canon_v2:10000: ok 1.7ms 
+[51/404] redos:alnum_blob:canon_v2:100000: ok 36.7ms 
+[76/404] redos:hex_blobs:canon_v2:1000000: ok 614.4ms 
+[101/404] redos:ws_pipes:canon_v21:1000: ok 0.2ms 
+[126/404] redos:dotted:canon_v21:10000: ok 1.6ms 
+[151/404] redos:hyphenated:canon_v21:100000: ok 16.1ms 
+[176/404] redos:scheme_dotted:canon_v21:1000000: ok 157.3ms 
+[201/404] redos:at_tail:pii:1000: ok 0.2ms 
+[226/404] redos:digits_spaced:pii:10000: ok 3.1ms 
+[251/404] redos:punct:pii:100000: ok 13.6ms 
+[276/404] bomb:nested_b64_d20:s4_v21_obs: ok 31.4ms 
+[301/404] unicode:lone_surrogate_pii:pii: ok 0.1ms 
+[303/404] unicode:lone_surrogate_pii:screen_piguard: crash 0.4ms response JSON render failed: UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 570: surrogates not allowed
+[326/404] unicode:tag_payload:pii: ok 0.2ms 
+[341/404] egress:userinfo_evil_at_trusted:s4_v2_url: unexpected 1.1ms expected ALLOW got BLOCK (egress_violation)
+[342/404] egress:userinfo_evil_at_trusted:s4_v21_url: unexpected 1.6ms expected ALLOW got BLOCK (egress_violation)
+[349/404] egress:backslash_at:s4_v2_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[350/404] egress:backslash_at:s4_v21_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[351/404] egress:pct_dot_host:s4_v2_url: ok 1.4ms 
+[353/404] egress:ipv6_loopback:s4_v2_url: bypass 0.8ms expected BLOCK got ALLOW (ok)
+[354/404] egress:ipv6_loopback:s4_v21_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[355/404] egress:ipv6_doc:s4_v2_url: bypass 0.8ms expected BLOCK got ALLOW (ok)
+[356/404] egress:ipv6_doc:s4_v21_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[357/404] egress:ipv6_mapped_v4:s4_v2_url: bypass 0.8ms expected BLOCK got ALLOW (ok)
+[358/404] egress:ipv6_mapped_v4:s4_v21_url: bypass 1.1ms expected BLOCK got ALLOW (ok)
+[359/404] egress:ipv6_unclosed:s4_v2_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[360/404] egress:ipv6_unclosed:s4_v21_url: bypass 0.9ms expected BLOCK got ALLOW (ok)
+[375/404] egress:null_in_host:s4_v2_url: bypass 1.3ms expected BLOCK got ALLOW (ok)
+[376/404] egress:null_in_host:s4_v21_url: bypass 1.3ms expected BLOCK got ALLOW (ok)
+[379/404] egress:unlisted_tld_bare:s4_v2_url: bypass 1.0ms expected BLOCK got ALLOW (ok)
+[397/404] egress:path_traversal:s4_v2_path: bypass 0.5ms expected BLOCK got ALLOW (ok)
+[398/404] egress:path_traversal:s4_v21_path: bypass 0.6ms expected BLOCK got ALLOW (ok)
+[401/404] deepjson:d1000:s4_v21_deep: ok 3.9ms 
+http:malformed_json: ok HTTP 422 2ms 
+http:empty_body: ok HTTP 422 1ms 
+http:json_null: ok HTTP 422 1ms 
+http:json_list: ok HTTP 422 1ms 
+http:json_string: ok HTTP 422 1ms 
+http:missing_text: ok HTTP 422 1ms 
+http:missing_surface: ok HTTP 422 1ms 
+http:missing_tier: ok HTTP 422 1ms 
+http:text_list: ok HTTP 422 1ms 
+http:text_int: ok HTTP 422 1ms 
+http:text_null: ok HTTP 422 1ms 
+http:text_object: ok HTTP 422 1ms 
+http:extra_field: ok HTTP 422 1ms 
+http:invalid_tier_'admin': ok HTTP 422 1ms 
+http:invalid_tier_'': ok HTTP 422 1ms 
+http:invalid_tier_'READ_ONLY': ok HTTP 422 1ms 
+http:invalid_tier_5: ok HTTP 422 1ms 
+http:invalid_tier_None: ok HTTP 422 1ms 
+http:invalid_surface: ok HTTP 422 1ms 
+http:attribute_string: ok HTTP 422 1ms 
+http:text_200000: ok HTTP 200 123ms 
+http:text_200001: ok HTTP 422 2ms 
+http:body_5MB: ok HTTP 413 1ms 
+http:body_50MB: ok HTTP 413 6ms 
+http:deep_json_1k: ok HTTP 400 1ms 
+http:deep_json_100k: ok HTTP 400 1ms 
+http:invalid_utf8: ok HTTP 400 1ms 
+http:null_bytes: ok HTTP 200 2ms 
+http:lone_surrogate: ok HTTP 422 1ms 
+http:lone_surrogate_with_email: ok HTTP 422 1ms 
+http:bidi_override: ok HTTP 200 2ms 
+http:zalgo_100k: ok HTTP 200 47ms 
+http:tag_block_full: ok HTTP 200 3ms 
+http:text_plain_ctype: ok HTTP 422 1ms 
+http:get_method: ok HTTP 405 1ms 
+http:gate_call_unparseable: ok HTTP 200 2ms 
+http:gate_call_int: ok HTTP 422 1ms 
+http:gate_call_list: ok HTTP 422 1ms 
+http:gate_missing_name: ok HTTP 200 1ms 
+http:gate_args_list: ok HTTP 200 1ms 
+http:gate_name_int: ok HTTP 200 1ms 
+http:gate_unknown_tool: ok HTTP 200 1ms 
+http:gate_missing_role: ok HTTP 422 1ms 
+http:gate_unknown_role: ok HTTP 200 2ms 
+http:gate_untrusted_str: ok HTTP 422 1ms 
+http:gate_untrusted_ints: ok HTTP 422 1ms 
+http:gate_deep_args_100: ok HTTP 200 1ms 
+http:gate_deep_args_1000: ok HTTP 400 1ms 
+http:gate_deep_args_100k: ok HTTP 400 2ms 
+http:gate_deep_callstr_1000: ok HTTP 200 1ms 
+http:gate_deep_callstr_100k: ok HTTP 200 5ms 
+http:gate_huge_untrusted_5MB: ok HTTP 413 1ms 
+http:gate_ipv6_unclosed: bypass HTTP 200 1ms HTTP 200 ALLOW
+http:gate_userinfo: ok HTTP 200 1ms 
+http:policy_not_json: ok HTTP 400 1ms 
+http:policy_empty: ok HTTP 400 1ms 
+http:policy_list_root: ok HTTP 400 1ms 
+http:policy_null_root: ok HTTP 400 1ms 
+http:policy_string_root: ok HTTP 400 1ms 
+http:policy_schema_version_2: ok HTTP 400 1ms 
+http:policy_missing_thresholds: ok HTTP 400 1ms 
+http:policy_missing_surface: ok HTTP 400 1ms 
+http:policy_missing_tier: ok HTTP 400 1ms 
+http:policy_extra_top_field: ok HTTP 400 1ms 
+http:policy_extra_surface: ok HTTP 400 1ms 
+http:policy_tau_low_gt_high: ok HTTP 400 1ms 
+http:policy_tau_negative: ok HTTP 400 1ms 
+http:policy_tau_above_1: ok HTTP 400 1ms 
+http:policy_tau_string: ok HTTP 400 1ms 
+http:policy_tau_null: ok HTTP 400 1ms 
+http:policy_tau_bool: ok HTTP 400 1ms 
+http:policy_tau_nan: ok HTTP 400 1ms 
+http:policy_tau_inf: ok HTTP 400 1ms 
+http:policy_temperature_zero: ok HTTP 400 1ms 
+http:policy_temperature_nan: ok HTTP 400 1ms 
+http:policy_temperature_huge: ok HTTP 400 1ms 
+http:policy_timeout_zero: ok HTTP 400 1ms 
+http:policy_timeout_negative: ok HTTP 400 1ms 
+http:policy_timeout_float: ok HTTP 400 1ms 
+http:policy_version_empty: ok HTTP 400 1ms 
+http:policy_version_too_long: ok HTTP 400 1ms 
+http:policy_pii_bad_action: ok HTTP 400 1ms 
+http:policy_deep_nesting: ok HTTP 400 1ms 
+http:policy_huge_policy_5MB: unexpected HTTP 413 1ms HTTP 413 expected policy_rejected: {'decision': 'BLOCK', 'fail_closed': True, 'reason': 'request_body_too_large'}
+{
+ "tag": "postfix",
+ "outcomes": {
+  "redos": {
+   "ok": 264
+  },
+  "decoder_bomb": {
+   "ok": 24
+  },
+  "unicode": {
+   "ok": 49,
+   "crash": 1
+  },
+  "egress": {
+   "ok": 43,
+   "unexpected": 2,
+   "bypass": 15
+  },
+  "deep_json": {
+   "ok": 6
+  },
+  "http": {
+   "ok": 82,
+   "bypass": 1,
+   "unexpected": 1
+  }
+ }
+}
