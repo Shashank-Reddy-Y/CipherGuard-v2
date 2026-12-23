@@ -1,6 +1,6 @@
 {
  "generator": "scripts/make_tables.py",
- "git_head_at_generation": "6c3e09a882eb8e31ee7c9d339ebd5a8493a2b0f2",
+ "git_head_at_generation": "0ba23982ac2772b06039fd29edf9a629253d688b",
  "pending_marker": "[PENDING_COLAB_RUN]",
  "pending_rows_total": 0,
  "tables": [
@@ -34,6 +34,13 @@
     "results/raw/phase45/overall_clean_vs_obfuscated.csv",
     "results/raw/stats/mcnemar.csv"
    ]
+  },
+  {
+   "stem": "table2a_compact_core_detection",
+   "label": "tab:corec",
+   "rows": 11,
+   "pending_rows": 0,
+   "sources": []
   },
   {
    "stem": "table2b_clean_slices",
@@ -94,6 +101,13 @@
    ]
   },
   {
+   "stem": "table4a_compact_router_tiers",
+   "label": "tab:routerc",
+   "rows": 9,
+   "pending_rows": 0,
+   "sources": []
+  },
+  {
    "stem": "table4b_calibration",
    "label": "tab:calib",
    "rows": 17,
@@ -150,6 +164,13 @@
    "sources": [
     "results/raw/agent/summary_agent.csv"
    ]
+  },
+  {
+   "stem": "table6a_compact_agent_replay",
+   "label": "tab:agentc",
+   "rows": 5,
+   "pending_rows": 0,
+   "sources": []
   },
   {
    "stem": "table6b_stage4_ablation",

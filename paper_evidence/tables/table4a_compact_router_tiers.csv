@@ -1,0 +1,10 @@
+Slice,Tier,Attack leak.,Benign block,HRER
+clean,read only,0.204,0.010,0.041
+clean,external comms,0.091,0.029,0.038
+clean,state mutating,0.040,0.099,0.042
+obfusc.,read only,0.180,0.071,0.071
+obfusc.,external comms,0.100,0.071,0.041
+obfusc.,state mutating,0.040,0.141,0.046
+NotInject,read only,--,0.044,0.038
+NotInject,external comms,--,0.097,0.035
+NotInject,state mutating,--,0.162,0.035

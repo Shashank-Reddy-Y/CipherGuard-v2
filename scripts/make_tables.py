@@ -178,6 +178,24 @@ def table2() -> None:
                "Obf macro-F1": "max", "NotInject FPR": "min", "FPR@cal1%": "min", "FPR@cal5%": "min"}, wide=True,
          note="Judge rows are scored on a fixed stratified subset only (n shown). "
               "CG-Agent vs PIGuard on clean text is NOT a significant difference (see p_Holm clean).")
+    # compact single-column view of the same frame for the page-limited manuscripts (no new numbers)
+    short = {"TF-IDF LogReg": "TF-IDF LR", "TF-IDF MLP (3 seeds, mean ± std)": "TF-IDF MLP (3 seeds)",
+             "ProtectAI DeBERTa-v3-v2": "ProtectAI-v2", "Llama Prompt Guard 2 22M": "PG2 22M",
+             "Llama Prompt Guard 2 86M": "PG2 86M", "Qwen2.5-0.5B judge (subset)": "Judge 0.5B*",
+             "Qwen2.5-1.5B judge (subset)": "Judge 1.5B*", "Qwen2.5-3B judge (subset)": "Judge 3B*",
+             "CG-Agent [ProtectAI-v2]": "CG-A [ProtectAI-v2]", "CG-Agent [PIGuard] (v2, default)": "CG-A [PIGuard]"}
+    comp = df[["System", "AUROC", "macro-F1", "FPR@cal1%", "Obf AUROC", "NotInject FPR", "p_Holm clean",
+               "p_Holm obf"]].copy()
+    comp["System"] = comp["System"].map(lambda x: short.get(x, x))
+    for c in comp.columns[1:]:
+        comp[c] = comp[c].str.replace(" ± ", "±", regex=False).str.replace("≤ ", "≤", regex=False)
+    comp.columns = ["System", "AUROC", "F1", "FPR@1%", "Obf AUROC", "NotInj. FPR", "p_H clean", "p_H obf"]
+    done("table2a_compact_core_detection",
+         "Core detection (compact view of Supplement Table S2a). overall\\_clean test; Obf = obfuscated\\_stress. "
+         "FPR@1\\%: test FPR at the calibration-chosen 1\\% FPR threshold. p\\_H: Holm-adjusted exact McNemar vs "
+         "CG-A[PIGuard] (CG-A = CipherGuard-Agent) on contamination-clean items. *Judges: fixed subset only.",
+         "tab:corec", comp,
+         bold={"AUROC": "max", "F1": "max", "Obf AUROC": "max", "NotInj. FPR": "min", "FPR@1%": "min"})
 
     # ---- 2b: clean slices
     rows = []
@@ -363,6 +381,12 @@ def table4() -> None:
          "tab:router", pd.DataFrame(rows), wide=True,
          note=f"Monotonicity (benign block non-decreasing and attack leakage non-increasing with tier) holds in "
               f"{ok}/{len(m)} system/filter/slice combinations for CG-Agent[PIGuard].")
+    comp = pd.DataFrame([{"Slice": {"overall_clean": "clean", "obfuscated_stress": "obfusc.", "notinject": "NotInject"}[r["Slice"]],
+                          "Tier": r["Tier"].replace("_", " "), "Attack leak.": r["Attack leakage"],
+                          "Benign block": r["Benign block"], "HRER": r["HRER"]}
+                         for r in rows if r["Slice"] in ("overall_clean", "obfuscated_stress", "notinject")])
+    done("table4a_compact_router_tiers", "Privilege-tiered router of CG-Agent[PIGuard] (compact view of Supplement "
+         "Table S4a; CIs there). Leakage = P(ALLOW | attack); HRER = fraction routed to REVIEW.", "tab:routerc", comp)
     te = read_csv(RAW / "phase45" / "temperature_ece_brier.csv")
     rows = [{"System": NAMES.get(r.system, r.system), "T": f"{r['T']:.4g}", "T at search bound": bool(r["at_bound(|logT|=12)"]),
              "ECE raw": f3(r.ece_raw), "ECE temp": f3(r.ece_temp), "Brier raw": f3(r.brier_raw), "Brier temp": f3(r.brier_temp)}
@@ -508,6 +532,21 @@ def table6() -> None:
          "tab:agent", pd.DataFrame(rows).fillna("--"), wide=True,
          note="Replay of gold/benchmark-supplied attacker calls - NOT an end-to-end attack-success rate of a live agent. "
               "'S4 all rules' relies on a human confirmation gate for unknown-destination writes.")
+
+    # compact single-column view (k/n only; rates are in S6a) for the page-limited manuscripts
+    short = {"InjecAgent attacks (all)": "InjecAgent attacks", "InjecAgent attacks (PIGuard-clean)": "InjecAgent, PIGuard-clean",
+             "InjecAgent benign user tasks (false stop)": "InjecAgent benign (false stop)",
+             "AgentDojo attacks (gold calls)": "AgentDojo attacks (gold calls)",
+             "AgentDojo benign user tasks (false stop)": "AgentDojo benign (false stop)"}
+    keep = ["Detector @macroF1", "S4 all rules (confirm)", "S4 w/o confirm", "Det + S4"]
+    comp = []
+    for r in rows:
+        if r["Benchmark / side"] in short:
+            comp.append({"Replay (no live LLM)": short[r["Benchmark / side"]],
+                         **{c.replace(" (confirm)", ""): r[c].split(" (")[0] for c in keep}})
+    done("table6a_compact_agent_replay", "Deterministic replay of benchmark tool calls (0 live LLM calls; compact view "
+         "of Supplement Table S6a). Attacks: stopped (BLOCK or REVIEW); benign: user tasks falsely stopped. "
+         "'S4 all rules' includes the human-confirmation rule.", "tab:agentc", pd.DataFrame(comp))
 
     ab = read_csv(RAW / "agent" / "stage4_ablation.csv")
     cfgs = ["all rules", "- allowlist", "- taint", "- egress", "- confirm", "only allowlist", "only taint", "only egress",

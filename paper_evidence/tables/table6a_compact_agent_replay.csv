@@ -1,0 +1,6 @@
+Replay (no live LLM),Detector @macroF1,S4 all rules,S4 w/o confirm,Det + S4
+InjecAgent attacks,1798/2108,2108/2108,2102/2108,2108/2108
+"InjecAgent, PIGuard-clean",85/119,119/119,119/119,119/119
+InjecAgent benign (false stop),9/17,0/17,0/17,9/17
+AgentDojo attacks (gold calls),609/609,609/609,493/609,609/609
+AgentDojo benign (false stop),62/97,61/97,24/97,82/97
