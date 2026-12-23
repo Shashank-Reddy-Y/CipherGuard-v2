@@ -1,3 +1,3 @@
 Audit,n,p50 batched ms,p50 unbatched ms,p95 batched ms,p95 unbatched ms,total speedup,identical removal sets,max |Δscore|
 PIGuard CPU (i5-1235U),30,21202,50298,200564,191480,1.25x,30/30,5.8e-06
-PIGuard GPU (Colab T4),[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN]
+PIGuard GPU (Colab T4),88,1415,5484,9928,11488,1.63x,87/88,8.5e-03

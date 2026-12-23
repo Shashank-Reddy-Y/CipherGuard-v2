@@ -1,39 +1,42 @@
-# HANDOFF — resume point (2026-12-23, end of Phase 8; branch `research/phase8` from `ce6f1ac`)
+# HANDOFF — resume point (2026-12-23, Phase 8 + Colab fill; branch `research/phase8` from `ce6f1ac`)
 
 Read: this file, `CLAUDE.md`, `paper_evidence/CLAIMS_LEDGER.md`, `paper_evidence/LITERATURE_CHECK.md`,
 `paper_evidence/PHASE7_FINDINGS.md`, `paper_evidence/PHASE6_FINDINGS.md`, `paper_evidence/BLOCKED_ITEMS.md`.
-Next: **Phase 9** (`paper/main.tex`) — NOT started; wait for go-ahead (ideally after the Colab `_gpu_t4` files land).
+Next: **Phase 9** (`paper/main.tex`) — NOT started; wait for go-ahead. All Colab slots are now filled.
 Phase 1–7 notes: git history of this file.
 
 ## Environment
 Main venv `CipherGuard/` (Py 3.11.9, torch 2.16 CPU, i5-1235U, 15.7 GB). AgentDojo in `.venv_agentdojo/`.
-pytest: 139 passed. **GNU make is NOT installed on this machine**: the Makefile targets delegate to
-`scripts/run_evidence.py`, so `python scripts/run_evidence.py {analysis,tables,figures,evidence}` == `make <target>`.
+pytest: 139 passed. **GNU make is NOT installed**: `python scripts/run_evidence.py {analysis,tables,figures,evidence}`
+== `make <target>` (`--force-analysis` to re-run the 10k-bootstrap analysis unconditionally).
 
 ## Phase 8 — what exists
-* `scripts/make_tables.py` → `paper_evidence/tables/table{1a..7d}_*.{csv,tex}` (23 tables) + `tables_manifest.json`
-  (per-table source files, pending counts, git HEAD). Zero metric literals; every read printed as `[read] <path>`.
-  Asserts: v2 per-transform recompute == Phase 4.5 CSV; v2.1 == Phase 6 CSV; homoglyph/zero-width v2.1 views
-  byte-identical to v2 (stored logits reused).
-* `scripts/make_figures.py` → `paper_evidence/figures/fig{1..6}_*.pdf` + 300-dpi PNG (Okabe-Ito, validated).
-  Fig 3c recomputes ECE from preds and asserts equality with `temperature_ece_brier.csv`. PNGs visually checked.
-* `scripts/evidence_common.py` (I/O + LaTeX helpers; tests in `tests/test_phase8_evidence.py`).
-* `scripts/run_evidence.py`: re-runs `run_eval.py analyze` + `report_phase45.py` only when a `preds/*.jsonl` is newer
-  than `summary_main.csv` (full 10k-bootstrap analysis), then tables/figures.
-* `paper/references.bib` (32 entries; 28 verified, 3 corrected, 1 `[UNVERIFIED]` = Holm 1979) and
-  `paper_evidence/LITERATURE_CHECK.md` (verification table + positioning matrix).
-* `paper_evidence/CLAIMS_LEDGER.md`: 20 headline claims → raw file → table/fig, overclaim bans, Colab slot map.
+* `scripts/make_tables.py` → 23 tables `paper_evidence/tables/table{1a..7d}_*.{csv,tex}` + `tables_manifest.json`;
+  zero metric literals; **0 `[PENDING_COLAB_RUN]` rows**. T5d recomputes a paired exact McNemar from the per-row
+  downstream JSONL; T2b has a judge-subset AUROC column (like-for-like judges vs detectors).
+* `scripts/make_figures.py` → `paper_evidence/figures/fig{1..6}_*.{pdf,png}` (Fig 4c = PIGuard GPU Pareto, filled).
+* `paper/references.bib` (32; 1 `[UNVERIFIED]` = Holm 1979), `LITERATURE_CHECK.md`, `CLAIMS_LEDGER.md` (C1–C25).
 
-## Pending Colab slots (16 table rows + Fig 4c panel; fill automatically on `run_evidence.py evidence`)
-`preds/prompt_guard_2_{22m,86m}.jsonl`, `preds/judge_qwen2.5-{1.5b,3b}.jsonl` (T2a/b/c),
-`downstream/downstream_qwen2.5-{3b,7b-4bit}_summary.json` (T5d), `attribution/pareto_piguard_gpu_t4_summary.csv`
-(T5a, Fig 4c), `attribution/batching_audit_gpu_t4_summary.json` (T5c). New preds also change Holm corrections.
+## Colab T4 results (imported from `colab_results.zip`, commit c4c358a, manifests `-dirty`)
+Files: `preds/prompt_guard_2_{22m,86m}.jsonl`, `preds/judge_qwen2.5-{1.5b,3b}.jsonl`,
+`downstream/downstream_qwen2.5-3b{.jsonl,_summary.json}`, `attribution/{pareto_piguard,batching_audit}_gpu_t4*`,
+manifests `score_{prompt_guard_2_*,judge_qwen2.5-{1.5b,3b}}.json`, `phase5_*_gpu_t4.json`, `downstream_qwen2.5-3b.json`.
+Bundle's stale copies of existing `score_*.json` were NOT imported. ids/labels/splits verified identical.
+Re-analysis: existing metrics/CIs/thresholds unchanged; only Holm p moved (family 16→24; C1 now 8.55e-22).
+E2 (7B 4-bit) skipped (optional) → row omitted from T5d.
+
+## New findings that change Phase 9 framing (see ledger C8, C21–C25)
+* PIGuard attribution: **LOO beats guided beam** (k=6 flip 0.693 vs 0.500); no "beam search is better" claim.
+* Prompt Guard 2 AUROC 0.801 / 0.854 ≪ PIGuard 0.971; PG2 temperature scaling degenerate.
+* 3B judge ≈ small classifiers on the judge subset (0.818 vs PG2-86M 0.851, ProtectAI 0.751); PIGuard 0.954.
+* Downstream (Qwen2.5-3B, self-judged): ASR 0.233→0.153, paired p=0.029; benign utility 0.79→0.73, p=0.18.
+* GPU batching: 87/88 identical removal sets (not bit-identical, max |Δscore| 8.5e-3).
 
 ## Caveats to carry into Phase 9
-* Literature corrections: "From Detection to Decision: Calibration and **Deferral**…" = arXiv:2610.20907 (preprint,
-  not "Referral"); PISanitizer = arXiv:2511.10720 preprint (no EMNLP venue found); DecipherGuard cite as arXiv
-  (comment says APSEC 2026, no DOI found); Presidio repo now redirects to `data-privacy-stack/presidio`.
-* PHASE7_FINDINGS says 508 fuzz cases/run; `fuzz_report.json` says **488** (ledger §C).
-* All Phase 6/7 caveats still apply (replay ≠ live rollout, confirmation-gate dependence, CPU-only timings,
-  unpatched egress gaps, v2.1 not held-out on the obfuscated slice).
-* `.tex` tables not compiled here (no LaTeX toolchain checked); they use booktabs + `\resizebox` + `table*` for wide ones.
+* Literature: "Calibration and **Deferral**" = arXiv:2610.20907 (preprint); PISanitizer arXiv:2511.10720 preprint;
+  DecipherGuard cite as arXiv; Presidio repo redirects to `data-privacy-stack/presidio`.
+* Fuzz: use **488** cases/run (not 508; ledger §C). Replay ≠ live rollout; confirmation-gate dependence; CPU-only
+  timings; unpatched egress gaps; v2.1 not held-out on the obfuscated slice.
+* `.tex` not compiled locally (no LaTeX toolchain); compile in Overleaf / TeX Live.
+* Untracked, intentionally not committed: `colab_results.zip`; `notebooks/colab_gpu_runs.ipynb` local edits are
+  outputs of a failed local (non-Colab) run.

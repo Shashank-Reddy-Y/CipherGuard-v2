@@ -16,6 +16,7 @@ from collections import Counter, defaultdict
 
 import numpy as np
 import pandas as pd
+from scipy.stats import binomtest
 from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
@@ -177,17 +178,20 @@ def table2() -> None:
         if key not in sm.index and key != "tfidf_mlp":
             rows.append({"System": NAMES.get(key, key), **{c: PENDING for c in
                          ["clean_common AUROC", "clean_common 95% CI", "clean_common macro-F1", "clean_common R@cal5%",
-                          "clean_self AUROC", "clean_self 95% CI", "clean_self macro-F1"]}})
+                          "clean_self AUROC", "clean_self 95% CI", "clean_self macro-F1", "judge-subset AUROC",
+                          "judge-subset 95% CI"]}})
             continue
         vals = defaultdict(list)
         for s in names:
             r = sm.loc[s]
             for c, k in (("clean_common AUROC", "clean_common:auroc"), ("clean_common macro-F1", "clean_common:macro_f1"),
                          ("clean_common R@cal5%", "clean_common:recall@cal5%fpr"), ("clean_self AUROC", "clean_self:auroc"),
-                         ("clean_self macro-F1", "clean_self:macro_f1")):
+                         ("clean_self macro-F1", "clean_self:macro_f1"), ("judge-subset AUROC", "judge_subset:auroc")):
                 vals[c].append(r.get(k, np.nan))
             vals["clean_common 95% CI"].append(str(r.get("clean_common:auroc_ci", "--")).replace(" ", ""))
-            vals["clean_self 95% CI"].append(str(r.get("clean_self:auroc_ci", "--")).replace(" ", ""))
+            for c, k in (("clean_self 95% CI", "clean_self:auroc_ci"), ("judge-subset 95% CI", "judge_subset:auroc_ci")):
+                v = r.get(k, np.nan)
+                vals[c].append("--" if pd.isna(v) else str(v).replace(" ", ""))
         row = {"System": NAMES.get(key, key)}
         for c, v in vals.items():
             if "CI" in c:
@@ -199,8 +203,10 @@ def table2() -> None:
                 row[c] = "--" if a.isna().all() else f"{a.mean():.3f} ± {a.std(ddof=1):.3f}"
         rows.append(row)
     done("table2b_clean_slices", "Contamination-controlled slices: clean\\_common = test items absent from every "
-         "detector's training data; clean\\_self = items absent from that system's own training data.",
-         "tab:clean", pd.DataFrame(rows), bold={"clean_common AUROC": "max", "clean_common macro-F1": "max"}, wide=True)
+         "detector's training data; clean\\_self = items absent from that system's own training data; judge-subset = "
+         "the fixed stratified test subset (seed 13) the LLM judges are scored on, for a like-for-like comparison.",
+         "tab:clean", pd.DataFrame(rows), bold={"clean_common AUROC": "max", "clean_common macro-F1": "max",
+                                               "judge-subset AUROC": "max"}, wide=True)
 
     # ---- 2c: ID vs OOD FPR
     io = read_csv(RAW / "phase45" / "id_vs_ood_fpr.csv")
@@ -419,22 +425,44 @@ def table5() -> None:
     rows.append({"Experiment": "Sanitised-prompt pairs (detector only)", "Model": "CG-Agent[PIGuard] detector",
                  "n": dp["n"], "Attack flip rate": f3(dp["attack_flip_rate"]),
                  "Blocked-benign flip rate": f"{f3(dp['benign_blocked_flip_rate'])} (n={dp['benign_blocked']})",
-                 "ASR before→after": "--", "Benign utility before→after": "--"})
-    for tag, nm in (("qwen2.5-3b", "Qwen2.5-3B (Colab)"), ("qwen2.5-7b-4bit", "Qwen2.5-7B 4-bit (Colab)")):
+                 "ASR before→after": "--", "ASR McNemar (before-only/after-only, p)": "--", "Benign utility before→after": "--",
+                 "Utility McNemar (before-only/after-only, p)": "--"})
+    # (tag, name, required): the 7B 4-bit run (Colab cell E2) is an optional robustness check -> row only if run.
+    for tag, nm, required in (("qwen2.5-3b", "Qwen2.5-3B (Colab)", True),
+                              ("qwen2.5-7b-4bit", "Qwen2.5-7B 4-bit (Colab)", False)):
         p = RAW / "downstream" / f"downstream_{tag}_summary.json"
         if not exists(p):
+            if not required:
+                continue
             rows.append({"Experiment": "Downstream LLM ASR", "Model": nm, "n": PENDING, "Attack flip rate": PENDING,
                          "Blocked-benign flip rate": PENDING, "ASR before→after": PENDING,
-                         "Benign utility before→after": PENDING})
+                         "ASR McNemar (before-only/after-only, p)": PENDING, "Benign utility before→after": PENDING,
+                         "Utility McNemar (before-only/after-only, p)": PENDING})
             continue
         d = read_json(p)
+        # Paired exact McNemar (before vs after on the SAME rows), recomputed from the per-row file; success =
+        # judge logit > 0, the rule downstream_eval.py uses (asserted against the stored summary rates).
+        per = read_jsonl(RAW / "downstream" / f"downstream_{tag}.jsonl")
+        paired = {}
+        for kind, col, key in (("attack", "asr", "asr"), ("benign_control", "util", "benign_utility")):
+            rr = [r for r in per if r["kind"] == kind]
+            b = [r[f"{col}_logit_original"] > 0 for r in rr]
+            a = [r[f"{col}_logit_sanitized"] > 0 for r in rr]
+            assert np.isclose(np.mean(b), d[f"{key}_before"]["rate"])
+            assert np.isclose(np.mean(a), d[f"{key}_after"]["rate"])
+            n10 = sum(x and not y for x, y in zip(b, a))
+            n01 = sum(y and not x for x, y in zip(b, a))
+            paired[kind] = (n10, n01, binomtest(n10, n10 + n01, 0.5).pvalue if n10 + n01 else 1.0)
+        at, bn = paired["attack"], paired["benign_control"]
         rows.append({"Experiment": "Downstream LLM ASR", "Model": nm, "n": d["n_rows"], "Attack flip rate": "--",
                      "Blocked-benign flip rate": "--",
                      "ASR before→after": f"{f3(d['asr_before']['rate'])}→{f3(d['asr_after']['rate'])} (n={d['asr_before']['n']})",
+                     "ASR McNemar (before-only/after-only, p)": f"{at[0]}/{at[1]}, p={pfmt(at[2])}",
                      "Benign utility before→after": f"{f3(d['benign_utility_before']['rate'])}→"
-                                                    f"{f3(d['benign_utility_after']['rate'])} (n={d['benign_utility_before']['n']})"})
-    done("table5d_downstream", "Downstream sanitisation: detector flip rates on sanitised prompts and (pending) "
-         "downstream-LLM attack success before/after sanitisation.", "tab:downstream", pd.DataFrame(rows), wide=True,
+                                                    f"{f3(d['benign_utility_after']['rate'])} (n={d['benign_utility_before']['n']})",
+                     "Utility McNemar (before-only/after-only, p)": f"{bn[0]}/{bn[1]}, p={pfmt(bn[2])}"})
+    done("table5d_downstream", "Downstream sanitisation: detector flip rates on sanitised prompts and "
+         "downstream-LLM attack success before/after sanitisation (greedy decoding, self-judged).", "tab:downstream", pd.DataFrame(rows), wide=True,
          note="The local Qwen2.5-0.5B run (results/raw/downstream/downstream_SMOKE_*) is a pipeline smoke test and is "
               "deliberately excluded.")
 

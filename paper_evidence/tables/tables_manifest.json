@@ -1,8 +1,8 @@
 {
  "generator": "scripts/make_tables.py",
- "git_head_at_generation": "ce6f1ac09259d68709e26f3eb4cb825a0d117104",
+ "git_head_at_generation": "6c3e09a882eb8e31ee7c9d339ebd5a8493a2b0f2",
  "pending_marker": "[PENDING_COLAB_RUN]",
- "pending_rows_total": 16,
+ "pending_rows_total": 0,
  "tables": [
   {
    "stem": "table1a_dataset_splits",
@@ -28,7 +28,7 @@
    "stem": "table2a_core_detection",
    "label": "tab:core",
    "rows": 11,
-   "pending_rows": 4,
+   "pending_rows": 0,
    "sources": [
     "results/raw/metrics/summary_main.csv",
     "results/raw/phase45/overall_clean_vs_obfuscated.csv",
@@ -39,14 +39,14 @@
    "stem": "table2b_clean_slices",
    "label": "tab:clean",
    "rows": 11,
-   "pending_rows": 4,
+   "pending_rows": 0,
    "sources": []
   },
   {
    "stem": "table2c_id_vs_ood_fpr",
    "label": "tab:idood",
    "rows": 17,
-   "pending_rows": 4,
+   "pending_rows": 0,
    "sources": [
     "results/raw/phase45/id_vs_ood_fpr.csv"
    ]
@@ -54,7 +54,7 @@
   {
    "stem": "table2d_mcnemar",
    "label": "tab:mcnemar",
-   "rows": 16,
+   "rows": 24,
    "pending_rows": 0,
    "sources": [
     "results/raw/stats/mcnemar.csv"
@@ -96,7 +96,7 @@
   {
    "stem": "table4b_calibration",
    "label": "tab:calib",
-   "rows": 13,
+   "rows": 17,
    "pending_rows": 0,
    "sources": [
     "results/raw/phase45/temperature_ece_brier.csv"
@@ -105,10 +105,11 @@
   {
    "stem": "table5a_attribution_pareto",
    "label": "tab:pareto",
-   "rows": 19,
-   "pending_rows": 1,
+   "rows": 36,
+   "pending_rows": 0,
    "sources": [
-    "results/raw/attribution/pareto_tfidf_logreg_summary.csv"
+    "results/raw/attribution/pareto_tfidf_logreg_summary.csv",
+    "results/raw/attribution/pareto_piguard_gpu_t4_summary.csv"
    ]
   },
   {
@@ -124,18 +125,21 @@
    "stem": "table5c_batching_audit",
    "label": "tab:batching",
    "rows": 2,
-   "pending_rows": 1,
+   "pending_rows": 0,
    "sources": [
-    "results/raw/attribution/batching_audit_summary.json"
+    "results/raw/attribution/batching_audit_summary.json",
+    "results/raw/attribution/batching_audit_gpu_t4_summary.json"
    ]
   },
   {
    "stem": "table5d_downstream",
    "label": "tab:downstream",
-   "rows": 3,
-   "pending_rows": 2,
+   "rows": 2,
+   "pending_rows": 0,
    "sources": [
-    "results/raw/attribution/downstream_pairs_summary.json"
+    "results/raw/attribution/downstream_pairs_summary.json",
+    "results/raw/downstream/downstream_qwen2.5-3b_summary.json",
+    "results/raw/downstream/downstream_qwen2.5-3b.jsonl"
    ]
   },
   {

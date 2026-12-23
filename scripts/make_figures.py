@@ -241,8 +241,14 @@ def fig4() -> None:
                 dd = dd[dd.budget_beam == 5]
             dd = dd.sort_values("budget_cap")
             ax.plot(dd.mean_pct_tokens_deleted, dd.flip_rate, color=c, marker=mk, ms=4, label=lab)
+            for _, r in dd.iterrows():
+                if m != "loo":
+                    ax.annotate(f"k={int(r.budget_cap)}", (r.mean_pct_tokens_deleted, r.flip_rate),
+                                textcoords="offset points", xytext=(2, 5) if m == "random" else (4, -9),
+                                fontsize=5.5, color="#333333")
         ax.set_xlabel("Mean % tokens deleted"), ax.set_ylabel("Decision flip rate")
-        ax.set_title("PIGuard (GPU T4)", fontsize=7)
+        ax.set_ylim(0, max(0.7, float(g.flip_rate.max()) + 0.08))
+        ax.set_title(f"PIGuard (GPU T4), n={int(g.n.iloc[0])}", fontsize=7)
     else:
         pending_panel(ax, "PIGuard Pareto (Colab cell F,\npareto_piguard_gpu_t4_summary.csv)")
         ax.set_title("PIGuard (GPU T4)", fontsize=7)

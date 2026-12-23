@@ -17,4 +17,21 @@ tfidf_logreg (CPU),loo,10,--,294,0.592,8.72,0.256,171.0,16.1,120.5
 tfidf_logreg (CPU),random,3,--,294,0.034,3.55,0.023,4.0,1.1,2.1
 tfidf_logreg (CPU),random,6,--,294,0.078,6.78,0.042,7.0,1.4,2.7
 tfidf_logreg (CPU),random,10,--,294,0.116,9.91,0.056,10.9,1.8,5.0
-piguard (GPU T4),[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN]
+piguard (GPU T4),guided_beam,3,1,88,0.352,6.98,0.352,29.0,354.7,2073.3
+piguard (GPU T4),guided_beam,3,3,88,0.364,6.92,0.359,57.0,556.8,3846.4
+piguard (GPU T4),guided_beam,3,5,88,0.364,6.91,0.362,79.4,704.9,5285.4
+piguard (GPU T4),guided_beam,3,10,88,0.364,6.91,0.362,113.4,1005.4,7307.7
+piguard (GPU T4),guided_beam,6,1,88,0.477,9.51,0.423,43.5,471.8,3323.2
+piguard (GPU T4),guided_beam,6,3,88,0.489,9.40,0.433,95.0,865.2,7103.6
+piguard (GPU T4),guided_beam,6,5,88,0.500,9.35,0.434,136.9,1183.5,10184.0
+piguard (GPU T4),guided_beam,6,10,88,0.500,9.34,0.434,214.3,1726.4,15053.0
+piguard (GPU T4),guided_beam,10,1,88,0.670,10.18,0.554,88.3,787.8,7963.7
+piguard (GPU T4),guided_beam,10,3,88,0.670,9.93,0.558,209.2,1451.2,20072.9
+piguard (GPU T4),guided_beam,10,5,88,0.670,9.90,0.560,320.2,2087.7,31195.9
+piguard (GPU T4),guided_beam,10,10,88,0.670,9.95,0.563,558.5,3570.3,53855.2
+piguard (GPU T4),loo,3,--,88,0.500,6.88,0.506,116.7,427.9,21144.0
+piguard (GPU T4),loo,6,--,88,0.693,8.93,0.618,119.7,441.6,21389.2
+piguard (GPU T4),loo,10,--,88,0.739,10.09,0.672,123.6,471.8,21521.9
+piguard (GPU T4),random,3,--,88,0.068,6.81,0.089,4.0,42.6,227.2
+piguard (GPU T4),random,6,--,88,0.182,11.69,0.163,7.0,57.9,389.9
+piguard (GPU T4),random,10,--,88,0.261,18.09,0.224,10.9,83.0,593.2

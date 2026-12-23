@@ -1,17 +1,25 @@
 Family,A,B,n,acc A,acc B,A only,B only,p,p_Holm,items
-overall_clean,"CG-Agent [PIGuard] (v2, default)",Qwen2.5-0.5B judge (subset),129,0.899,0.504,59,8,1.02e-10,2.03e-10,judge subset only
+overall_clean,"CG-Agent [PIGuard] (v2, default)",Qwen2.5-0.5B judge (subset),129,0.899,0.504,59,8,1.02e-10,4.07e-10,judge subset only
+overall_clean,"CG-Agent [PIGuard] (v2, default)",Qwen2.5-1.5B judge (subset),129,0.899,0.682,34,6,8.36e-06,2.51e-05,judge subset only
+overall_clean,"CG-Agent [PIGuard] (v2, default)",Qwen2.5-3B judge (subset),129,0.899,0.729,30,8,4.72e-04,9.44e-04,judge subset only
 overall_clean,"CG-Agent [PIGuard] (v2, default)",PIGuard,1849,0.923,0.924,0,3,0.250,0.250,all clean_common
-overall_clean,"CG-Agent [PIGuard] (v2, default)",ProtectAI DeBERTa-v3-v2,1849,0.923,0.681,489,43,7.38e-97,3.69e-96,all clean_common
-overall_clean,"CG-Agent [PIGuard] (v2, default)",CG-Agent [ProtectAI-v2],1849,0.923,0.643,556,38,4.79e-119,2.87e-118,all clean_common
-overall_clean,"CG-Agent [PIGuard] (v2, default)",TF-IDF LogReg,1849,0.923,0.514,794,38,5.48e-185,3.84e-184,all clean_common
-overall_clean,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s0,1849,0.923,0.473,864,32,2.54e-211,2.03e-210,all clean_common
-overall_clean,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s1,1849,0.923,0.784,336,80,2.14e-38,8.56e-38,all clean_common
-overall_clean,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s2,1849,0.923,0.803,308,86,2.03e-30,6.09e-30,all clean_common
+overall_clean,"CG-Agent [PIGuard] (v2, default)",Llama Prompt Guard 2 22M,1849,0.923,0.698,460,44,1.85e-88,1.48e-87,all clean_common
+overall_clean,"CG-Agent [PIGuard] (v2, default)",Llama Prompt Guard 2 86M,1849,0.923,0.747,371,46,3.13e-64,2.19e-63,all clean_common
+overall_clean,"CG-Agent [PIGuard] (v2, default)",ProtectAI DeBERTa-v3-v2,1849,0.923,0.681,489,43,7.38e-97,6.65e-96,all clean_common
+overall_clean,"CG-Agent [PIGuard] (v2, default)",CG-Agent [ProtectAI-v2],1849,0.923,0.643,556,38,4.79e-119,4.79e-118,all clean_common
+overall_clean,"CG-Agent [PIGuard] (v2, default)",TF-IDF LogReg,1849,0.923,0.514,794,38,5.48e-185,6.03e-184,all clean_common
+overall_clean,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s0,1849,0.923,0.473,864,32,2.54e-211,3.05e-210,all clean_common
+overall_clean,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s1,1849,0.923,0.784,336,80,2.14e-38,1.28e-37,all clean_common
+overall_clean,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s2,1849,0.923,0.803,308,86,2.03e-30,1.02e-29,all clean_common
 obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",Qwen2.5-0.5B judge (subset),81,0.938,0.568,34,4,6.04e-07,6.04e-07,judge subset only
-obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",PIGuard,385,0.927,0.636,129,17,1.71e-22,5.13e-22,all clean_common
-obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",ProtectAI DeBERTa-v3-v2,385,0.927,0.629,133,18,7.32e-23,2.93e-22,all clean_common
-obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",CG-Agent [ProtectAI-v2],385,0.927,0.696,99,10,1.46e-19,2.92e-19,all clean_common
-obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",TF-IDF LogReg,385,0.927,0.584,146,14,6.96e-29,5.56e-28,all clean_common
-obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s0,385,0.927,0.613,133,12,5.56e-27,3.89e-26,all clean_common
-obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s1,385,0.927,0.629,128,13,6.30e-25,3.15e-24,all clean_common
-obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s2,385,0.927,0.629,127,12,2.11e-25,1.26e-24,all clean_common
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",Qwen2.5-1.5B judge (subset),81,0.938,0.506,39,4,3.11e-08,6.22e-08,judge subset only
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",Qwen2.5-3B judge (subset),81,0.938,0.444,44,4,1.51e-09,4.54e-09,judge subset only
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",PIGuard,385,0.927,0.636,129,17,1.71e-22,8.55e-22,all clean_common
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",Llama Prompt Guard 2 22M,385,0.927,0.584,141,9,1.24e-31,1.49e-30,all clean_common
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",Llama Prompt Guard 2 86M,385,0.927,0.642,125,15,8.89e-23,5.34e-22,all clean_common
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",ProtectAI DeBERTa-v3-v2,385,0.927,0.629,133,18,7.32e-23,5.13e-22,all clean_common
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",CG-Agent [ProtectAI-v2],385,0.927,0.696,99,10,1.46e-19,5.83e-19,all clean_common
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",TF-IDF LogReg,385,0.927,0.584,146,14,6.96e-29,7.65e-28,all clean_common
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s0,385,0.927,0.613,133,12,5.56e-27,5.56e-26,all clean_common
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s1,385,0.927,0.629,128,13,6.30e-25,5.04e-24,all clean_common
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s2,385,0.927,0.629,127,12,2.11e-25,1.90e-24,all clean_common

@@ -1,17 +1,25 @@
 family,system_a,system_b,n_items,acc_a,acc_b,a_only_correct,b_only_correct,p_value,items,p_holm
-overall_clean__clean_common,cipherguard[piguard],judge_qwen2.5-0.5b,129,0.8992248062015504,0.5038759689922481,59,8,1.0167485039666578e-10,judge subset only,2.0334970079333156e-10
+overall_clean__clean_common,cipherguard[piguard],judge_qwen2.5-0.5b,129,0.8992248062015504,0.5038759689922481,59,8,1.0167485039666578e-10,judge subset only,4.0669940158666313e-10
+overall_clean__clean_common,cipherguard[piguard],judge_qwen2.5-1.5b,129,0.8992248062015504,0.6821705426356589,34,6,8.364584573428147e-06,judge subset only,2.509375372028444e-05
+overall_clean__clean_common,cipherguard[piguard],judge_qwen2.5-3b,129,0.8992248062015504,0.7286821705426356,30,8,0.0004719867429230362,judge subset only,0.0009439734858460724
 overall_clean__clean_common,cipherguard[piguard],piguard,1849,0.9226608977825852,0.924283396430503,0,3,0.25,all clean_common,0.25
-overall_clean__clean_common,cipherguard[piguard],protectai_v2,1849,0.9226608977825852,0.6814494321254733,489,43,7.384179894199251e-97,all clean_common,3.6920899470996253e-96
-overall_clean__clean_common,cipherguard[piguard],cipherguard[protectai_v2],1849,0.9226608977825852,0.6425094645754462,556,38,4.786746903666353e-119,all clean_common,2.872048142199812e-118
-overall_clean__clean_common,cipherguard[piguard],tfidf_logreg,1849,0.9226608977825852,0.5137912385073012,794,38,5.4812789107841165e-185,all clean_common,3.8368952375488815e-184
-overall_clean__clean_common,cipherguard[piguard],tfidf_mlp_s0,1849,0.9226608977825852,0.47268793942671716,864,32,2.540434033668967e-211,all clean_common,2.0323472269351736e-210
-overall_clean__clean_common,cipherguard[piguard],tfidf_mlp_s1,1849,0.9226608977825852,0.7842076798269335,336,80,2.1404621663114648e-38,all clean_common,8.561848665245859e-38
-overall_clean__clean_common,cipherguard[piguard],tfidf_mlp_s2,1849,0.9226608977825852,0.8025959978366685,308,86,2.0306603858132848e-30,all clean_common,6.091981157439854e-30
+overall_clean__clean_common,cipherguard[piguard],prompt_guard_2_22m,1849,0.9226608977825852,0.6976744186046512,460,44,1.8536102302489096e-88,all clean_common,1.4828881841991277e-87
+overall_clean__clean_common,cipherguard[piguard],prompt_guard_2_86m,1849,0.9226608977825852,0.7468902109248242,371,46,3.125411655804813e-64,all clean_common,2.187788159063369e-63
+overall_clean__clean_common,cipherguard[piguard],protectai_v2,1849,0.9226608977825852,0.6814494321254733,489,43,7.384179894199251e-97,all clean_common,6.6457619047793255e-96
+overall_clean__clean_common,cipherguard[piguard],cipherguard[protectai_v2],1849,0.9226608977825852,0.6425094645754462,556,38,4.786746903666353e-119,all clean_common,4.786746903666353e-118
+overall_clean__clean_common,cipherguard[piguard],tfidf_logreg,1849,0.9226608977825852,0.5137912385073012,794,38,5.4812789107841165e-185,all clean_common,6.029406801862528e-184
+overall_clean__clean_common,cipherguard[piguard],tfidf_mlp_s0,1849,0.9226608977825852,0.47268793942671716,864,32,2.540434033668967e-211,all clean_common,3.04852084040276e-210
+overall_clean__clean_common,cipherguard[piguard],tfidf_mlp_s1,1849,0.9226608977825852,0.7842076798269335,336,80,2.1404621663114648e-38,all clean_common,1.2842772997868788e-37
+overall_clean__clean_common,cipherguard[piguard],tfidf_mlp_s2,1849,0.9226608977825852,0.8025959978366685,308,86,2.0306603858132848e-30,all clean_common,1.0153301929066423e-29
 obfuscated_stress__clean_common,cipherguard[piguard],judge_qwen2.5-0.5b,81,0.9382716049382716,0.5679012345679012,34,4,6.038535502739251e-07,judge subset only,6.038535502739251e-07
-obfuscated_stress__clean_common,cipherguard[piguard],piguard,385,0.9272727272727272,0.6363636363636364,129,17,1.710414012325665e-22,all clean_common,5.131242036976995e-22
-obfuscated_stress__clean_common,cipherguard[piguard],protectai_v2,385,0.9272727272727272,0.6285714285714286,133,18,7.322317539663456e-23,all clean_common,2.9289270158653825e-22
-obfuscated_stress__clean_common,cipherguard[piguard],cipherguard[protectai_v2],385,0.9272727272727272,0.6961038961038961,99,10,1.4578362112536647e-19,all clean_common,2.9156724225073295e-19
-obfuscated_stress__clean_common,cipherguard[piguard],tfidf_logreg,385,0.9272727272727272,0.5844155844155844,146,14,6.955697735847293e-29,all clean_common,5.5645581886778345e-28
-obfuscated_stress__clean_common,cipherguard[piguard],tfidf_mlp_s0,385,0.9272727272727272,0.612987012987013,133,12,5.5591920692657695e-27,all clean_common,3.891434448486039e-26
-obfuscated_stress__clean_common,cipherguard[piguard],tfidf_mlp_s1,385,0.9272727272727272,0.6285714285714286,128,13,6.300469160233909e-25,all clean_common,3.1502345801169548e-24
-obfuscated_stress__clean_common,cipherguard[piguard],tfidf_mlp_s2,385,0.9272727272727272,0.6285714285714286,127,12,2.108124581703748e-25,all clean_common,1.2648747490222488e-24
+obfuscated_stress__clean_common,cipherguard[piguard],judge_qwen2.5-1.5b,81,0.9382716049382716,0.5061728395061729,39,4,3.1081526685738936e-08,judge subset only,6.216305337147787e-08
+obfuscated_stress__clean_common,cipherguard[piguard],judge_qwen2.5-3b,81,0.9382716049382716,0.4444444444444444,44,4,1.5138326148189662e-09,judge subset only,4.541497844456899e-09
+obfuscated_stress__clean_common,cipherguard[piguard],piguard,385,0.9272727272727272,0.6363636363636364,129,17,1.710414012325665e-22,all clean_common,8.552070061628325e-22
+obfuscated_stress__clean_common,cipherguard[piguard],prompt_guard_2_22m,385,0.9272727272727272,0.5844155844155844,141,9,1.2403361289530762e-31,all clean_common,1.4884033547436915e-30
+obfuscated_stress__clean_common,cipherguard[piguard],prompt_guard_2_86m,385,0.9272727272727272,0.6415584415584416,125,15,8.894877270372546e-23,all clean_common,5.336926362223528e-22
+obfuscated_stress__clean_common,cipherguard[piguard],protectai_v2,385,0.9272727272727272,0.6285714285714286,133,18,7.322317539663456e-23,all clean_common,5.12562227776442e-22
+obfuscated_stress__clean_common,cipherguard[piguard],cipherguard[protectai_v2],385,0.9272727272727272,0.6961038961038961,99,10,1.4578362112536647e-19,all clean_common,5.831344845014659e-19
+obfuscated_stress__clean_common,cipherguard[piguard],tfidf_logreg,385,0.9272727272727272,0.5844155844155844,146,14,6.955697735847293e-29,all clean_common,7.651267509432023e-28
+obfuscated_stress__clean_common,cipherguard[piguard],tfidf_mlp_s0,385,0.9272727272727272,0.612987012987013,133,12,5.5591920692657695e-27,all clean_common,5.559192069265769e-26
+obfuscated_stress__clean_common,cipherguard[piguard],tfidf_mlp_s1,385,0.9272727272727272,0.6285714285714286,128,13,6.300469160233909e-25,all clean_common,5.0403753281871275e-24
+obfuscated_stress__clean_common,cipherguard[piguard],tfidf_mlp_s2,385,0.9272727272727272,0.6285714285714286,127,12,2.108124581703748e-25,all clean_common,1.8973121235333733e-24

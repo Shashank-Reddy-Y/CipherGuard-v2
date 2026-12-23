@@ -1,9 +1,13 @@
 System,T,T at search bound,ECE raw,ECE temp,Brier raw,Brier temp
 Qwen2.5-0.5B judge (subset),1.628e+05,True,0.412,0.080,0.408,0.250
+Qwen2.5-1.5B judge (subset),19.52,False,0.293,0.123,0.295,0.230
+Qwen2.5-3B judge (subset),22.33,False,0.288,0.132,0.287,0.205
 PIGuard,0.9995,False,0.039,0.039,0.050,0.050
 "CG-Agent [PIGuard] (v2, default)",0.9994,False,0.039,0.039,0.050,0.050
 cipherguard[piguard]-canon_v1,0.9995,False,0.039,0.039,0.050,0.050
 cipherguard[piguard]-nocanon,0.9995,False,0.039,0.039,0.050,0.050
+Llama Prompt Guard 2 22M,1.628e+05,True,0.173,0.296,0.176,0.250
+Llama Prompt Guard 2 86M,1.628e+05,True,0.175,0.296,0.175,0.250
 ProtectAI DeBERTa-v3-v2,1.628e+05,True,0.222,0.296,0.222,0.250
 CG-Agent [ProtectAI-v2],1.628e+05,True,0.222,0.296,0.223,0.250
 cipherguard[protectai_v2]-canon_v1,1.628e+05,True,0.222,0.296,0.223,0.250
