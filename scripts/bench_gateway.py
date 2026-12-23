@@ -40,11 +40,15 @@ OUT = ROOT / "results" / "raw" / "systems"
 LEVELS = (1, 4, 8)
 
 
-def start_server(model: str, port: int, threads: int | None) -> subprocess.Popen:
+def start_server(label: str, port: int, threads: int | None) -> subprocess.Popen:
+    """label = model[@timeout_ms] (e.g. 'piguard@60000' = diagnostic run with the scorer timeout raised)."""
+    model, _, tmo = label.partition("@")
     cmd = [sys.executable, str(ROOT / "scripts" / "serve_gateway.py"), "--model", model, "--port", str(port)]
+    if tmo:
+        cmd += ["--timeout-ms", tmo]
     if threads:
         cmd += ["--threads", str(threads)]
-    log = open(OUT / f"server_stderr_bench_{model}.log", "w", encoding="utf-8")  # never an unread pipe (blocks server)
+    log = open(OUT / f"server_stderr_bench_{label}.log", "w", encoding="utf-8")  # never an unread pipe (blocks server)
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=log, text=True, cwd=ROOT)
     t0 = time.time()
     while time.time() - t0 < 900:
@@ -54,6 +58,20 @@ def start_server(model: str, port: int, threads: int | None) -> subprocess.Popen
         if p.poll() is not None:
             raise RuntimeError("server died; see server_stderr_bench log")
     raise RuntimeError("server start timeout")
+
+
+def tree_rss_mb(proc) -> float:
+    """RSS of the server process TREE. On Windows a venv python.exe is a launcher that spawns the real interpreter as a
+    child, so the Popen pid alone is a ~10 MB stub (the first Phase-7 gateway run measured only that; superseded)."""
+    import psutil
+
+    total = 0
+    for p in [proc] + proc.children(recursive=True):
+        try:
+            total += p.memory_info().rss
+        except psutil.Error:
+            pass
+    return total / 2**20
 
 
 class RssSampler:
@@ -70,7 +88,7 @@ class RssSampler:
     def _run(self) -> None:
         while not self._stop.wait(0.05):
             try:
-                self.samples.append((time.time(), self.proc.memory_info().rss / 2**20, self.label))
+                self.samples.append((time.time(), tree_rss_mb(self.proc), self.label))
             except Exception:  # noqa: BLE001
                 return
 
@@ -214,17 +232,17 @@ def main() -> None:
     pre_idle = psutil.cpu_percent(interval=5.0)
     summary, extra = [], {}
     for model in a.models:
-        n = a.n_tfidf if model == "tfidf_logreg" else a.n_piguard
+        n = a.n_tfidf if model.startswith("tfidf") else a.n_piguard
         t_start = time.time()
         srv = start_server(model, a.port, a.threads)
         startup_s = time.time() - t_start
         sampler = RssSampler(srv.pid)
         url = f"http://127.0.0.1:{a.port}"
         try:
-            rss_loaded = psutil.Process(srv.pid).memory_info().rss / 2**20
+            rss_loaded = tree_rss_mb(psutil.Process(srv.pid))
             for c in LEVELS:
                 sampler.label = f"c{c}"
-                base_rss = psutil.Process(srv.pid).memory_info().rss / 2**20
+                base_rss = tree_rss_mb(psutil.Process(srv.pid))
                 n0 = len(sampler.samples)
                 rows, wall = asyncio.run(run_level(url, payloads, n, c, a.warm))
                 peak = max((s[1] for s in sampler.samples[n0:]), default=base_rss)
@@ -236,7 +254,7 @@ def main() -> None:
                 rec["server_startup_s"] = startup_s
                 summary.append(rec)
                 print({k: (round(v, 2) if isinstance(v, float) else v) for k, v in rec.items()}, flush=True)
-            if model == "tfidf_logreg":
+            if model.startswith("tfidf"):
                 sampler.label = "tool_gate_c1"
                 gp = tool_gate_payloads(400)
                 n0 = len(sampler.samples)

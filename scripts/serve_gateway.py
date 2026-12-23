@@ -89,16 +89,20 @@ def build_model(name: str, threads: int | None):
     raise SystemExit(f"unknown model {name}")
 
 
-def build_app(model_name: str, threads: int | None = None, egress_version: str = "v2.1", confirm: bool = False):
+def build_app(model_name: str, threads: int | None = None, egress_version: str = "v2.1", confirm: bool = False,
+              timeout_ms: int | None = None):
     from cipherguard_agent.gateway import create_app
     from cipherguard_agent.pipeline import CipherGuardAgent
     from cipherguard_agent.policy import PolicyStore
 
     store = PolicyStore()
     if model_name == "piguard":
-        store.load_file(ROOT / "configs" / "policy_calibrated_cipherguard_piguard.json")
+        pol = json.loads((ROOT / "configs" / "policy_calibrated_cipherguard_piguard.json").read_text(encoding="utf-8"))
     else:
-        store.load(tfidf_policy())
+        pol = tfidf_policy()
+    if timeout_ms is not None:  # diagnostic override (Phase 7 capacity run); thresholds unchanged
+        pol = dict(pol, timeout_ms=timeout_ms, version=f"{pol['version']}-timeout{timeout_ms}")
+    store.load(pol)
     agent = CipherGuardAgent(build_model(model_name, threads), store, build_gate(egress_version, confirm))
     return create_app(agent)
 
@@ -110,10 +114,11 @@ def main() -> None:
     ap.add_argument("--threads", type=int, default=None, help="torch intra-op threads (default: torch default)")
     ap.add_argument("--egress-version", default="v2.1", choices=["v2", "v2.1"])
     ap.add_argument("--confirm", action="store_true")
+    ap.add_argument("--timeout-ms", type=int, default=None, help="override the policy scorer timeout (diagnostic)")
     a = ap.parse_args()
     import uvicorn
 
-    app = build_app(a.model, a.threads, a.egress_version, a.confirm)
+    app = build_app(a.model, a.threads, a.egress_version, a.confirm, a.timeout_ms)
 
     @app.on_event("startup")
     async def _ready() -> None:  # noqa: ANN202
