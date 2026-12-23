@@ -1,0 +1,11 @@
+Model,Endpoint,c,n,p50 ms,p95 ms,p99 ms,raw req/s,fail-closed timeouts,goodput req/s,5xx,peak RSS MB
+TF-IDF LogReg,/v1/screen,1,600,5.0,10.4,11.8,178.55,0/600,178.55,0,261
+TF-IDF LogReg,/v1/screen,4,600,16.1,28.4,35.0,228.50,0/600,228.50,0,234
+TF-IDF LogReg,/v1/screen,8,600,32.4,115.8,289.3,172.56,0/600,172.56,0,234
+TF-IDF LogReg,/v1/tool_gate,1,400,4.5,10.4,12.1,188.52,0/400,188.52,0,234
+PIGuard (2 s scorer timeout),/v1/screen,1,200,361.2,1793.7,2027.0,2.10,4/200,2.06,0,1669
+PIGuard (2 s scorer timeout),/v1/screen,4,200,2025.3,2046.4,2053.1,2.58,128/200,0.93,0,1873
+PIGuard (2 s scorer timeout),/v1/screen,8,200,2035.8,2073.0,2263.5,3.89,200/200,0.00,0,1955
+PIGuard (diagnostic 60 s timeout),/v1/screen,1,200,342.4,1891.8,2801.0,2.00,0/200,2.00,0,1635
+PIGuard (diagnostic 60 s timeout),/v1/screen,4,200,1649.5,4575.5,6370.7,2.04,0/200,2.04,0,1957
+PIGuard (diagnostic 60 s timeout),/v1/screen,8,200,3988.2,8239.0,9892.1,1.97,0/200,1.97,0,1909

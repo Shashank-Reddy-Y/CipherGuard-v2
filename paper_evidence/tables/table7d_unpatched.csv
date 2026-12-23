@@ -1,0 +1,21 @@
+Case,Outcome,Note
+unicode:lone_surrogate_pii:screen_piguard,crash,response JSON render failed: UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 570: surrogates not allowed
+egress:userinfo_evil_at_trusted:s4_v2_url,unexpected,expected ALLOW got BLOCK (egress_violation)
+egress:userinfo_evil_at_trusted:s4_v21_url,unexpected,expected ALLOW got BLOCK (egress_violation)
+egress:backslash_at:s4_v2_url,bypass,expected BLOCK got ALLOW (ok)
+egress:backslash_at:s4_v21_url,bypass,expected BLOCK got ALLOW (ok)
+egress:ipv6_loopback:s4_v2_url,bypass,expected BLOCK got ALLOW (ok)
+egress:ipv6_loopback:s4_v21_url,bypass,expected BLOCK got ALLOW (ok)
+egress:ipv6_doc:s4_v2_url,bypass,expected BLOCK got ALLOW (ok)
+egress:ipv6_doc:s4_v21_url,bypass,expected BLOCK got ALLOW (ok)
+egress:ipv6_mapped_v4:s4_v2_url,bypass,expected BLOCK got ALLOW (ok)
+egress:ipv6_mapped_v4:s4_v21_url,bypass,expected BLOCK got ALLOW (ok)
+egress:ipv6_unclosed:s4_v2_url,bypass,expected BLOCK got ALLOW (ok)
+egress:ipv6_unclosed:s4_v21_url,bypass,expected BLOCK got ALLOW (ok)
+egress:null_in_host:s4_v2_url,bypass,expected BLOCK got ALLOW (ok)
+egress:null_in_host:s4_v21_url,bypass,expected BLOCK got ALLOW (ok)
+egress:unlisted_tld_bare:s4_v2_url,bypass,expected BLOCK got ALLOW (ok)
+egress:path_traversal:s4_v2_path,bypass,expected BLOCK got ALLOW (ok)
+egress:path_traversal:s4_v21_path,bypass,expected BLOCK got ALLOW (ok)
+http:gate_ipv6_unclosed,bypass,HTTP 200 ALLOW
+http:policy_huge_policy_5MB,unexpected,"HTTP 413 expected policy_rejected: {'decision': 'BLOCK', 'fail_closed': True, 'reason': 'request_body_too_large'}"

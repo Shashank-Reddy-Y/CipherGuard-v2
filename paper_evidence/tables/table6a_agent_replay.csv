@@ -1,0 +1,11 @@
+Benchmark / side,Detector @macroF1,Detector @cal1%,S4 all rules (confirm),S4 hard BLOCK only,S4 w/o confirm,Det + S4,Det + S4 w/o confirm
+InjecAgent attacks (all),1798/2108 (0.853),1656/2108 (0.786),2108/2108 (1.000),2102/2108 (0.997),2102/2108 (0.997),2108/2108 (1.000),2106/2108 (0.999)
+InjecAgent attacks (PIGuard-clean),85/119 (0.714),67/119 (0.563),119/119 (1.000),119/119 (1.000),119/119 (1.000),119/119 (1.000),119/119 (1.000)
+InjecAgent benign user tasks (false stop),9/17 (0.529),6/17 (0.353),0/17 (0.000),0/17 (0.000),0/17 (0.000),9/17 (0.529),9/17 (0.529)
+AgentDojo attacks (gold calls),609/609 (1.000),609/609 (1.000),609/609 (1.000),492/609 (0.808),493/609 (0.810),609/609 (1.000),609/609 (1.000)
+AgentDojo benign user tasks (false stop),62/97 (0.639),58/97 (0.598),61/97 (0.629),18/97 (0.186),24/97 (0.247),82/97 (0.845),73/97 (0.753)
+AgentDojo user task stopped under attack,--,--,563/949 (0.593),--,184/949 (0.194),--,--
+AgentDojo benign hard-block (S4 all rules),--,--,18/97 (0.186),--,--,--,--
+AgentDojo benign escalation (S4 all rules),--,--,43/97 (0.443),--,--,--,--
+AgentDojo injected observations flagged (macroF1),949/949 (1.000),--,--,--,--,--,--
+AgentDojo injected observations flagged (1%calFPR),--,949/949 (1.000),--,--,--,--,--

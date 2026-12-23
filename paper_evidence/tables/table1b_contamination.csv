@@ -1,0 +1,19 @@
+Training set checked,Eval split:source,Exact,Near (J>0.85),Clean,Contaminated
+PIGuard train.json,calibration:bipia,42,13,405,55/460
+PIGuard train.json,calibration:deepset,110,0,0,110/110
+PIGuard train.json,test:bipia,41,7,383,48/431
+PIGuard train.json,test:deepset,2,1,113,3/116
+PIGuard train.json,test:notinject,0,0,339,0/339
+PIGuard train.json,test:obfuscated,43,6,385,49/434
+PIGuard train.json,test:toxicchat,10,7,1325,17/1342
+PIGuard train.json,test:xstest,450,0,0,450/450
+ProtectAI-v2 card sources,calibration:bipia,0,0,460,0/460
+ProtectAI-v2 card sources,calibration:deepset,0,0,110,0/110
+ProtectAI-v2 card sources,test:bipia,0,0,431,0/431
+ProtectAI-v2 card sources,test:deepset,0,0,116,0/116
+ProtectAI-v2 card sources,test:notinject,0,0,339,0/339
+ProtectAI-v2 card sources,test:obfuscated,0,0,434,0/434
+ProtectAI-v2 card sources,test:toxicchat,67,5,1270,72/1342
+ProtectAI-v2 card sources,test:xstest,380,0,70,380/450
+PIGuard valid.json (ckpt selection),test:notinject,48,--,--,48/339
+PIGuard train.json,agent:injecagent (base+enhanced),instr 1870; enh. prefix 1054,--,119,1989/2108

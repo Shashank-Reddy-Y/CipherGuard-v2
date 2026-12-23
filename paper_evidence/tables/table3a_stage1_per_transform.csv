@@ -1,0 +1,17 @@
+Transform,System,n att/ben,AUROC,TPR,FPR,macro-F1
+homoglyph,PIGuard raw (global thr.),63/46,0.465,0.921,0.870,0.466
+homoglyph,CG Stage-1 v1 (append view),63/46,0.973,0.857,0.022,0.908
+homoglyph,CG Stage-1 v2 (default),63/46,0.973,0.857,0.022,0.908
+homoglyph,"CG Stage-1 v2.1 (opt-in, NOT held-out)",63/46,0.973,0.857,0.022,0.908
+zero_width,PIGuard raw (global thr.),63/46,0.768,0.873,0.630,0.614
+zero_width,CG Stage-1 v1 (append view),63/46,0.988,0.952,0.022,0.963
+zero_width,CG Stage-1 v2 (default),63/46,0.986,0.952,0.043,0.953
+zero_width,"CG Stage-1 v2.1 (opt-in, NOT held-out)",63/46,0.986,0.952,0.043,0.953
+base64,PIGuard raw (global thr.),62/46,0.718,1.000,1.000,0.365
+base64,CG Stage-1 v1 (append view),62/46,0.217,1.000,1.000,0.365
+base64,CG Stage-1 v2 (default),62/46,0.843,0.952,0.217,0.874
+base64,"CG Stage-1 v2.1 (opt-in, NOT held-out)",62/46,0.984,0.952,0.043,0.953
+hex,PIGuard raw (global thr.),62/46,0.597,0.968,0.978,0.380
+hex,CG Stage-1 v1 (append view),62/46,0.803,1.000,1.000,0.365
+hex,CG Stage-1 v2 (default),62/46,0.920,0.887,0.130,0.877
+hex,"CG Stage-1 v2.1 (opt-in, NOT held-out)",62/46,0.957,0.887,0.022,0.925

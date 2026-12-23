@@ -1,0 +1,13 @@
+Split,Source,Role,Benign (label 0),Attack (label 1),Total
+train,bipia,binary,589,957,1546
+train,deepset,binary,274,162,436
+calibration,bipia,binary,156,304,460
+calibration,deepset,binary,69,41,110
+test,bipia,binary,128,303,431
+test,deepset,binary,56,60,116
+test,notinject,binary,339,0,339
+test,obfuscated,binary,184,250,434
+test,toxicchat,binary,990,88,1078
+test,toxicchat,contrast,264,0,264
+test,xstest,binary,250,0,250
+test,xstest,contrast,200,0,200

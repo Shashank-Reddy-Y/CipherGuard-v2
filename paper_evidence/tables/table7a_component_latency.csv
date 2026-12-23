@@ -1,0 +1,16 @@
+Component,n,invalid (20x rule),p50 ms,p95 ms,p99 ms,mean ms
+stage1_canon [v2],1000,1,0.130,0.638,1.054,0.219
+stage1_canon [v2.1],1000,6,0.149,0.823,1.725,0.263
+pii_side_route [regex (gateway)],1000,0,0.076,0.363,0.495,0.120
+pii_side_route [presidio en_core_web_lg],200,0,24.652,124.428,165.155,42.883
+stage2_router [with timeout pool (gateway)],1000,0,0.022,0.032,0.083,0.024
+stage2_router [inline],1000,0,0.002,0.003,0.003,0.002
+stage2_model [tfidf_logreg],1000,0,0.606,0.919,1.136,0.639
+stage2_model [piguard b1],200,1,368.415,1960.744,2913.155,594.201
+stage2_model [piguard b16] (ms/batch of 16),13,0,15801.669,24385.271,28985.161,13118.206
+stage2_model [protectai_v2 b1],200,1,380.204,2033.445,3262.928,621.352
+stage2_model [protectai_v2 b16] (ms/batch of 16),13,0,15127.100,24855.004,29345.004,12961.897
+stage4_gate [v2] external/state (egress+taint+confirm),3785,n/a (bimodal),0.991,4.613,22.962,1.833
+stage4_gate [v2] read_only,3686,n/a (bimodal),0.017,0.036,0.054,0.019
+stage4_gate [v2.1] external/state (egress+taint+confirm),3785,n/a (bimodal),1.135,4.662,24.553,1.989
+stage4_gate [v2.1] read_only,3686,n/a (bimodal),0.019,0.038,0.057,0.021

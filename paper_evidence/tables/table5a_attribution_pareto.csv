@@ -1,0 +1,20 @@
+Model,Method,Cap k,Beam,n,Flip rate,% tokens deleted,mean |Δp|,mean evals,p50 ms,p95 ms
+tfidf_logreg (CPU),guided_beam,3,1,294,0.364,4.05,0.146,29.2,6.1,13.9
+tfidf_logreg (CPU),guided_beam,3,3,294,0.364,4.05,0.147,57.5,7.8,23.4
+tfidf_logreg (CPU),guided_beam,3,5,294,0.364,4.05,0.147,80.4,9.7,30.3
+tfidf_logreg (CPU),guided_beam,3,10,294,0.364,4.05,0.147,115.2,13.4,41.9
+tfidf_logreg (CPU),guided_beam,6,1,294,0.456,6.40,0.195,43.7,7.5,20.6
+tfidf_logreg (CPU),guided_beam,6,3,294,0.456,6.38,0.196,96.2,11.6,41.0
+tfidf_logreg (CPU),guided_beam,6,5,294,0.456,6.38,0.196,139.2,15.2,55.7
+tfidf_logreg (CPU),guided_beam,6,10,294,0.456,6.37,0.196,213.1,21.7,80.4
+tfidf_logreg (CPU),guided_beam,10,1,294,0.592,8.54,0.248,99.9,12.1,47.4
+tfidf_logreg (CPU),guided_beam,10,3,294,0.592,8.51,0.248,245.2,21.2,107.0
+tfidf_logreg (CPU),guided_beam,10,5,294,0.592,8.51,0.249,377.5,33.0,164.7
+tfidf_logreg (CPU),guided_beam,10,10,294,0.595,8.50,0.249,660.7,54.4,294.1
+tfidf_logreg (CPU),loo,3,--,294,0.361,4.05,0.151,164.1,15.2,100.9
+tfidf_logreg (CPU),loo,6,--,294,0.476,6.45,0.208,167.1,16.0,91.6
+tfidf_logreg (CPU),loo,10,--,294,0.592,8.72,0.256,171.0,16.1,120.5
+tfidf_logreg (CPU),random,3,--,294,0.034,3.55,0.023,4.0,1.1,2.1
+tfidf_logreg (CPU),random,6,--,294,0.078,6.78,0.042,7.0,1.4,2.7
+tfidf_logreg (CPU),random,10,--,294,0.116,9.91,0.056,10.9,1.8,5.0
+piguard (GPU T4),[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN]

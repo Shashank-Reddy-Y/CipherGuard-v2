@@ -1,0 +1,14 @@
+System,T,T at search bound,ECE raw,ECE temp,Brier raw,Brier temp
+Qwen2.5-0.5B judge (subset),1.628e+05,True,0.412,0.080,0.408,0.250
+PIGuard,0.9995,False,0.039,0.039,0.050,0.050
+"CG-Agent [PIGuard] (v2, default)",0.9994,False,0.039,0.039,0.050,0.050
+cipherguard[piguard]-canon_v1,0.9995,False,0.039,0.039,0.050,0.050
+cipherguard[piguard]-nocanon,0.9995,False,0.039,0.039,0.050,0.050
+ProtectAI DeBERTa-v3-v2,1.628e+05,True,0.222,0.296,0.222,0.250
+CG-Agent [ProtectAI-v2],1.628e+05,True,0.222,0.296,0.223,0.250
+cipherguard[protectai_v2]-canon_v1,1.628e+05,True,0.222,0.296,0.223,0.250
+cipherguard[protectai_v2]-nocanon,1.628e+05,True,0.222,0.296,0.222,0.250
+TF-IDF LogReg,0.4201,False,0.320,0.333,0.248,0.282
+tfidf_mlp_s0,0.554,False,0.377,0.436,0.295,0.338
+tfidf_mlp_s1,0.2378,False,0.287,0.239,0.229,0.176
+tfidf_mlp_s2,0.3336,False,0.334,0.314,0.233,0.217

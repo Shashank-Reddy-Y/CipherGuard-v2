@@ -1,34 +1,39 @@
-# HANDOFF — resume point (2026-12-23, end of Phase 7; branch `research/phase7` from `a09af22`)
+# HANDOFF — resume point (2026-12-23, end of Phase 8; branch `research/phase8` from `ce6f1ac`)
 
-Read: this file, `CLAUDE.md`, `paper_evidence/PHASE7_FINDINGS.md`, `paper_evidence/PHASE6_FINDINGS.md`, `paper_evidence/BLOCKED_ITEMS.md`.
-Next: **Phase 8** (evidence package: tables/figures) — NOT started; wait for go-ahead. Phase 1–6 notes: git history of this file.
+Read: this file, `CLAUDE.md`, `paper_evidence/CLAIMS_LEDGER.md`, `paper_evidence/LITERATURE_CHECK.md`,
+`paper_evidence/PHASE7_FINDINGS.md`, `paper_evidence/PHASE6_FINDINGS.md`, `paper_evidence/BLOCKED_ITEMS.md`.
+Next: **Phase 9** (`paper/main.tex`) — NOT started; wait for go-ahead (ideally after the Colab `_gpu_t4` files land).
+Phase 1–7 notes: git history of this file.
 
 ## Environment
-Main venv `CipherGuard/` (Py 3.11.9, torch 2.16 CPU, i5-1235U, 15.7 GB). AgentDojo in separate `.venv_agentdojo/`.
-pytest: 136 passed. Keep the display on during CPU runs (Modern Standby). Never give a server subprocess an unread stderr PIPE
-(a full pipe blocks it — happened in Phase 7); on Windows measure RSS over the process TREE (venv python.exe is a launcher).
+Main venv `CipherGuard/` (Py 3.11.9, torch 2.16 CPU, i5-1235U, 15.7 GB). AgentDojo in `.venv_agentdojo/`.
+pytest: 139 passed. **GNU make is NOT installed on this machine**: the Makefile targets delegate to
+`scripts/run_evidence.py`, so `python scripts/run_evidence.py {analysis,tables,figures,evidence}` == `make <target>`.
 
-## Phase 7 — what exists
-* `src/cipherguard_agent/linscan.py`: exact linear-time replacements for 5 quadratic regexes (PII e-mail, Stage-4 e-mail/URL/
-  mixed-ID/bare-domain). 0 output mismatches vs `a09af22` on 8,838 texts (`scripts/phase7_equivalence.py`) ⇒ Phase 3–6 numbers unchanged.
-* `ToolGate.check` never raises (fail-closed); `parse_policy` catches RecursionError; `model_id` ≤ 256; gateway: 2 MiB body cap
-  (413), all HTTP errors rendered as fail-closed BLOCK. `create_app(agent, max_body_bytes=...)`.
-* Scripts: `serve_gateway.py` (uvicorn; `--model piguard|tfidf_logreg`, `--timeout-ms` diagnostic), `bench_components.py`,
-  `bench_gateway.py`, `run_gateway_fuzz.py` (`--tag prefix|postfix`, `CG_SRC=` frozen sources), `stage4_latency_split.py`,
-  `report_phase7.py` (→ `results/raw/systems/phase7_tables.md`).
-* Raw: `results/raw/systems/` (component rows, gateway per-request + RSS samples, fuzz pre/post rows + `fuzz_report.json`).
+## Phase 8 — what exists
+* `scripts/make_tables.py` → `paper_evidence/tables/table{1a..7d}_*.{csv,tex}` (23 tables) + `tables_manifest.json`
+  (per-table source files, pending counts, git HEAD). Zero metric literals; every read printed as `[read] <path>`.
+  Asserts: v2 per-transform recompute == Phase 4.5 CSV; v2.1 == Phase 6 CSV; homoglyph/zero-width v2.1 views
+  byte-identical to v2 (stored logits reused).
+* `scripts/make_figures.py` → `paper_evidence/figures/fig{1..6}_*.pdf` + 300-dpi PNG (Okabe-Ito, validated).
+  Fig 3c recomputes ECE from preds and asserts equality with `temperature_ece_brier.csv`. PNGs visually checked.
+* `scripts/evidence_common.py` (I/O + LaTeX helpers; tests in `tests/test_phase8_evidence.py`).
+* `scripts/run_evidence.py`: re-runs `run_eval.py analyze` + `report_phase45.py` only when a `preds/*.jsonl` is newer
+  than `summary_main.csv` (full 10k-bootstrap analysis), then tables/figures.
+* `paper/references.bib` (32 entries; 28 verified, 3 corrected, 1 `[UNVERIFIED]` = Holm 1979) and
+  `paper_evidence/LITERATURE_CHECK.md` (verification table + positioning matrix).
+* `paper_evidence/CLAIMS_LEDGER.md`: 20 headline claims → raw file → table/fig, overclaim bans, Colab slot map.
 
-## Key caveats to carry into the paper
-* All Phase 7 timings are CPU-only (no CUDA). PIGuard gateway saturates ≈ 2 req/s; with the calibrated 2 s scorer timeout,
-  c=4/8 load turns 64 % / 100 % of requests into fail-closed `scorer_timeout` BLOCKs (safe, not useful).
-* Stage-4 latency is bimodal (read-only ≈ 0.02 ms, high-tier ≈ 1 ms p50); report by tier, unfiltered (20× rule inappropriate).
-* Batch-16 encoder inference is slower per item than batch 1 on this CPU (padding to 512).
-* Egress policy gaps (not patched): IPv6-literal URLs, `evil.com\@trusted.com`, NUL-in-host, path traversal, >3 nested encodings.
-* Phase 6 caveats still apply (replay, not live rollout; contamination; confirmation-gate dependence).
+## Pending Colab slots (16 table rows + Fig 4c panel; fill automatically on `run_evidence.py evidence`)
+`preds/prompt_guard_2_{22m,86m}.jsonl`, `preds/judge_qwen2.5-{1.5b,3b}.jsonl` (T2a/b/c),
+`downstream/downstream_qwen2.5-{3b,7b-4bit}_summary.json` (T5d), `attribution/pareto_piguard_gpu_t4_summary.csv`
+(T5a, Fig 4c), `attribution/batching_audit_gpu_t4_summary.json` (T5c). New preds also change Holm corrections.
 
-## Open items before Phase 8 / paper
-* Colab outputs ALL missing: cells A/B (`preds/prompt_guard_2_{22m,86m}.jsonl`), C/C2 (`preds/judge_qwen2.5-{1.5b,3b}.jsonl`),
-  E/E2 (`downstream/downstream_qwen2.5-{3b,7b-4bit}_summary.json`), F (`attribution/pareto_piguard_gpu_t4*`,
-  `attribution/batching_audit_gpu_t4*`) ⇒ mark `[PENDING_COLAB_RUN]` in Phase 8.
-* Live agent rollouts still blocked (API key or Colab tool-calling cell; BLOCKED_ITEMS).
-* Optional: fix the egress gaps above as an opt-in `egress_version="v2.2"` evaluated on a fresh held-out red-team seed.
+## Caveats to carry into Phase 9
+* Literature corrections: "From Detection to Decision: Calibration and **Deferral**…" = arXiv:2610.20907 (preprint,
+  not "Referral"); PISanitizer = arXiv:2511.10720 preprint (no EMNLP venue found); DecipherGuard cite as arXiv
+  (comment says APSEC 2026, no DOI found); Presidio repo now redirects to `data-privacy-stack/presidio`.
+* PHASE7_FINDINGS says 508 fuzz cases/run; `fuzz_report.json` says **488** (ledger §C).
+* All Phase 6/7 caveats still apply (replay ≠ live rollout, confirmation-gate dependence, CPU-only timings,
+  unpatched egress gaps, v2.1 not held-out on the obfuscated slice).
+* `.tex` tables not compiled here (no LaTeX toolchain checked); they use booktabs + `\resizebox` + `table*` for wide ones.

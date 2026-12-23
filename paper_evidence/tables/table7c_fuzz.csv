@@ -1,0 +1,9 @@
+Category,pre-fix (a09af22) n,pre-fix (a09af22) non-ok,post-fix (bd1f1fb) n,post-fix (bd1f1fb) non-ok
+decoder_bomb,24,timeout 2,24,0
+deep_json,6,crash 2,6,0
+egress,60,"bypass 15, unexpected 2",60,"bypass 15, unexpected 2"
+http,84,"bypass 1, crash 3, server_hang 1, unexpected 6",84,"bypass 1, unexpected 1"
+redos,264,"skipped 16, timeout 21",264,0
+unicode,50,crash 1,50,crash 1
+"ReDoS growth exponent max, pre-fix (a09af22)",,10k→100k 2.04; 100k→1M 1.20; groups with a timeout 21/66,,
+"ReDoS growth exponent max, post-fix (bd1f1fb)",,10k→100k 1.04; 100k→1M 1.12; groups with a timeout 0/66,,

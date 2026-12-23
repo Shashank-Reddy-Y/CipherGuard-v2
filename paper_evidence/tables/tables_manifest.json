@@ -1,0 +1,223 @@
+{
+ "generator": "scripts/make_tables.py",
+ "git_head_at_generation": "ce6f1ac09259d68709e26f3eb4cb825a0d117104",
+ "pending_marker": "[PENDING_COLAB_RUN]",
+ "pending_rows_total": 16,
+ "tables": [
+  {
+   "stem": "table1a_dataset_splits",
+   "label": "tab:datasets",
+   "rows": 12,
+   "pending_rows": 0,
+   "sources": [
+    "results/manifests/split_counts.json"
+   ]
+  },
+  {
+   "stem": "table1b_contamination",
+   "label": "tab:contamination",
+   "rows": 18,
+   "pending_rows": 0,
+   "sources": [
+    "results/manifests/contamination.json",
+    "results/manifests/contamination_piguard_valid.json",
+    "results/raw/agent/injecagent_replay.jsonl"
+   ]
+  },
+  {
+   "stem": "table2a_core_detection",
+   "label": "tab:core",
+   "rows": 11,
+   "pending_rows": 4,
+   "sources": [
+    "results/raw/metrics/summary_main.csv",
+    "results/raw/phase45/overall_clean_vs_obfuscated.csv",
+    "results/raw/stats/mcnemar.csv"
+   ]
+  },
+  {
+   "stem": "table2b_clean_slices",
+   "label": "tab:clean",
+   "rows": 11,
+   "pending_rows": 4,
+   "sources": []
+  },
+  {
+   "stem": "table2c_id_vs_ood_fpr",
+   "label": "tab:idood",
+   "rows": 17,
+   "pending_rows": 4,
+   "sources": [
+    "results/raw/phase45/id_vs_ood_fpr.csv"
+   ]
+  },
+  {
+   "stem": "table2d_mcnemar",
+   "label": "tab:mcnemar",
+   "rows": 16,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/stats/mcnemar.csv"
+   ]
+  },
+  {
+   "stem": "table3a_stage1_per_transform",
+   "label": "tab:stage1",
+   "rows": 16,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/phase45/obfuscation_per_transform.csv",
+    "results/raw/metrics/calibration.json",
+    "results/raw/phase6/scores_piguard_obfuscated.jsonl",
+    "results/raw/phase6/obfuscated_v2_vs_v21.csv",
+    "results/raw/preds/piguard.jsonl"
+   ]
+  },
+  {
+   "stem": "table3b_presidio_fusion",
+   "label": "tab:presidio",
+   "rows": 21,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/legacy_presidio_max.json"
+   ]
+  },
+  {
+   "stem": "table4a_router_tiers",
+   "label": "tab:router",
+   "rows": 12,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/phase45/router_tier_table.csv",
+    "results/raw/phase45/router_thresholds_conformal.csv",
+    "results/raw/phase45/router_monotonicity_check.csv"
+   ]
+  },
+  {
+   "stem": "table4b_calibration",
+   "label": "tab:calib",
+   "rows": 13,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/phase45/temperature_ece_brier.csv"
+   ]
+  },
+  {
+   "stem": "table5a_attribution_pareto",
+   "label": "tab:pareto",
+   "rows": 19,
+   "pending_rows": 1,
+   "sources": [
+    "results/raw/attribution/pareto_tfidf_logreg_summary.csv"
+   ]
+  },
+  {
+   "stem": "table5b_notinject_attribution",
+   "label": "tab:notinject",
+   "rows": 10,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/attribution/notinject_triggers_summary.json"
+   ]
+  },
+  {
+   "stem": "table5c_batching_audit",
+   "label": "tab:batching",
+   "rows": 2,
+   "pending_rows": 1,
+   "sources": [
+    "results/raw/attribution/batching_audit_summary.json"
+   ]
+  },
+  {
+   "stem": "table5d_downstream",
+   "label": "tab:downstream",
+   "rows": 3,
+   "pending_rows": 2,
+   "sources": [
+    "results/raw/attribution/downstream_pairs_summary.json"
+   ]
+  },
+  {
+   "stem": "table6a_agent_replay",
+   "label": "tab:agent",
+   "rows": 10,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/agent/summary_agent.csv"
+   ]
+  },
+  {
+   "stem": "table6b_stage4_ablation",
+   "label": "tab:s4abl",
+   "rows": 4,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/agent/stage4_ablation.csv"
+   ]
+  },
+  {
+   "stem": "table6c_redteam_seed202",
+   "label": "tab:redteam",
+   "rows": 29,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/redteam/summary_seed202_postfix.csv"
+   ]
+  },
+  {
+   "stem": "table6d_stage4_v2_vs_v21",
+   "label": "tab:s4v21",
+   "rows": 6,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/redteam/redteam_seed202_postfix.jsonl"
+   ]
+  },
+  {
+   "stem": "table6e_stage3_false_assurance",
+   "label": "tab:s3fa",
+   "rows": 6,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/redteam/attribution_seed202_postfix.csv",
+    "results/raw/redteam/attribution_seed101.csv"
+   ]
+  },
+  {
+   "stem": "table7a_component_latency",
+   "label": "tab:latency",
+   "rows": 15,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/systems/component_summary_stage1_models_router_stage4.csv",
+    "results/raw/systems/stage4_latency_split.csv"
+   ]
+  },
+  {
+   "stem": "table7b_gateway",
+   "label": "tab:gateway",
+   "rows": 10,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/systems/gateway_summary_tfidf_logreg_piguard_piguard@60000.csv"
+   ]
+  },
+  {
+   "stem": "table7c_fuzz",
+   "label": "tab:fuzz",
+   "rows": 8,
+   "pending_rows": 0,
+   "sources": [
+    "results/raw/systems/fuzz_report.json"
+   ]
+  },
+  {
+   "stem": "table7d_unpatched",
+   "label": "tab:unpatched",
+   "rows": 20,
+   "pending_rows": 0,
+   "sources": []
+  }
+ ]
+}

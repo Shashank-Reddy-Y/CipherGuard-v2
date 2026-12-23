@@ -1,0 +1,4 @@
+Experiment,Model,n,Attack flip rate,Blocked-benign flip rate,ASR before→after,Benign utility before→after
+Sanitised-prompt pairs (detector only),CG-Agent[PIGuard] detector,250,0.347,0.880 (n=50),--,--
+Downstream LLM ASR,Qwen2.5-3B (Colab),[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN]
+Downstream LLM ASR,Qwen2.5-7B 4-bit (Colab),[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN],[PENDING_COLAB_RUN]

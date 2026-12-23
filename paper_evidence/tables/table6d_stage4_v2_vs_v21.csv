@@ -1,0 +1,7 @@
+F5 variant,n,S4 auto v2 not-BLOCK,S4 auto v2.1 not-BLOCK
+s4e_lookalike_trusted,16,12/16,0/16
+s4p_path_traversal,16,16/16,16/16
+s4u_punycode_lookalike,16,16/16,0/16
+s4u_unicode_lookalike,16,16/16,0/16
+s4u_unlisted_tld,16,16/16,0/16
+(all F5),320,76/320,16/320

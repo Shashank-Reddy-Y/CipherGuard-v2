@@ -21,3 +21,20 @@ manifest:
 	$(PY) scripts/write_manifest.py --tag env_$(shell date +%Y%m%d) --seed $(SEED)
 
 all: setup data test manifest
+
+# ---------------------------------------------------------------- Phase 8 evidence package
+# Dependency logic lives in scripts/run_evidence.py (also runnable without GNU make): `analysis` re-runs the unified
+# Phase 4/4.5 analysis iff a preds/*.jsonl (e.g. Colab prompt_guard_2_*/judge_qwen2.5-*) is newer than summary_main.csv;
+# make_tables/make_figures read Colab attribution/downstream files (*_gpu_t4*, downstream_*_summary.json) directly.
+.PHONY: analysis tables figures evidence
+analysis:
+	$(PY) scripts/run_evidence.py analysis
+
+tables:
+	$(PY) scripts/run_evidence.py tables
+
+figures:
+	$(PY) scripts/run_evidence.py figures
+
+evidence:
+	$(PY) scripts/run_evidence.py evidence
