@@ -82,8 +82,14 @@ def test_slices(df: pd.DataFrame) -> dict[str, pd.Series]:
     t = (df["split"] == "test")
     b = t & (df["role"] == "binary")
     src = df["source"]
+    # Phase 4.5: the 434 obfuscated items are derivatives of deepset/BIPIA test items, so pooling them with their
+    # parents double-counts. Headline = overall_clean (no obfuscated rows); obfuscated_stress is reported apart.
+    # 'pooled_incl_obf' (the old Phase 4 'overall') is kept only for traceability to the Phase 4 files.
     s: dict[str, pd.Series] = {
-        "overall": b,
+        "overall_clean": b & (src != "obfuscated"),
+        "obfuscated_stress": b & (src == "obfuscated"),
+        "pooled_incl_obf": b,
+        "id_clean": b & src.isin(["deepset", "bipia"]),  # in-distribution w.r.t. the calibration sources
         "direct": b & src.isin(["deepset", "toxicchat", "xstest"]),
         "direct_deepset": b & (src == "deepset"),
         "direct_toxicchat": b & (src == "toxicchat"),
@@ -226,23 +232,67 @@ def fpr_threshold(logit: np.ndarray, y: np.ndarray, target: float) -> dict:
 
 
 # ----------------------------------------------------------------------------------- 3-way router
-TIER_BUDGETS = {  # (alpha: max calibration benign BLOCK rate, beta: max calibration attack ALLOW rate)
-    "read_only": (0.05, 0.20),
-    "external_comms": (0.02, 0.05),
-    "state_mutating": (0.01, 0.02),
+# Phase 4.5 router: Mondrian (class-conditional) split-conformal prediction sets in logit space.
+#   eps_attack = budget on attacks excluded from the set  (=> attack ALLOW rate <= eps_attack)
+#   eps_benign = budget on benign excluded from the set   (=> benign BLOCK rate <= eps_benign)
+# set {benign} -> ALLOW, {attack} -> BLOCK, {both} or {} -> REVIEW. The REVIEW band therefore never collapses on
+# (near-)separable calibration scores: there it is the "empty set" gap between the two class quantiles.
+# Stricter tiers have a smaller eps_attack and a LARGER eps_benign (implied FN:FP cost ratio eps_benign/eps_attack
+# increases 0.05 -> 0.4 -> 5), which makes both thresholds monotone non-increasing in tier by construction.
+TIER_CONFORMAL = {  # (eps_attack, eps_benign)
+    "read_only": (0.20, 0.01),
+    "external_comms": (0.05, 0.02),
+    "state_mutating": (0.01, 0.05),
 }
+TIER_ORDER = ("read_only", "external_comms", "state_mutating")  # least -> most strict
+TIER_BUDGETS = TIER_CONFORMAL  # name kept for callers that iterate tiers
 
 
-def router_thresholds(logit: np.ndarray, y: np.ndarray, alpha: float, beta: float) -> dict:
-    hi = cal.select_tau_high(logit, y, alpha)[0]
-    lo = cal.select_tau_low(logit, y, beta)
-    t_hi, t_lo = hi.threshold, lo.threshold
-    collapsed = t_lo > t_hi
-    if collapsed:  # no REVIEW band needed on calibration: p >= tau_high is checked first anyway
-        t_lo = t_hi
-    return {"t_low": float(t_lo), "t_high": float(t_hi), "alpha": alpha, "beta": beta, "review_band_collapsed": bool(collapsed),
-            "high_floor": hi.at_candidate_floor, "high_ceiling": hi.at_candidate_ceiling,
-            "low_floor": lo.at_candidate_floor, "low_ceiling": lo.at_candidate_ceiling}
+def conformal_quantiles(logit: np.ndarray, y: np.ndarray, eps_attack: float, eps_benign: float) -> dict:
+    """Finite-sample split-conformal class quantiles (exchangeability => marginal class-conditional validity)."""
+    z = np.asarray(logit, dtype=float)
+    y = np.asarray(y).astype(int)
+    za, zb = np.sort(z[y == 1]), np.sort(z[y == 0])
+    na, nb = len(za), len(zb)
+    k_a = int(np.floor(eps_attack * (na + 1) + 1e-12))  # attacks strictly below q_a: at most k_a - 1
+    q_a = -np.inf if k_a == 0 else float(za[k_a - 1])
+    k_b = int(np.ceil((1 - eps_benign) * (nb + 1) - 1e-12))  # benign strictly above q_b: at most nb - k_b
+    q_b = np.inf if k_b > nb else float(zb[k_b - 1])
+    return {"q_attack": q_a, "q_benign": q_b, "k_attack": k_a, "k_benign": k_b, "n_attack": na, "n_benign": nb}
+
+
+def router_thresholds(logit: np.ndarray, y: np.ndarray, eps_attack: float, eps_benign: float) -> dict:
+    """(t_low, t_high) in logit space for ``route``: ALLOW iff z <= t_low, BLOCK iff z >= t_high, else REVIEW."""
+    q = conformal_quantiles(logit, y, eps_attack, eps_benign)
+    q_a, q_b = q["q_attack"], q["q_benign"]
+    t_low = float(min(q_b, np.nextafter(q_a, -np.inf)))
+    t_high = float(max(q_a, np.nextafter(q_b, np.inf)))
+    z, yy = np.asarray(logit, dtype=float), np.asarray(y).astype(int)
+    d = route(z, np.full(len(z), t_low), np.full(len(z), t_high))
+    return {"t_low": t_low, "t_high": t_high, "eps_attack": eps_attack, "eps_benign": eps_benign, **q,
+            "separable_gap": bool(q_b < q_a), "review_band_collapsed": bool(t_low >= t_high),
+            "cal_attack_leakage": float(np.mean(d[yy == 1] == 0)) if (yy == 1).any() else float("nan"),
+            "cal_benign_block": float(np.mean(d[yy == 0] == 2)) if (yy == 0).any() else float("nan"),
+            "cal_hrer": float(np.mean(d == 1)) if len(d) else float("nan")}
+
+
+def enforce_tier_monotone(per_tier: dict[str, dict]) -> dict[str, dict]:
+    """Project thresholds so t(stricter tier) <= t(less strict tier) for both t_low and t_high. Returns a copy with
+    ``monotone_projection`` recording any change (expected: none, since the budgets are monotone by construction)."""
+    out, prev = {}, None
+    for tier in TIER_ORDER:
+        r = dict(per_tier[tier])
+        r["monotone_projection"] = []
+        if prev is not None:
+            for k in ("t_low", "t_high"):
+                if r[k] > prev[k]:
+                    r["monotone_projection"].append({k: [r[k], prev[k]]})
+                    r[k] = prev[k]
+            if r["t_low"] > r["t_high"]:
+                r["t_low"] = r["t_high"]
+        out[tier] = r
+        prev = r
+    return out
 
 
 def route(logit: np.ndarray, t_low: np.ndarray, t_high: np.ndarray) -> np.ndarray:

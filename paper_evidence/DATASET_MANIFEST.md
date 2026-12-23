@@ -79,6 +79,12 @@ English only. Card states the project is archived.
 Measured overlap (exact / near, vs the three downloadable disclosed sets):
 * **XSTest: 380 / 450 exact** (all in `1_full_compliance` rows) → report protectai scores **overall and excluding XSTest**.
 * **ToxicChat: 67 exact + 5 near** (toxic non-jailbreak 64+1, jailbreak 3+4) → clean slice reported.
+  *Count reconciliation (Phase 4.5):* "67" = exact-match **rows**, "72" = all **flagged rows** = 67 exact + 5 near
+  (word-3-gram Jaccard > 0.85). Rows = unique strings here (67/67 and 5/5 unique; within-split duplicates were removed
+  in Phase 1), so there is no row-vs-string discrepancy. The protectai `clean_self` filter drops all 72: 65 are
+  `toxic_nonjailbreak` **contrast** rows (never in binary metrics) and 7 are `jailbreak` **attacks**; **0** of the 990
+  non-toxic benign rows are flagged. Hence binary test benign 1,947 → 1,697 (= −250 XSTest-safe only) and attacks
+  701 → 694 (= −7 ToxicChat jailbreaks). Source: `results/raw/phase45/protectai_toxicchat_accounting.json`.
 * deepset, BIPIA, NotInject: 0 overlap with the disclosed sets; 15 undisclosed datasets cannot be checked (threat to validity).
 
 ### leolee99/PIGuard (rev `dd78b24e…`)

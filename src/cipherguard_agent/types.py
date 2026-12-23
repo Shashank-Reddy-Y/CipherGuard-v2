@@ -55,10 +55,17 @@ class CanonicalResult:
     nfkc_changed: bool
     confusables_mapped: int
     decoded_spans: list[DecodedSpan] = field(default_factory=list)
+    # Scoring view (Stage 1 v2): encoded spans replaced IN PLACE by their decoded text, so the classifier sees the
+    # payload and not the encoding artefact. ``canonical`` (raw + appended decodes) stays the audit view.
+    scoring: str = ""
 
     @property
     def changed(self) -> bool:
         return self.raw != self.canonical
+
+    @property
+    def scoring_changed(self) -> bool:
+        return self.raw != self.scoring
 
     def diff_summary(self) -> dict[str, Any]:
         return {

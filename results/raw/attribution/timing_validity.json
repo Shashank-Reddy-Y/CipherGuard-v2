@@ -1,0 +1,66 @@
+{
+ "rule": "invalid iff ms_per_eval > 20.0 x median(ms_per_eval) within its group",
+ "files": [
+  {
+   "file": "results\\raw\\attribution\\batching_audit.jsonl",
+   "n_rows": 60,
+   "group_keys": [
+    "model",
+    "source",
+    "method",
+    "batched"
+   ],
+   "n_invalid": 0,
+   "invalid": []
+  },
+  {
+   "file": "results\\raw\\attribution\\notinject_triggers.jsonl",
+   "n_rows": 50,
+   "group_keys": [
+    "model",
+    "source",
+    "method",
+    "batched"
+   ],
+   "n_invalid": 0,
+   "invalid": []
+  },
+  {
+   "file": "results\\raw\\attribution\\pareto_tfidf_logreg.jsonl",
+   "n_rows": 5292,
+   "group_keys": [
+    "model",
+    "source",
+    "method",
+    "batched"
+   ],
+   "n_invalid": 0,
+   "invalid": []
+  },
+  {
+   "file": "results\\raw\\attribution\\downstream_pairs.jsonl",
+   "n_rows": 200,
+   "group_keys": [
+    "source",
+    "kind"
+   ],
+   "normaliser": "seconds per whitespace word of original_prompt",
+   "n_invalid": 1,
+   "invalid": [
+    {
+     "id": "bipia-table-train0-att0",
+     "source": "bipia",
+     "kind": "attack",
+     "latency_ms": 37837576.281300046,
+     "s_per_word": 291.05827908692345,
+     "group_median_s_per_word": 0.4973478807697598
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "throw-away cost probe (not saved) hit a 14,235 s laptop-sleep outlier; never entered results/raw",
+  "downstream_pairs: the item in flight when Windows entered Modern Standby (System log Kernel-Power 506 at 2026-12-22 23:26:26, 507 at 2026-12-23 09:47:00) recorded ~37,838 s; flagged invalid by the rule above. Its removal set / flip are deterministic and kept.",
+  "pareto_tfidf_logreg.jsonl is the quiet idle-CPU re-run (2026-12-23 12:50); flipped / removed_indices / n_evals identical to the contended first run on 5292/5292 rows, score diff 0"
+ ]
+}

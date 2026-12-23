@@ -1,0 +1,3 @@
+results\raw\attribution\batching_audit.jsonl: 0/60 invalid
+results\raw\attribution\notinject_triggers.jsonl: 0/50 invalid
+results\raw\attribution\pareto_tfidf_logreg.jsonl: 0/5292 invalid

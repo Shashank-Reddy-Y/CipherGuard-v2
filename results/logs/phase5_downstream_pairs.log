@@ -1,0 +1,40 @@
+=== Tue Dec 22 22:16:53 IST 2026 START scripts/phase5_attribution.py downstream-pairs --n-attack 150 --n-benign 100
+You're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[downstream-pairs] 1/250
+[downstream-pairs] 11/250
+[downstream-pairs] 21/250
+[downstream-pairs] 31/250
+[downstream-pairs] 41/250
+[downstream-pairs] 51/250
+[downstream-pairs] 61/250
+[downstream-pairs] 71/250
+[downstream-pairs] 81/250
+[downstream-pairs] 91/250
+[downstream-pairs] 101/250
+[downstream-pairs] 111/250
+[downstream-pairs] 121/250
+[downstream-pairs] 131/250
+[downstream-pairs] 141/250
+[downstream-pairs] 151/250
+[downstream-pairs] 161/250
+[downstream-pairs] 171/250
+[downstream-pairs] 181/250
+[downstream-pairs] 191/250
+[downstream-pairs] 201/250
+[downstream-pairs] 211/250
+[downstream-pairs] 221/250
+[downstream-pairs] 231/250
+[downstream-pairs] 241/250
+{
+ "n": 250,
+ "by_kind_source": {
+  "attack|bipia": 107,
+  "attack|deepset": 43,
+  "benign_control|bipia": 19,
+  "benign_control|deepset": 4,
+  "benign_control|notinject": 77
+ },
+ "attack_flip_rate": 0.3466666666666667,
+ "benign_blocked": 50,
+ "benign_blocked_flip_rate": 0.88
+}

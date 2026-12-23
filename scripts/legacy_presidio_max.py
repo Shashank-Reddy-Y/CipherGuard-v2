@@ -36,8 +36,8 @@ def main() -> int:
     primary = calj["backbone_selection"]["primary"]
     c = calj["systems"][primary]
     df = ev.load_samples()
-    z = pd.read_json(RAW / "preds" / f"{c['file']}.jsonl", lines=True).set_index("id")["logit_canon"].reindex(df.index)
-    pii = pd.read_json(RAW / "preds" / "pii_presidio.jsonl", lines=True).set_index("id")["pii_max_score"].reindex(df.index)
+    z = pd.read_json(RAW / "preds" / f"{c['file']}.jsonl", lines=True, precise_float=True).set_index("id")[c["col"]].reindex(df.index)
+    pii = pd.read_json(RAW / "preds" / "pii_presidio.jsonl", lines=True, precise_float=True).set_index("id")["pii_max_score"].reindex(df.index)
     T = c["temperature"]
     p_inj = ev.sigmoid(z.to_numpy(), T)
     fused = np.maximum(p_inj, pii.fillna(0).to_numpy())
@@ -80,7 +80,7 @@ def main() -> int:
     (RAW / "legacy_presidio_max.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     write_manifest.write("legacy_presidio_max", None, " ".join([Path(sys.executable).name] + sys.argv),
                          {"primary": primary})
-    for s in ("overall", "direct", "indirect", "indirect_email", "notinject"):
+    for s in ("overall_clean", "obfuscated_stress", "direct", "indirect", "indirect_email", "notinject"):
         if s in out["slices"]:
             r = out["slices"][s]
             print(f"{s:15s} PII-rate {r['pii_detected_rate']:.3f}  MacroF1 decoupled {r['decoupled']['macro_f1']:.4f}  "

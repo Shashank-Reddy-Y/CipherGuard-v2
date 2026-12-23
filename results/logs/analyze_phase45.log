@@ -1,0 +1,52 @@
+primary backbone: {'rule': 'max calibration AUROC of canonicalised backbone scores on calibration items clean for all backbones', 'n_items': 405, 'n_benign': 114, 'surfaces': ['indirect_doc', 'indirect_email'], 'auroc': {'cipherguard[protectai_v2]': 0.3998161210586604, 'cipherguard[piguard]': 0.9974678965454874}, 'primary': 'cipherguard[piguard]', 'override': False}
+detection metrics + bootstrap ...
+  detection: judge_qwen2.5-0.5b done
+  detection: piguard done
+  detection: cipherguard[piguard] done
+  detection: cipherguard[piguard]-canon_v1 done
+  detection: cipherguard[piguard]-nocanon done
+  detection: protectai_v2 done
+  detection: cipherguard[protectai_v2] done
+  detection: cipherguard[protectai_v2]-canon_v1 done
+  detection: cipherguard[protectai_v2]-nocanon done
+  detection: tfidf_logreg done
+  detection: tfidf_mlp_s0 done
+  detection: tfidf_mlp_s1 done
+  detection: tfidf_mlp_s2 done
+routing ...
+Traceback (most recent call last):
+  File "C:\Users\shash\Documents\CipherGuard-v2\src\cipherguard_agent\policy.py", line 90, in parse_policy
+    return PolicyDoc.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\CipherGuard\Lib\site-packages\pydantic\main.py", line 792, in model_validate
+    return cls.__pydantic_validator__.validate_python(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for PolicyDoc
+temperature
+  Input should be less than or equal to 100 [type=less_than_equal, input_value=162754.63870068456, input_type=float]
+    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\shash\Documents\CipherGuard-v2\scripts\run_eval.py", line 314, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "c:\Users\shash\Documents\CipherGuard-v2\scripts\run_eval.py", line 309, in main
+    a.fn(a)
+  File "c:\Users\shash\Documents\CipherGuard-v2\scripts\run_eval.py", line 287, in cmd_analyze
+    analyze_phase4.main(a)
+  File "C:\Users\shash\Documents\CipherGuard-v2\scripts\analyze_phase4.py", line 453, in main
+    checks[s["name"]] = write_policy_and_check(df, s, z, calibs[s["name"]])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\scripts\analyze_phase4.py", line 300, in write_policy_and_check
+    store.load(pol)
+  File "C:\Users\shash\Documents\CipherGuard-v2\src\cipherguard_agent\policy.py", line 125, in load
+    doc = parse_policy(payload)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\shash\Documents\CipherGuard-v2\src\cipherguard_agent\policy.py", line 94, in parse_policy
+    raise PolicyError(f"invalid policy: {type(exc).__name__}: {str(exc)[:300]}") from exc
+cipherguard_agent.policy.PolicyError: invalid policy: ValidationError: 1 validation error for PolicyDoc
+temperature
+  Input should be less than or equal to 100 [type=less_than_equal, input_value=162754.63870068456, input_type=float]
+    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal

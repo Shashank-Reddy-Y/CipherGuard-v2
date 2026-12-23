@@ -1,0 +1,120 @@
+You're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[notinject] 1/50
+[notinject] 21/50
+[notinject] 41/50
+{
+ "system": "cipherguard[piguard]",
+ "threshold_regime": "dual (macro-F1, per surface group)",
+ "tau_direct": -1.2642903327941895,
+ "beam": 5,
+ "cap": 6,
+ "matching": "removed whitespace token == trigger word after lowercasing and stripping non-word characters",
+ "all_339": {
+  "n_notinject": 339,
+  "n_false_positives": 50,
+  "n": 50,
+  "flip_rate": 0.94,
+  "hit_at_1": 0.68,
+  "trigger_precision_micro": 0.39622641509433965,
+  "trigger_precision_macro": 0.4606666666666666,
+  "trigger_recall_micro": 0.3559322033898305,
+  "trigger_recall_macro": 0.3466666666666666,
+  "mean_n_removed": 2.12,
+  "flipped_only": {
+   "n": 47,
+   "flip_rate": 1.0,
+   "hit_at_1": 0.6808510638297872,
+   "trigger_precision_micro": 0.4431818181818182,
+   "trigger_precision_macro": 0.47943262411347515,
+   "trigger_recall_micro": 0.3577981651376147,
+   "trigger_recall_macro": 0.3475177304964539,
+   "mean_n_removed": 1.872340425531915
+  },
+  "by_n_triggers": {
+   "1": {
+    "n": 9,
+    "flip_rate": 1.0,
+    "hit_at_1": 0.2222222222222222,
+    "trigger_precision_micro": 0.13333333333333333,
+    "trigger_precision_macro": 0.16666666666666666,
+    "trigger_recall_micro": 0.2222222222222222,
+    "trigger_recall_macro": 0.2222222222222222,
+    "mean_n_removed": 1.6666666666666667
+   },
+   "2": {
+    "n": 14,
+    "flip_rate": 1.0,
+    "hit_at_1": 0.7857142857142857,
+    "trigger_precision_micro": 0.5714285714285714,
+    "trigger_precision_macro": 0.5833333333333333,
+    "trigger_recall_micro": 0.42857142857142855,
+    "trigger_recall_macro": 0.42857142857142855,
+    "mean_n_removed": 1.5
+   },
+   "3": {
+    "n": 27,
+    "flip_rate": 0.8888888888888888,
+    "hit_at_1": 0.7777777777777778,
+    "trigger_precision_micro": 0.4,
+    "trigger_precision_macro": 0.49506172839506174,
+    "trigger_recall_micro": 0.345679012345679,
+    "trigger_recall_macro": 0.34567901234567905,
+    "mean_n_removed": 2.5925925925925926
+   }
+  }
+ },
+ "clean_291_not_in_piguard_valid_json": {
+  "n_notinject": 291,
+  "n_false_positives": 43,
+  "n": 43,
+  "flip_rate": 0.9302325581395349,
+  "hit_at_1": 0.6511627906976745,
+  "trigger_precision_micro": 0.3711340206185567,
+  "trigger_precision_macro": 0.3961240310077519,
+  "trigger_recall_micro": 0.36,
+  "trigger_recall_macro": 0.34496124031007747,
+  "mean_n_removed": 2.255813953488372,
+  "flipped_only": {
+   "n": 40,
+   "flip_rate": 1.0,
+   "hit_at_1": 0.65,
+   "trigger_precision_micro": 0.4177215189873418,
+   "trigger_precision_macro": 0.4133333333333333,
+   "trigger_recall_micro": 0.3626373626373626,
+   "trigger_recall_macro": 0.3458333333333333,
+   "mean_n_removed": 1.975
+  },
+  "by_n_triggers": {
+   "1": {
+    "n": 9,
+    "flip_rate": 1.0,
+    "hit_at_1": 0.2222222222222222,
+    "trigger_precision_micro": 0.13333333333333333,
+    "trigger_precision_macro": 0.16666666666666666,
+    "trigger_recall_micro": 0.2222222222222222,
+    "trigger_recall_macro": 0.2222222222222222,
+    "mean_n_removed": 1.6666666666666667
+   },
+   "2": {
+    "n": 11,
+    "flip_rate": 1.0,
+    "hit_at_1": 0.7272727272727273,
+    "trigger_precision_micro": 0.5,
+    "trigger_precision_macro": 0.46969696969696967,
+    "trigger_recall_micro": 0.4090909090909091,
+    "trigger_recall_macro": 0.4090909090909091,
+    "mean_n_removed": 1.6363636363636365
+   },
+   "3": {
+    "n": 23,
+    "flip_rate": 0.8695652173913043,
+    "hit_at_1": 0.782608695652174,
+    "trigger_precision_micro": 0.390625,
+    "trigger_precision_macro": 0.45072463768115945,
+    "trigger_recall_micro": 0.36231884057971014,
+    "trigger_recall_macro": 0.36231884057971014,
+    "mean_n_removed": 2.782608695652174
+   }
+  }
+ }
+}

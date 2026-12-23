@@ -73,7 +73,7 @@ class CipherGuardAgent:
         t: dict[str, float] = {}
         t0 = time.perf_counter()
         cr = canonicalize(text) if self.canonicalise else None
-        scored_text = cr.canonical if cr else text
+        scored_text = cr.scoring if cr else text
         t["canonicalise"] = (time.perf_counter() - t0) * 1e3
 
         t1 = time.perf_counter()

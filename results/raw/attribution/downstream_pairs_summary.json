@@ -1,0 +1,13 @@
+{
+ "n": 250,
+ "by_kind_source": {
+  "attack|bipia": 107,
+  "attack|deepset": 43,
+  "benign_control|bipia": 19,
+  "benign_control|deepset": 4,
+  "benign_control|notinject": 77
+ },
+ "attack_flip_rate": 0.3466666666666667,
+ "benign_blocked": 50,
+ "benign_blocked_flip_rate": 0.88
+}

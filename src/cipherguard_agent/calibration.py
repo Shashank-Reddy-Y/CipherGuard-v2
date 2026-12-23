@@ -16,8 +16,11 @@ def _sig(x: np.ndarray) -> np.ndarray:
     return 1.0 / (1.0 + np.exp(-np.clip(x, -500, 500)))
 
 
-def fit_temperature(logits: np.ndarray, labels: np.ndarray) -> float:
-    """Minimise binary NLL of sigmoid(logit / T) over log T in [-4, 4]."""
+LOG_T_BOUND = 12.0  # Phase 4.5: widened from 4 (protectai-v2 and the 0.5B judge hit e^4); flag if still at bound
+
+
+def fit_temperature(logits: np.ndarray, labels: np.ndarray, bound: float = LOG_T_BOUND) -> float:
+    """Minimise binary NLL of sigmoid(logit / T) over log T in [-bound, bound]."""
     z = np.asarray(logits, dtype=np.float64)
     y = np.asarray(labels, dtype=np.float64)
 
@@ -25,7 +28,7 @@ def fit_temperature(logits: np.ndarray, labels: np.ndarray) -> float:
         p = np.clip(_sig(z / np.exp(log_t)), 1e-12, 1 - 1e-12)
         return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
 
-    res = minimize_scalar(nll, bounds=(-4.0, 4.0), method="bounded", options={"xatol": 1e-6})
+    res = minimize_scalar(nll, bounds=(-bound, bound), method="bounded", options={"xatol": 1e-6})
     return float(np.exp(res.x))
 
 

@@ -1,0 +1,15 @@
+=== Tue Dec 22 21:14:59 IST 2026 START scripts/sanity_phase45.py
+`torch_dtype` is deprecated! Use `dtype` instead!
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+Setting `pad_token_id` to `eos_token_id`:151645 for open-end generation.
+protectai: id2label {'0': 'SAFE', '1': 'INJECTION'} AUROC deepset 0.901 bipia 0.326 {'email': 0.5, 'table': 0.20521430521430523, 'code': 0.5066666666666667}
+judge: max |stored-recomputed| 9.44e-16, sign==greedy 10/10
+=== Tue Dec 22 21:15:42 IST 2026 END rc=0 scripts/sanity_phase45.py

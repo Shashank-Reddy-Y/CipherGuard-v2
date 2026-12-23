@@ -1,0 +1,11 @@
+=== Wed Dec 23 12:46:43 IST 2026 START scripts/phase5_attribution.py notinject
+=== Wed Dec 23 12:49:50 IST 2026 END rc=0 scripts/phase5_attribution.py notinject
+=== Wed Dec 23 12:49:50 IST 2026 START scripts/phase5_attribution.py pareto --model tfidf_logreg
+=== Wed Dec 23 12:52:06 IST 2026 END rc=0 scripts/phase5_attribution.py pareto --model tfidf_logreg
+=== Wed Dec 23 12:52:06 IST 2026 START scripts/phase5_attribution.py qualitative
+=== Wed Dec 23 12:52:07 IST 2026 END rc=0 scripts/phase5_attribution.py qualitative
+=== Wed Dec 23 12:52:07 IST 2026 START scripts/downstream_eval.py --model Qwen/Qwen2.5-0.5B-Instruct --revision 7ae557604adf67be50417f59c2c2f167def9a775 --n-attack 10 --n-benign 10 --max-new-tokens 64 --max-input-tokens 2048 --tag SMOKE_qwen2.5-0.5b
+=== Wed Dec 23 12:56:32 IST 2026 END rc=0 scripts/downstream_eval.py --model Qwen/Qwen2.5-0.5B-Instruct --revision 7ae557604adf67be50417f59c2c2f167def9a775 --n-attack 10 --n-benign 10 --max-new-tokens 64 --max-input-tokens 2048 --tag SMOKE_qwen2.5-0.5b
+=== Wed Dec 23 12:56:32 IST 2026 START scripts/timing_validity.py
+=== Wed Dec 23 12:56:33 IST 2026 END rc=0 scripts/timing_validity.py
+CHAIN2_DONE

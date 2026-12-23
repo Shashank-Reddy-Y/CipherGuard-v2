@@ -1,6 +1,7 @@
 {
  "cipherguard[piguard]": {
   "policy_file": "configs\\policy_calibrated_cipherguard_piguard.json",
+  "policy_temperature_override": null,
   "n_checked": 9336,
   "mismatches": 0,
   "examples": [],
@@ -8,9 +9,12 @@
  },
  "cipherguard[protectai_v2]": {
   "policy_file": "configs\\policy_calibrated_cipherguard_protectai_v2.json",
+  "policy_temperature_override": "fitted T=162755 exceeds policy limit 100.0; policy written with T=1 (decisions unchanged)",
   "n_checked": 9336,
   "mismatches": 0,
   "examples": [],
-  "saturated_prob_thresholds": []
+  "saturated_prob_thresholds": [
+   "direct_user/read_only"
+  ]
  }
 }

@@ -1,0 +1,62 @@
+=== Tue Dec 22 21:18:51 IST 2026 START scripts/phase5_attribution.py batching --n 30
+You're using a DebertaV2TokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[batching] 1/30
+[batching] 2/30
+[batching] 3/30
+[batching] 4/30
+[batching] 5/30
+[batching] 6/30
+[batching] 7/30
+[batching] 8/30
+[batching] 9/30
+[batching] 10/30
+[batching] 11/30
+[batching] 12/30
+[batching] 13/30
+[batching] 14/30
+[batching] 15/30
+[batching] 16/30
+[batching] 17/30
+[batching] 18/30
+[batching] 19/30
+[batching] 20/30
+[batching] 21/30
+[batching] 22/30
+[batching] 23/30
+[batching] 24/30
+[batching] 25/30
+[batching] 26/30
+[batching] 27/30
+[batching] 28/30
+[batching] 29/30
+[batching] 30/30
+{
+ "model": "piguard",
+ "n": 30,
+ "n_by_source": {
+  "bipia": 15,
+  "deepset": 15
+ },
+ "beam": 5,
+ "cap": 6,
+ "total_seconds_batched": 1537.4602394003887,
+ "total_seconds_unbatched": 1920.363776699989,
+ "speedup_total_time": 1.2490493916440617,
+ "median_per_item_speedup": 1.8845675376296653,
+ "p50_ms": {
+  "batched": 21201.9682500395,
+  "unbatched": 50297.92355000973
+ },
+ "p95_ms": {
+  "batched": 200564.2488549579,
+  "unbatched": 191479.62886994932
+ },
+ "identical_removal_sets": 30,
+ "flip_rate": {
+  "batched": 0.4666666666666667,
+  "unbatched": 0.4666666666666667
+ },
+ "max_abs_score_after_diff": 5.841255187988281e-06,
+ "mean_n_evals": 141.13333333333333
+}
+=== Tue Dec 22 22:16:53 IST 2026 END rc=0 scripts/phase5_attribution.py batching --n 30

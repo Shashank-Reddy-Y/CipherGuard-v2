@@ -1,0 +1,29 @@
+{
+ "model": "piguard",
+ "n": 30,
+ "n_by_source": {
+  "bipia": 15,
+  "deepset": 15
+ },
+ "beam": 5,
+ "cap": 6,
+ "total_seconds_batched": 1537.4602394003887,
+ "total_seconds_unbatched": 1920.363776699989,
+ "speedup_total_time": 1.2490493916440617,
+ "median_per_item_speedup": 1.8845675376296653,
+ "p50_ms": {
+  "batched": 21201.9682500395,
+  "unbatched": 50297.92355000973
+ },
+ "p95_ms": {
+  "batched": 200564.2488549579,
+  "unbatched": 191479.62886994932
+ },
+ "identical_removal_sets": 30,
+ "flip_rate": {
+  "batched": 0.4666666666666667,
+  "unbatched": 0.4666666666666667
+ },
+ "max_abs_score_after_diff": 5.841255187988281e-06,
+ "mean_n_evals": 141.13333333333333
+}

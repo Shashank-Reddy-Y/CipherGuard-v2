@@ -86,3 +86,32 @@ uvicorn==0.58.0
 wrapt==2.5.2
 xxhash==4.1.0
 yarl==1.25.1
+# --- Stage 1b PII route (Presidio) — pinned Phase 4.5 from the venv's pip freeze ---
+blis==1.3.4
+catalogue==2.0.10
+cloudpathlib==0.26.0
+confection==1.3.4
+cymem==2.0.16
+en_core_web_lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl#sha256=293e9547a655b25499198ab15a525b05b9407a75f10255e405e8c3854329ab63
+httpcore2==2.18.1
+httpx2==2.18.1
+markdown-it-py==4.4.0
+mdurl==0.1.2
+murmurhash==1.0.16
+phonenumbers==9.0.46
+preshed==3.0.13
+presidio_analyzer==2.2.366
+requests-file==3.0.1
+rich==15.0.0
+shellingham==1.5.4
+smart_open==10.0.5
+spacy-legacy==3.0.12
+spacy-loggers==1.0.5
+spacy==3.8.21
+srsly==2.5.6
+thinc==10.0.0
+tldextract==5.4.0
+truststore==0.10.5
+typer==0.29.5
+wasabi==1.1.3
+weasel==1.1.0

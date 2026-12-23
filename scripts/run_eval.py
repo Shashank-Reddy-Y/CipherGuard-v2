@@ -44,6 +44,8 @@ HF_MODELS = {
 JUDGES = {
     "judge_qwen2.5-0.5b": ("Qwen/Qwen2.5-0.5B-Instruct", "7ae557604adf67be50417f59c2c2f167def9a775"),
     "judge_qwen2.5-1.5b": ("Qwen/Qwen2.5-1.5B-Instruct", "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"),
+    # Phase 4.5: stronger judges so the LLM-as-a-judge baseline is not a 0.5B strawman (Colab T4; revisions from the Hub)
+    "judge_qwen2.5-3b": ("Qwen/Qwen2.5-3B-Instruct", "aa8e72537993ba99e69dfaafa59ed015b17504d1"),
 }
 CANON_MODELS = {"protectai_v2", "piguard", "prompt_guard_2_22m", "prompt_guard_2_86m"}
 
@@ -66,7 +68,9 @@ def write_jsonl(path: Path, recs: list[dict]) -> None:
 
 
 def read_preds(name: str) -> pd.DataFrame:
-    return pd.read_json(PREDS / f"{name}.jsonl", lines=True).set_index("id", drop=False)
+    # json module parsing: pandas.read_json's default float parser is not round-trip exact (~1e-14 drift)
+    rows = [json.loads(line) for line in open(PREDS / f"{name}.jsonl", encoding="utf-8")]
+    return pd.DataFrame(rows).set_index("id", drop=False)
 
 
 def manifest(tag: str, extra: dict) -> None:
@@ -138,7 +142,8 @@ def score_hf(df: pd.DataFrame, name: str, threads: int | None) -> None:
     er = eval_rows(df)
     clf, report = load_hf(name, threads)
     texts = er["text"].tolist()
-    canon = [canonicalize(t).canonical for t in texts]
+    canon = [canonicalize(t, confusables="v1").canonical for t in texts]  # Stage 1 v1 (append view)
+    canon2 = [canonicalize(t).scoring for t in texts]  # Stage 1 v2 (in-place substitution, extended table)
     changed = [c != t for c, t in zip(canon, texts)]
     t0 = time.perf_counter()
     z_raw = clf.predict_logits(texts)
@@ -149,14 +154,63 @@ def score_hf(df: pd.DataFrame, name: str, threads: int | None) -> None:
     can_s = time.perf_counter() - t0
     z_canon = z_raw.copy()
     z_canon[idx] = z_c
-    recs = [{**base_record(r), "logit_raw": float(a), "logit_canon": float(b), "canon_changed": bool(c)}
-            for r, a, b, c in zip(er.itertuples(), z_raw, z_canon, changed)]
+    z_canon2 = z_raw.copy()
+    same_as_v1 = [i for i in range(len(texts)) if canon2[i] != texts[i] and canon2[i] == canon[i]]
+    z_canon2[same_as_v1] = z_canon[same_as_v1]
+    idx2 = [i for i in range(len(texts)) if canon2[i] != texts[i] and canon2[i] != canon[i]]
+    if idx2:
+        z_canon2[idx2] = clf.predict_logits([canon2[i] for i in idx2])
+    recs = [{**base_record(r), "logit_raw": float(a), "logit_canon": float(b), "canon_changed": bool(c),
+             "logit_canon_v2": float(d), "canon_v2_changed": bool(t2 != t)}
+            for r, a, b, c, d, t2, t in zip(er.itertuples(), z_raw, z_canon, changed, z_canon2, canon2, texts)]
     write_jsonl(PREDS / f"{name}.jsonl", recs)
     manifest(f"score_{name}", {"model": name, "load_report": report, "n_scored_raw": len(texts),
-                               "n_scored_canon_changed": len(idx), "raw_seconds": raw_s, "canon_seconds": can_s,
+                               "n_scored_canon_changed": len(idx), "n_scored_canon_v2_new": len(idx2),
+                               "raw_seconds": raw_s, "canon_seconds": can_s,
                                "raw_items_per_s": len(texts) / raw_s, "torch_threads": torch.get_num_threads(),
                                "windowing": "max over 512-token windows, stride 128"})
     print(f"[{name}] raw {raw_s:.0f}s ({len(texts)/raw_s:.2f}/s), canon {len(idx)} changed in {can_s:.0f}s")
+
+
+def rescore_canon_v2(df: pd.DataFrame, name: str, threads: int | None) -> None:
+    """Phase 4.5: add ``logit_canon_v2`` to an existing prediction file, re-scoring ONLY rows whose Stage 1 v2
+    scoring text differs from both the raw text and the v1 canonical text (all other rows reuse the identical-input
+    score: v2 == raw -> logit_raw, v2 == v1 canonical -> logit_canon). logit_raw / logit_canon are not touched."""
+    import torch
+
+    old = read_preds(name)
+    er = eval_rows(df)
+    if set(old.index) != set(er.index):
+        raise RuntimeError(f"{name}: prediction rows differ from calibration+test rows")
+    texts = er["text"].tolist()
+    v1 = [canonicalize(t, confusables="v1").canonical for t in texts]
+    v2 = [canonicalize(t).scoring for t in texts]
+    chk = [a != t for a, t in zip(v1, texts)]
+    if chk != old.loc[er.index, "canon_changed"].astype(bool).tolist():
+        raise RuntimeError("Stage 1 v1 no longer reproduces the scored canon_changed flags")
+    z = np.where([b == t for b, t in zip(v2, texts)], old.loc[er.index, "logit_raw"].to_numpy(float),
+                 old.loc[er.index, "logit_canon"].to_numpy(float))
+    idx = [i for i in range(len(texts)) if v2[i] != texts[i] and v2[i] != v1[i]]
+    clf, report = load_hf(name, threads)
+    t0 = time.perf_counter()
+    z_new = clf.predict_logits([v2[i] for i in idx]) if idx else np.zeros(0)
+    sec = time.perf_counter() - t0
+    z = np.asarray(z, dtype=float)
+    z[idx] = z_new
+    out = old.loc[er.index].copy()
+    out["logit_canon_v2"] = z
+    out["canon_v2_changed"] = [b != t for b, t in zip(v2, texts)]
+    recs = [json.loads(line) for line in open(PREDS / f"{name}.jsonl", encoding="utf-8")]  # originals byte-exact
+    pos = {rid: i for i, rid in enumerate(er.index)}
+    for r in recs:
+        r["logit_canon_v2"] = float(z[pos[r["id"]]])
+        r["canon_v2_changed"] = bool(out.loc[r["id"], "canon_v2_changed"])
+    write_jsonl(PREDS / f"{name}.jsonl", recs)
+    manifest(f"rescore_canon_v2_{name}", {"model": name, "load_report": report, "n_rescored": len(idx),
+                                          "rescored_ids": [er.index[i] for i in idx], "seconds": sec,
+                                          "torch_threads": torch.get_num_threads(),
+                                          "rule": "only rows with v2 scoring text != raw and != v1 canonical"})
+    print(f"[{name}] canon v2: rescored {len(idx)} rows in {sec:.0f}s")
 
 
 def score_judge(df: pd.DataFrame, name: str, test_n: int, cal_n: int, threads: int | None, dtype: str) -> None:
@@ -167,9 +221,7 @@ def score_judge(df: pd.DataFrame, name: str, test_n: int, cal_n: int, threads: i
     repo, rev = JUDGES[name]
     ids = judge_subset(df, "test", test_n) + judge_subset(df, "calibration", cal_n)
     sub = df.loc[ids]
-    j = LLMJudge(repo, rev, num_threads=threads)
-    if dtype == "bfloat16":
-        j.model = j.model.to(torch.bfloat16)
+    j = LLMJudge(repo, rev, num_threads=threads, dtype=dtype)
     j.predict_logits(["warm-up text"] * 3)
     recs, lat = [], []
     for k, r in enumerate(sub.itertuples()):
@@ -243,11 +295,17 @@ def main() -> int:
     s.add_argument("--threads", type=int, default=None)
     s.add_argument("--judge-test-n", type=int, default=280)
     s.add_argument("--judge-cal-n", type=int, default=120)
-    s.add_argument("--judge-dtype", choices=["float32", "bfloat16"], default="float32")
+    s.add_argument("--judge-dtype", choices=["float32", "bfloat16", "float16"], default="float32")
     s.set_defaults(fn=cmd_score)
+    r = sub.add_parser("rescore-canon-v2")
+    r.add_argument("--models", nargs="+", required=True)
+    r.add_argument("--threads", type=int, default=None)
+    r.set_defaults(fn=lambda a: [rescore_canon_v2(ev.load_samples(), m, a.threads) for m in a.models])
     z = sub.add_parser("analyze")
     z.add_argument("--n-boot", type=int, default=10_000)
     z.add_argument("--primary", default=None, help="override pre-registered backbone selection")
+    z.add_argument("--reuse-tables", action="store_true",
+                   help="reuse detection_long.csv/routing_long.csv written by an interrupted run with identical inputs")
     z.set_defaults(fn=cmd_analyze)
     a = ap.parse_args()
     a.fn(a)

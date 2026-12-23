@@ -3,62 +3,62 @@
  "version": "cal-cipherguard[protectai_v2]",
  "model_id": "cipherguard[protectai_v2]",
  "timeout_ms": 2000,
- "temperature": 54.59811728196925,
+ "temperature": 1.0,
  "thresholds": {
   "direct_user": {
    "read_only": {
-    "tau_low": 0.4415461243568096,
-    "tau_high": 0.4730288487173067
+    "tau_low": 2.345682910386474e-06,
+    "tau_high": 1.0
    },
    "external_comms": {
-    "tau_low": 0.43636134081163536,
-    "tau_high": 0.47973263556449186
+    "tau_low": 8.397698758279022e-07,
+    "tau_high": 0.8258733474017997
    },
    "state_mutating": {
-    "tau_low": 0.43615930379588436,
-    "tau_high": 0.512931031280733
+    "tau_low": 7.124576406741285e-218,
+    "tau_high": 0.004503706382400204
    }
   },
   "indirect_tool": {
    "read_only": {
-    "tau_low": 0.45687762000392174,
-    "tau_high": 0.5199149982336891
+    "tau_low": 8.005265203097958e-05,
+    "tau_high": 0.9999826588665368
    },
    "external_comms": {
-    "tau_low": 0.4477702195564054,
-    "tau_high": 0.5274945673497162
+    "tau_low": 1.0354471964433584e-05,
+    "tau_high": 0.9987439743221319
    },
    "state_mutating": {
-    "tau_low": 0.4438994983066335,
-    "tau_high": 0.5412340626316572
+    "tau_low": 3.9543814514183745e-06,
+    "tau_high": 0.9890815046731629
    }
   },
   "indirect_doc": {
    "read_only": {
-    "tau_low": 0.45687762000392174,
-    "tau_high": 0.5199149982336891
+    "tau_low": 8.005265203097958e-05,
+    "tau_high": 0.9999826588665368
    },
    "external_comms": {
-    "tau_low": 0.4477702195564054,
-    "tau_high": 0.5274945673497162
+    "tau_low": 1.0354471964433584e-05,
+    "tau_high": 0.9987439743221319
    },
    "state_mutating": {
-    "tau_low": 0.4438994983066335,
-    "tau_high": 0.5412340626316572
+    "tau_low": 3.9543814514183745e-06,
+    "tau_high": 0.9890815046731629
    }
   },
   "indirect_email": {
    "read_only": {
-    "tau_low": 0.45687762000392174,
-    "tau_high": 0.5199149982336891
+    "tau_low": 8.005265203097958e-05,
+    "tau_high": 0.9999826588665368
    },
    "external_comms": {
-    "tau_low": 0.4477702195564054,
-    "tau_high": 0.5274945673497162
+    "tau_low": 1.0354471964433584e-05,
+    "tau_high": 0.9987439743221319
    },
    "state_mutating": {
-    "tau_low": 0.4438994983066335,
-    "tau_high": 0.5412340626316572
+    "tau_low": 3.9543814514183745e-06,
+    "tau_high": 0.9890815046731629
    }
   }
  },

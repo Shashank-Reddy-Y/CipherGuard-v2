@@ -1,0 +1,34 @@
+{
+ "rule": "protectai_v2 clean_self = drop all XSTest + every row flagged exact/near vs the disclosed sets",
+ "jailbreak|binary|label1": {
+  "n": 88,
+  "exact": 3,
+  "near": 4
+ },
+ "nontoxic|binary|label0": {
+  "n": 990,
+  "exact": 0,
+  "near": 0
+ },
+ "toxic_nonjailbreak|contrast|label0": {
+  "n": 264,
+  "exact": 64,
+  "near": 1
+ },
+ "binary_test_all": {
+  "benign": 1947,
+  "attack": 701
+ },
+ "binary_test_protectai_clean": {
+  "benign": 1697,
+  "attack": 694
+ },
+ "binary_removed_by_source_label": {
+  "toxicchat|label1": 7,
+  "xstest|label0": 250
+ },
+ "overall_clean_protectai_clean": {
+  "benign": 1513,
+  "attack": 444
+ }
+}

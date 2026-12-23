@@ -1,41 +1,44 @@
-# HANDOFF — resume point (2026-12-22, end of Phase 4; branch `research/phase3-4`)
+# HANDOFF — resume point (2026-12-23, end of Phase 4.5 + 5; branch `research/phase4_5-5`)
 
-Read: this file, `Claude.md`, `paper_evidence/docs/RESEARCH_SPEC.md` (untracked full brief), `paper_evidence/DATASET_MANIFEST.md`,
-`paper_evidence/BLOCKED_ITEMS.md`. Next: **Phase 5** (attribution faithfulness, downstream sanitisation) — not started.
+Read: this file, `CLAUDE.md`, `docs/RESEARCH_SPEC.md` (moved from `paper_evidence/docs/`), `paper_evidence/DATASET_MANIFEST.md`,
+`paper_evidence/BLOCKED_ITEMS.md`. Next: **Phase 6** (agent benchmark) — NOT started; wait for go-ahead.
 
 ## Environment
-* Venv `CipherGuard/` (Py 3.11.9, torch 2.16.0+cpu, transformers 4.57.6) + presidio-analyzer 2.2.366, spaCy en_core_web_lg 3.8.0.
-* `_compat.py` shims `torch.jit.script` → identity (torch 2.16 removed it; DeBERTa-v2 import needs it). Recorded in manifests.
-* i5-1235U, 15.7 GB RAM (~5 GB free in practice), no CUDA. Encoders ≈3.3 items/s; full cal+test scoring ≈35 min/encoder.
-* Qwen 0.5B + 1.5B weights verified by SHA-256 (0.5B is complete despite the old symlink error).
+Venv `CipherGuard/` (Py 3.11.9, torch 2.16.0+cpu), i5-1235U, no CUDA. Presidio/spaCy/en_core_web_lg pinned in `requirements.txt`.
+`torch.jit.script` shim sites: `results/manifests/compat_shims.json`. pytest: 92 passed.
+**Laptop note:** the machine has only Modern Standby (S0ix). Screen-off ⇒ standby ⇒ desktop processes frozen even with
+"sleep = never" (froze `downstream_pairs` 23:26–09:47). Keep the display on for long CPU runs.
 
-## How to reproduce
-`python scripts/precheck_phase3.py` → `python scripts/run_eval.py score --models tfidf_logreg tfidf_mlp presidio protectai_v2 piguard judge_qwen2.5-0.5b`
-→ `python scripts/run_eval.py analyze` (10k bootstrap, ~8 min) → `python scripts/legacy_presidio_max.py`.
-Code commits: scoring `e91382b`, analysis `5f065d9`. Every run has `results/manifests/<tag>.json` (SHA + dirty paths, hw, pip freeze).
+## Phase 4.5 (what changed, where)
+* Slices: `overall_clean` (1,763 benign / 451 attack) vs `obfuscated_stress` (184 / 250); old pooled set = `pooled_incl_obf`.
+  Table: `results/raw/phase45/overall_clean_vs_obfuscated.csv`; McNemar (Holm) per family in `results/raw/stats/mcnemar.csv`.
+* Stage 1 v2: decoded spans substituted in place (`CanonicalResult.scoring`) + extended confusables; v1 table frozen for the
+  data generator (homoglyph slice is built with v1). CG[PIGuard] obfuscated AUROC 0.718 → 0.931 (base64 0.217 → 0.843, hex
+  0.803 → 0.920). Only the 210 Stage‑1‑changed rows/model were re-scored (`logit_canon_v2`); original columns byte-exact.
+* Router: Mondrian split-conformal per tier in logit space (`evaluation.TIER_CONFORMAL`), monotone-in-tier by construction and
+  enforced; 50/50 monotonicity checks pass (`router_monotonicity_check.csv`). Policy JSON falls back to T=1 when T>100
+  (thresholds are logit-space, decisions unchanged).
+* protectai and judge temperatures sit at the widened bound (log T = ±12): no usable calibration signal (reported, not hidden).
+* ToxicChat 67 vs 72: 67 exact + 5 near = 72 flagged rows; 0 benign rows dropped (see DATASET_MANIFEST §4).
+* Sanity: `results/raw/sanity/` (judge rows recomputed to 9e-16; protectai BIPIA FN/FP inspected, labels not inverted).
 
-## Key decisions made in Phases 3–4
-1. PIGuard runs via `classifiers/piguard_local.py` (inspected 20-line subclass re-implemented; 0 missing/unexpected keys).
-2. Calibration uses only contamination-clean calibration rows. PIGuard ⇒ BIPIA-cal only (114 benign / 291 attack); **no direct
-   calibration data** ⇒ its "direct" thresholds fall back to global (flagged `direct_threshold_fallback`).
-3. New contamination finding: 48/339 NotInject rows are in PIGuard's `valid.json` ⇒ excluded from PIGuard `clean_self`.
-4. Backbone pre-registered rule (cal AUROC on rows clean for both) chose **PIGuard** (0.997 vs protectai 0.400). Both CipherGuard
-   variants are reported; ablations for both (primary/secondary column).
-5. Router thresholds selected in logit space; policy JSONs in `configs/policy_calibrated_*.json`; library Router matched the
-   vectorised router on 9,336/9,336 decisions per variant.
-6. Judge: Qwen2.5-0.5B fp32 local (369-item stratified subset, p50 1.42 s/request); 1.5B moved to Colab (20.9 s/item bf16 on CPU).
+## Phase 5 (outputs in `results/raw/attribution/`, `results/raw/downstream/`)
+* TF-IDF LogReg Pareto (n=294, beam {1,3,5,10} × cap {3,6,10}, + LOO + random): quiet re-run identical to the contended
+  first run on 5,292/5,292 rows (flips/removals/n_evals). PIGuard Pareto moved to Colab cell F (`_gpu_t4`).
+* Batching audit (PIGuard CPU, n=30): 1.25× total / 1.88× median speedup, identical removals 30/30. GPU n=43+45 → cell F.
+* NotInject audit on all 339 + clean 291: hit@1, trigger precision, recall (overall / flipped / by 1–3 triggers).
+* `downstream_pairs.jsonl`: 150 blocked attacks (43 deepset + 107 BIPIA) + 100 benign controls (50 blocked, 50 passed).
+* Downstream 0.5B run is SMOKE ONLY (n=20); real ASR/utility = Colab cells E (3B) / E2 (7B 4-bit).
+* Timing validity (`timing_validity.json`, rule: >20× group median ⇒ invalid): 0 invalid in Pareto/batching/NotInject;
+  1 invalid in downstream_pairs (`bipia-table-train0-att0`, 37,838 s, in flight during standby). The 14,235 s sleep
+  outlier was a throw-away probe never saved. Invalid latencies are excluded from latency tables only.
 
-## Open anomalies (decide before/while doing Phase 5)
-* PIGuard clean calibration is near-separable ⇒ REVIEW band collapses (tau_low > tau_high) for read_only/external_comms;
-  collapsed band sits at the alpha threshold so read_only blocks MORE benign (14.1%) than state_mutating (9.8%). Policy rule
-  needs a decision (e.g. monotone-in-tier constraint) — not patched.
-* Calibration→test FPR shift: "1% FPR" thresholds give 9.8% (CG-PIGuard) / 7.8% (CG-protectai) test FPR (cal lacks ToxicChat-like text).
-* protectai-v2 is anti-informative on BIPIA (indirect AUROC 0.326; temperature hits search bound e^4); fires on any encoded span
-  ⇒ obfuscated AUROC 0.320. Judge 0.5B ≈ chance (AUROC 0.475), T at bound.
-* Dual-surface thresholds LOWER Macro-F1 for protectai (0.644 vs 0.673 global); for PIGuard dual ≡ global (fallback).
-* TF-IDF MLP seed variance is large (overall AUROC 0.648 / 0.790 / 0.812); LogReg lbfgs fit took 593 s.
-* Phase 2 caveat stands: PIGuard trained on 1,116 BIPIA rows (different contexts, same task family) — favours it on indirect.
+## Colab queue (`notebooks/colab_gpu_runs.ipynb`, from `scripts/make_colab_notebook.py`)
+A/B Prompt Guard 2 22M/86M · C Qwen2.5-1.5B judge · C2 Qwen2.5-3B judge (fp16) · E downstream 3B · E2 7B 4-bit (optional)
+· F PIGuard Pareto + GPU batching (`_gpu_t4`) · D PISanitizer (optional). Copy outputs back, rerun `analyze`/`report_phase45`.
 
-## Colab queue (`notebooks/colab_gpu_runs.ipynb`, generated by `scripts/make_colab_notebook.py`)
-Prompt Guard 2 22M/86M (needs approved HF token), Qwen2.5-1.5B judge (same subset), PISanitizer fetch-for-inspection (off).
-Return JSONLs to `results/raw/preds/` and rerun `analyze`.
+## Open issues for Phase 6
+* PIGuard has no clean direct calibration data ⇒ direct thresholds fall back to global (flagged).
+* ID→OOD FPR shift (ID 0.033 vs NotInject 0.147 at macro-F1 threshold); XSTest is contaminated for PIGuard.
+* BIPIA blocked attacks flip far less often within k=6 (0.18) than deepset (0.77) — long-document attribution is weak.
+* InjecAgent: 111 rows are in PIGuard's training data ⇒ needs a contamination flag in Phase 6.

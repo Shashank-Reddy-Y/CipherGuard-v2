@@ -33,7 +33,8 @@ OUT = ROOT / "data" / "processed"
 SPL = ROOT / "data" / "splits"
 MAN = ROOT / "results" / "manifests"
 sys.path.insert(0, str(ROOT / "src"))
-from cipherguard_agent.canonicalize import CONFUSABLES  # noqa: E402
+# Frozen: the generator must keep using the Phase 1 (v1) table so the locked obfuscated slice is reproducible.
+from cipherguard_agent.canonicalize import CONFUSABLES_V1 as CONFUSABLES  # noqa: E402
 
 JACCARD_T = 0.85
 

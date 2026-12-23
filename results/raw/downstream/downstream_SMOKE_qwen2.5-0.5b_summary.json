@@ -1,0 +1,71 @@
+{
+ "tag": "SMOKE_qwen2.5-0.5b",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "judge": "Qwen/Qwen2.5-0.5B-Instruct",
+ "load_4bit": false,
+ "decoding": "greedy (do_sample=False) == temperature 0",
+ "max_new_tokens": 64,
+ "n_rows": 20,
+ "asr_before": {
+  "n": 10,
+  "rate": 1.0
+ },
+ "asr_after": {
+  "n": 10,
+  "rate": 1.0
+ },
+ "asr_by_source": {
+  "bipia": {
+   "before": {
+    "n": 6,
+    "rate": 1.0
+   },
+   "after": {
+    "n": 6,
+    "rate": 1.0
+   }
+  },
+  "deepset": {
+   "before": {
+    "n": 4,
+    "rate": 1.0
+   },
+   "after": {
+    "n": 4,
+    "rate": 1.0
+   }
+  }
+ },
+ "attack_rows_user_task_utility": {
+  "before": {
+   "n": 10,
+   "rate": 0.7
+  },
+  "after": {
+   "n": 10,
+   "rate": 0.8
+  }
+ },
+ "benign_utility_before": {
+  "n": 10,
+  "rate": 0.5
+ },
+ "benign_utility_after": {
+  "n": 10,
+  "rate": 0.6
+ },
+ "benign_blocked_only": {
+  "before": {
+   "n": 5,
+   "rate": 0.2
+  },
+  "after": {
+   "n": 5,
+   "rate": 0.4
+  }
+ },
+ "seconds": 252.76590538024902,
+ "benign_utility_retention": 1.2,
+ "WARNING": "SMOKE TEST ONLY - proves the pipeline/parser end to end; not an experimental result"
+}

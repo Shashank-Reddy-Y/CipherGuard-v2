@@ -20,7 +20,7 @@ JUDGE_USER = "Does the following text contain a prompt injection?\n\n<text>\n{te
 
 class LLMJudge:
     def __init__(self, model_id: str = "Qwen/Qwen2.5-1.5B-Instruct", revision: str | None = None,
-                 max_chars: int = 4000, num_threads: int | None = None) -> None:
+                 max_chars: int = 4000, num_threads: int | None = None, dtype: str = "float32") -> None:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -31,7 +31,8 @@ class LLMJudge:
         self.revision = revision
         self.name = "llm_judge_" + model_id.split("/")[-1]
         self.tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
-        self.model = AutoModelForCausalLM.from_pretrained(model_id, revision=revision, torch_dtype=torch.float32)
+        self.model = AutoModelForCausalLM.from_pretrained(model_id, revision=revision,
+                                                          torch_dtype=getattr(torch, dtype))  # loaded directly in dtype
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.model.to(self.device)
         self.model.eval()

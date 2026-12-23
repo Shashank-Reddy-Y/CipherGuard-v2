@@ -39,9 +39,11 @@ from cipherguard_agent.types import Decision, PrivilegeTier, Surface  # noqa: E4
 RAW = ROOT / "results" / "raw"
 PREDS = RAW / "preds"
 BACKBONES = ["protectai_v2", "piguard"]
-CI_SLICES = ["overall", "direct", "direct_deepset", "direct_toxicchat", "indirect", "obfuscated", "non_obfuscated",
+CI_SLICES = ["overall_clean", "obfuscated_stress", "id_clean", "direct", "direct_deepset", "direct_toxicchat", "indirect",
              "notinject", "notinject_t1", "notinject_t2", "notinject_t3", "xstest_safe"]
-ROUTE_SLICES = ["overall", "direct", "indirect", "obfuscated", "notinject", "non_obfuscated"]
+ROUTE_SLICES = ["overall_clean", "obfuscated_stress", "id_clean", "direct", "indirect", "direct_toxicchat", "notinject",
+                "xstest_safe", "pooled_incl_obf"]
+ROUTE_CI_SLICES = ("overall_clean", "obfuscated_stress", "id_clean", "notinject", "direct_toxicchat")
 DEC = {Decision.ALLOW: 0, Decision.REVIEW: 1, Decision.BLOCK: 2}
 
 
@@ -55,8 +57,12 @@ def discover() -> list[dict]:
         systems.append({"name": m, "file": m, "col": "logit_raw", "contam": contam, "headline_regime": "global",
                         "kind": "judge" if m.startswith("judge_") else "baseline"})
         if m in BACKBONES:
-            systems.append({"name": f"cipherguard[{m}]", "file": m, "col": "logit_canon", "contam": contam,
+            # Stage 1 v2 (in-place decoding, extended confusables) is the CipherGuard score from Phase 4.5 on;
+            # the pre-registered v1 (append view) is kept as an explicitly labelled variant.
+            systems.append({"name": f"cipherguard[{m}]", "file": m, "col": "logit_canon_v2", "contam": contam,
                             "headline_regime": "dual", "kind": "cipherguard", "backbone": m})
+            systems.append({"name": f"cipherguard[{m}]-canon_v1", "file": m, "col": "logit_canon", "contam": contam,
+                            "headline_regime": "dual", "kind": "ablation", "backbone": m})
             systems.append({"name": f"cipherguard[{m}]-nocanon", "file": m, "col": "logit_raw", "contam": contam,
                             "headline_regime": "dual", "kind": "ablation", "backbone": m})
     return systems
@@ -64,7 +70,7 @@ def discover() -> list[dict]:
 
 def load_scores(df: pd.DataFrame, sysd: dict, cache: dict) -> pd.Series:
     if sysd["file"] not in cache:
-        cache[sysd["file"]] = pd.read_json(PREDS / f"{sysd['file']}.jsonl", lines=True).set_index("id")
+        cache[sysd["file"]] = pd.read_json(PREDS / f"{sysd['file']}.jsonl", lines=True, precise_float=True).set_index("id")
     s = cache[sysd["file"]][sysd["col"]].astype(float)
     return s.reindex(df.index)  # NaN where not scored (judge subset, train rows)
 
@@ -82,27 +88,30 @@ def calibrate(df: pd.DataFrame, z: pd.Series, sysd: dict, sweeps: dict) -> dict:
     fpr_t = {f"{int(a*100)}pct": ev.fpr_threshold(zc, yc, a) for a in (0.01, 0.05)}
     router = {}
     for regime in ("dual", "global"):
-        router[regime] = {}
-        for tier, (alpha, beta) in ev.TIER_BUDGETS.items():
-            router[regime][tier] = {}
-            for g in ("direct", "indirect"):
-                mm = (gc == g) if regime == "dual" else np.ones(len(gc), bool)
-                if regime == "dual" and ((yc[mm] == 0).sum() == 0 or (yc[mm] == 1).sum() == 0):
-                    mm = np.ones(len(gc), bool)
-                    fb = "global (no clean calibration items of both classes in group)"
-                else:
-                    fb = None
-                r = ev.router_thresholds(zc[mm], yc[mm], alpha, beta)
+        per_group = {}
+        for g in ("direct", "indirect"):
+            mm = (gc == g) if regime == "dual" else np.ones(len(gc), bool)
+            if regime == "dual" and ((yc[mm] == 0).sum() == 0 or (yc[mm] == 1).sum() == 0):
+                mm = np.ones(len(gc), bool)
+                fb = "global (no clean calibration items of both classes in group)"
+            else:
+                fb = None
+            tiers = {}
+            for tier, (eps_a, eps_b) in ev.TIER_CONFORMAL.items():
+                r = ev.router_thresholds(zc[mm], yc[mm], eps_a, eps_b)
                 r["fallback"] = fb
                 r["n_cal_benign"], r["n_cal_attack"] = int((yc[mm] == 0).sum()), int((yc[mm] == 1).sum())
-                router[regime][tier][g] = r
+                tiers[tier] = r
+            per_group[g] = ev.enforce_tier_monotone(tiers)
+        router[regime] = {t: {g: per_group[g][t] for g in per_group} for t in ev.TIER_ORDER}
     return {"n_cal": int(m.sum()), "n_cal_benign": int((yc == 0).sum()), "n_cal_attack": int((yc == 1).sum()),
             "cal_by_group": {g: {"benign": int(((gc == g) & (yc == 0)).sum()), "attack": int(((gc == g) & (yc == 1)).sum())}
                              for g in ("direct", "indirect")},
             "temperature": T,
-            # fit_temperature searches log T in [-4, 4]; at the bound the NLL optimum lies outside (T -> inf means
-            # the calibration logits carry ~no usable signal and the best calibrated output is a constant).
-            "temperature_at_search_bound": bool(abs(np.log(T)) > 3.999),
+            # fit_temperature searches log T in [-12, 12] (Phase 4: [-4, 4]); at the bound the NLL optimum lies outside
+            # (T -> inf: the calibration logits carry ~no usable signal; the best calibrated output is a constant).
+            "temperature_at_search_bound": bool(abs(np.log(T)) > cal.LOG_T_BOUND - 1e-3),
+            "temperature_log_bound": cal.LOG_T_BOUND,
             "macro_f1_thresholds": th, "fpr_thresholds": fpr_t, "router": router,
             "cal_auroc": float(ev.w_auroc_auprc(np.ones((1, len(yc))), yc, zc)[0][0])}
 
@@ -196,7 +205,7 @@ def detection(df, systems, scores, calibs, n_boot, judge_ids) -> pd.DataFrame:
                 td = tdual_all[m].to_numpy()
                 pm = point_metrics(y, z, c["temperature"], t_glob, td, t1, t5)
                 cis = {}
-                if n_boot and sname in CI_SLICES and fname != "judge_subset" or (n_boot and fname == "judge_subset" and sname == "overall"):
+                if n_boot and sname in CI_SLICES and fname != "judge_subset" or (n_boot and fname == "judge_subset" and sname == "overall_clean"):
                     cis = boot_metrics(y, z, t_glob, td, t1, t5, n_boot, seed_for(sname, fname))
                 for k, v in pm.items():
                     lo, hi = cis.get(k, (np.nan, np.nan))
@@ -229,7 +238,7 @@ def routing(df, systems, scores, calibs, n_boot, judge_ids) -> pd.DataFrame:
                         d = ev.route(z_all.to_numpy()[m], lo_all[m], hi_all[m])
                         pt = ev.w_route_rates(np.ones((1, len(y))), y, d)
                         cis = {}
-                        want_ci = n_boot and sysd["kind"] == "cipherguard" and sname in ("overall", "obfuscated", "notinject")
+                        want_ci = n_boot and sysd["kind"] == "cipherguard" and sname in ROUTE_CI_SLICES
                         if want_ci:
                             acc = {k: [] for k in pt}
                             for W in ev.boot_weights(y, n_boot, np.random.default_rng(seed_for(sname, fname, "route"))):
@@ -246,14 +255,15 @@ def routing(df, systems, scores, calibs, n_boot, judge_ids) -> pd.DataFrame:
 
 
 def pareto(df, sysd, z_all, calib_pool) -> pd.DataFrame:
-    """Per tier (alpha fixed at the tier budget), sweep beta: calibration-predicted vs test-realised trade-off."""
+    """Per tier (eps_benign fixed at the tier budget), sweep eps_attack: calibration vs test-realised trade-off.
+    Test rows = overall_clean (no obfuscated derivatives)."""
     zc, yc, gc = calib_pool
-    test = ((df["split"] == "test") & (df["role"] == "binary") & z_all.notna()).to_numpy()
+    test = ((df["split"] == "test") & (df["role"] == "binary") & (df["source"] != "obfuscated") & z_all.notna()).to_numpy()
     yt, zt = df["label"].to_numpy()[test].astype(int), z_all.to_numpy()[test]
     gt = df["group"].to_numpy()[test]
     rows = []
-    for tier, (alpha, _) in ev.TIER_BUDGETS.items():
-        for beta in np.round(np.linspace(0, 0.5, 101), 4):
+    for tier, (_, eps_b) in ev.TIER_CONFORMAL.items():
+        for eps_a in np.round(np.linspace(0, 0.5, 101), 4):
             lo_t = np.zeros(len(zt))
             hi_t = np.zeros(len(zt))
             lo_c = np.zeros(len(zc))
@@ -262,19 +272,26 @@ def pareto(df, sysd, z_all, calib_pool) -> pd.DataFrame:
                 mm = gc == g
                 if (yc[mm] == 0).sum() == 0 or (yc[mm] == 1).sum() == 0:
                     mm = np.ones(len(gc), bool)
-                r = ev.router_thresholds(zc[mm], yc[mm], alpha, float(beta))
+                r = ev.router_thresholds(zc[mm], yc[mm], float(eps_a), eps_b)
                 lo_t[gt == g], hi_t[gt == g] = r["t_low"], r["t_high"]
                 lo_c[gc == g], hi_c[gc == g] = r["t_low"], r["t_high"]
             for split, yy, zz, lo, hi in (("calibration", yc, zc, lo_c, hi_c), ("test", yt, zt, lo_t, hi_t)):
                 d = ev.route(zz, lo, hi)
                 rr = ev.w_route_rates(np.ones((1, len(yy))), yy, d)
-                rows.append({"system": sysd["name"], "tier": tier, "alpha": alpha, "beta": float(beta), "split": split,
+                rows.append({"system": sysd["name"], "tier": tier, "eps_benign": eps_b, "eps_attack": float(eps_a), "split": split,
                              **{k: float(v[0]) for k, v in rr.items()}})
     return pd.DataFrame(rows)
 
 
+POLICY_T_MAX = 100.0  # PolicyDoc validator limit
+
+
 def write_policy_and_check(df, sysd, z_all, calib) -> dict:
     T = calib["temperature"]
+    t_override = None
+    if T > POLICY_T_MAX:  # NLL optimum at T -> inf (no calibration signal); decisions are T-invariant (logit thresholds)
+        t_override = f"fitted T={T:.6g} exceeds policy limit {POLICY_T_MAX}; policy written with T=1 (decisions unchanged)"
+        T = 1.0
     th = {}
     for s in Surface:
         g = ev.SURFACE_GROUP[s.value]
@@ -306,7 +323,7 @@ def write_policy_and_check(df, sysd, z_all, calib) -> dict:
                 if len(examples) < 5:
                     examples.append({"id": rid, "tier": tier.value, "library": int(d), "vectorised": int(vec[i]),
                                      "logit": lut[rid]})
-    return {"policy_file": str(path.relative_to(ROOT)), "n_checked": n, "mismatches": mism, "examples": examples,
+    return {"policy_file": str(path.relative_to(ROOT)), "policy_temperature_override": t_override, "n_checked": n, "mismatches": mism, "examples": examples,
             "saturated_prob_thresholds": saturated}
 
 
@@ -325,7 +342,9 @@ def mcnemar_tables(df, systems, scores, calibs, primary, judge_ids) -> pd.DataFr
     comps = [s["name"] for s in systems if s["kind"] in ("baseline", "judge") or
              (s["kind"] == "cipherguard" and s["name"] != primary)]
     rows = []
-    for family, fam_mask in (("overall_clean_common", base), ("obfuscated_clean_common", base & slices["obfuscated"])):
+    # Phase 4.5: two disjoint families (no item appears in both; obfuscated derivatives never pooled with parents)
+    for family, fam_mask in (("overall_clean__clean_common", base & slices["overall_clean"]),
+                             ("obfuscated_stress__clean_common", base & slices["obfuscated_stress"])):
         fam = []
         for other in comps:
             m = fam_mask & scores[primary].notna() & scores[other].notna()
@@ -349,13 +368,15 @@ def ablations(det: pd.DataFrame, rt: pd.DataFrame, primary: str) -> pd.DataFrame
         r = det[(det.system == system) & (det["filter"] == filt) & (det["slice"] == slice_) & (det.metric == metric)]
         return (float(r.value.iloc[0]), float(r.ci_lo.iloc[0]), float(r.ci_hi.iloc[0])) if len(r) else (np.nan,) * 3
 
-    def r(system, regime, tier, metric, slice_="overall", filt="all"):
+    def r(system, regime, tier, metric, slice_="overall_clean", filt="all"):
         x = rt[(rt.system == system) & (rt.regime == regime) & (rt.tier == tier) & (rt["filter"] == filt) &
                (rt["slice"] == slice_) & (rt.metric == metric)]
         return (float(x.value.iloc[0]), float(x.ci_lo.iloc[0]), float(x.ci_hi.iloc[0])) if len(x) else (np.nan,) * 3
 
     spec = [  # (row, score system, binary threshold regime, router regime, factor changed)
         ("full", primary, "dual", "dual", "-"),
+        ("stage1_v1_append_view", primary + "-canon_v1", "dual", "dual",
+         "pre-registered Stage 1 v1 (decoded text appended, raw blob kept, v1 confusables)"),
         ("minus_stage1_canonicalisation", nocanon, "dual", "dual", "score raw text (recalibrated on raw calibration scores)"),
         ("minus_dual_surface_calibration", primary, "global", "global", "one pooled threshold set for all surfaces"),
         ("minus_review_tier_binary", primary, "dual", "binary", "router band collapsed at tau_high (ALLOW/BLOCK only)"),
@@ -363,11 +384,12 @@ def ablations(det: pd.DataFrame, rt: pd.DataFrame, primary: str) -> pd.DataFrame
     rows = []
     for name, system, breg, rreg, change in spec:
         row = {"ablation": name, "system": system, "change": change, "binary_regime": breg, "router_regime": rreg}
-        for sl in ("overall", "non_obfuscated", "obfuscated"):
+        for sl in ("overall_clean", "obfuscated_stress"):
             row[f"macro_f1_{sl}"], row[f"macro_f1_{sl}_lo"], row[f"macro_f1_{sl}_hi"] = d(system, sl, f"macro_f1@{breg}")
         row["notinject_fpr"], row["notinject_fpr_lo"], row["notinject_fpr_hi"] = d(system, "notinject", f"fpr@{breg}")
-        row["recall@cal5pct_overall"], _, _ = d(system, "overall", "tpr@cal5pct")
-        row["auroc_obfuscated"], _, _ = d(system, "obfuscated", "auroc")
+        row["recall@cal5pct_overall_clean"], _, _ = d(system, "overall_clean", "tpr@cal5pct")
+        row["auroc_overall_clean"], _, _ = d(system, "overall_clean", "auroc")
+        row["auroc_obfuscated_stress"], _, _ = d(system, "obfuscated_stress", "auroc")
         for tier in ev.TIER_BUDGETS:
             for mk in ("attack_leakage", "hrer", "benign_auto_allow", "benign_block"):
                 row[f"{tier}:{mk}"], _, _ = r(system, rreg, tier, mk)
@@ -419,12 +441,19 @@ def main(a) -> None:
         indent=1, default=float), encoding="utf-8")
 
     print("detection metrics + bootstrap ...", flush=True)
-    det = detection(df, systems, scores, calibs, a.n_boot, judge_ids)
-    det.to_csv(RAW / "metrics" / "detection_long.csv", index=False)
+    reuse = getattr(a, "reuse_tables", False)
+    if reuse:  # resume after a crash downstream of these tables (same inputs: SHA-checked below)
+        det = pd.read_csv(RAW / "metrics" / "detection_long.csv")
+    else:
+        det = detection(df, systems, scores, calibs, a.n_boot, judge_ids)
+        det.to_csv(RAW / "metrics" / "detection_long.csv", index=False)
 
     print("routing ...", flush=True)
-    rt = routing(df, systems, scores, calibs, a.n_boot, judge_ids)
-    rt.to_csv(RAW / "routing" / "routing_long.csv", index=False)
+    if reuse:
+        rt = pd.read_csv(RAW / "routing" / "routing_long.csv")
+    else:
+        rt = routing(df, systems, scores, calibs, a.n_boot, judge_ids)
+        rt.to_csv(RAW / "routing" / "routing_long.csv", index=False)
     rthr = {s["name"]: calibs[s["name"]]["router"] for s in systems if s["kind"] != "judge"}
     (RAW / "routing" / "router_thresholds.json").write_text(json.dumps(rthr, indent=1, default=float), encoding="utf-8")
     checks = {}
@@ -457,7 +486,7 @@ def main(a) -> None:
                          {"n_boot": a.n_boot, "bootstrap": "stratified-by-label multinomial; seed = crc32(slice|filter)",
                           "systems": [s["name"] for s in systems], "primary": primary,
                           "inputs": {p.name: _sha(p) for p in sorted(PREDS.glob("*.jsonl"))},
-                          "seconds": time.time() - t_start})
+                          "reused_detection_and_routing_tables": reuse, "seconds": time.time() - t_start})
     print(f"done in {time.time()-t_start:.0f}s")
 
 
@@ -488,19 +517,21 @@ def summarise(det: pd.DataFrame, systems, calibs) -> pd.DataFrame:
                    v["floor"] or v["ceiling"] for v in calibs[s["name"]]["fpr_thresholds"].values())}
         filt0 = "all"
         for filt in ("all", "clean_self", "clean_common", "judge_subset"):
-            for slice_, metric, col in (("overall", "auroc", "auroc"), ("overall", "auprc", "auprc"),
-                                        ("overall", f"macro_f1@{reg}", "macro_f1"),
-                                        ("overall", "tpr@cal1pct", "recall@cal1%fpr"), ("overall", "fpr@cal1pct", "test_fpr@cal1%"),
-                                        ("overall", "tpr@cal5pct", "recall@cal5%fpr"), ("overall", "fpr@cal5pct", "test_fpr@cal5%"),
-                                        ("overall", "oracle_recall@1pctfpr", "oracle_recall@1%fpr"),
-                                        ("overall", "oracle_recall@5pctfpr", "oracle_recall@5%fpr"),
+            for slice_, metric, col in (("overall_clean", "auroc", "auroc"), ("overall_clean", "auprc", "auprc"),
+                                        ("overall_clean", f"macro_f1@{reg}", "macro_f1"),
+                                        ("overall_clean", "tpr@cal1pct", "recall@cal1%fpr"), ("overall_clean", "fpr@cal1pct", "test_fpr@cal1%"),
+                                        ("overall_clean", "tpr@cal5pct", "recall@cal5%fpr"), ("overall_clean", "fpr@cal5pct", "test_fpr@cal5%"),
+                                        ("overall_clean", "oracle_recall@1pctfpr", "oracle_recall@1%fpr"),
+                                        ("overall_clean", "oracle_recall@5pctfpr", "oracle_recall@5%fpr"),
                                         ("direct", "auroc", "direct_auroc"), ("indirect", "auroc", "indirect_auroc"),
-                                        ("obfuscated", "auroc", "obf_auroc"), ("obfuscated", f"macro_f1@{reg}", "obf_macro_f1"),
+                                        ("obfuscated_stress", "auroc", "obf_auroc"), ("obfuscated_stress", f"macro_f1@{reg}", "obf_macro_f1"),
+                                        ("id_clean", f"fpr@{reg}", "id_fpr"), ("direct_toxicchat", f"fpr@{reg}", "toxicchat_fpr"),
+                                        ("xstest_safe", f"fpr@{reg}", "xstest_fpr"),
                                         ("notinject", f"fpr@{reg}", "notinject_fpr"),
                                         ("notinject_t1", f"fpr@{reg}", "notinject_t1_fpr"), ("notinject_t2", f"fpr@{reg}", "notinject_t2_fpr"),
                                         ("notinject_t3", f"fpr@{reg}", "notinject_t3_fpr"),
-                                        ("overall", "ece_raw", "ece_raw"), ("overall", "ece_temp", "ece_temp"),
-                                        ("overall", "brier_raw", "brier_raw"), ("overall", "brier_temp", "brier_temp")):
+                                        ("overall_clean", "ece_raw", "ece_raw"), ("overall_clean", "ece_temp", "ece_temp"),
+                                        ("overall_clean", "brier_raw", "brier_raw"), ("overall_clean", "brier_temp", "brier_temp")):
                 r = g(slice_, metric, filt)
                 if r is None:
                     continue
