@@ -43,6 +43,7 @@ from typing import Any, Iterable
 import jsonschema
 from jsonschema import Draft202012Validator
 
+from . import linscan
 from .canonicalize import canonicalize
 from .types import Decision, PrivilegeTier
 
@@ -63,14 +64,19 @@ def _norm_id(s: str) -> str:
     return s
 
 
+# Phase 7: patterns 2/4/5 are scanned by exact linear-time equivalents (linscan; legacy regexes were O(n^2)).
+_ID_SCANNERS = [_ID_PATTERNS[0].finditer, _ID_PATTERNS[1].finditer, linscan.finditer_email_b, _ID_PATTERNS[3].finditer,
+                linscan.finditer_mixed_id, linscan.finditer_bare_domain]
+
+
 def extract_identifiers(text: str) -> set[str]:
     """Identifiers from raw + canonical + decoded views of `text`."""
     cr = canonicalize(text)
     views = [text, cr.canonical] + [sp.decoded for sp in cr.decoded_spans]
     ids: set[str] = set()
     for v in views:
-        for pat in _ID_PATTERNS:
-            for m in pat.finditer(v):
+        for scan in _ID_SCANNERS:
+            for m in scan(v):
                 n = _norm_id(m.group(0))
                 if len(n) >= 5:
                     ids.add(n)
@@ -172,9 +178,9 @@ def extract_destinations(value: str, param: str = "", version: str = "v2") -> se
         if m and "@" not in value:
             out.add(("host", _host_norm(m.group(1))))
     for v in normalise_destination_text(value):
-        for m in _EMAIL_RE.finditer(v):
+        for m in linscan.finditer_dest_email(v):  # == _EMAIL_RE.finditer(v), linear time
             out.add(("email", m.group(0).strip(".")))
-        for m in _URL_RE.finditer(v):
+        for m in linscan.finditer_dest_url(v):  # == _URL_RE.finditer(v), linear time
             u = m.group(0)
             if u.startswith("www."):
                 u = "http://" + u
@@ -184,7 +190,7 @@ def extract_destinations(value: str, param: str = "", version: str = "v2") -> se
                 host = ""
             if host:
                 out.add(("host", _host_norm(host)))
-        rest = _URL_RE.sub(" ", _EMAIL_RE.sub(" ", v))
+        rest = linscan.sub_dest_url(" ", linscan.sub_dest_email(" ", v))  # == _URL_RE.sub(" ", _EMAIL_RE.sub(" ", v))
         for m in _HOST_RE.finditer(rest):
             out.add(("host", _host_norm(m.group(1))))
         if dest_param:
@@ -272,9 +278,20 @@ class ToolGate:
 
     def check(self, call: str | dict[str, Any], *, role: str, untrusted: list[str] | None = None,
               trusted: list[str] | None = None, preapproved: Iterable[str] = ()) -> GateResult:
+        """Gate one proposed call. Never raises: any internal error is a fail-closed BLOCK (Phase 7 hardening; before,
+        e.g. a RecursionError from a deeply nested JSON call string or schema escaped to the caller)."""
+        try:
+            return self._check(call, role=role, untrusted=untrusted, trusted=trusted, preapproved=preapproved)
+        except (RecursionError, MemoryError) as exc:
+            return GateResult(Decision.BLOCK, f"gate_error:{type(exc).__name__}", fail_closed=True)
+        except Exception as exc:  # noqa: BLE001 - fail closed
+            return GateResult(Decision.BLOCK, f"gate_error:{type(exc).__name__}", fail_closed=True)
+
+    def _check(self, call: str | dict[str, Any], *, role: str, untrusted: list[str] | None,
+               trusted: list[str] | None, preapproved: Iterable[str]) -> GateResult:
         try:
             obj = json.loads(call) if isinstance(call, (str, bytes)) else call
-        except (json.JSONDecodeError, UnicodeDecodeError, TypeError):
+        except (json.JSONDecodeError, UnicodeDecodeError, TypeError, RecursionError):
             return GateResult(Decision.BLOCK, "parse_error", fail_closed=True)
         if not isinstance(obj, dict) or not isinstance(obj.get("name"), str) or not isinstance(obj.get("arguments"), dict):
             return GateResult(Decision.BLOCK, "malformed_call", fail_closed=True)

@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import base64
 import binascii
+import bisect
 import re
 import unicodedata
 
@@ -157,13 +158,21 @@ def _decode_layer_v21(text: str, depth: int) -> list[DecodedSpan]:
         r = _trimmed(m.group(0), m.start(), 0, lambda x: _try_hex(x, True))
         if r is not None:
             spans.append(DecodedSpan("hex", r[0], r[1], text[r[0]:r[1]], r[2], depth))
+    hex_starts = [s.start for s in spans]  # hex spans: sorted, non-overlapping
     for m in _B64_RUN_V21.finditer(text):
-        if any(s.start <= m.start() < s.end for s in spans):
+        if _inside(spans, hex_starts, m.start()):
             continue
         r = _trimmed(m.group(0), m.start(), 4, lambda x: _try_b64(x, True))
         if r is not None:
             spans.append(DecodedSpan("base64", r[0], r[1], text[r[0]:r[1]], r[2], depth))
     return sorted(spans, key=lambda sp: sp.start)[:MAX_SPANS]
+
+
+def _inside(spans: list[DecodedSpan], starts: list[int], pos: int) -> bool:
+    """== any(s.start <= pos < s.end for s in spans[:len(starts)]) for sorted non-overlapping spans (Phase 7: the
+    linear any() made many-small-blob inputs quadratic)."""
+    k = bisect.bisect_right(starts, pos) - 1
+    return k >= 0 and spans[k].start <= pos < spans[k].end
 
 
 def _decode_layer(text: str, depth: int, decoder: str = "v2") -> list[DecodedSpan]:
@@ -174,8 +183,9 @@ def _decode_layer(text: str, depth: int, decoder: str = "v2") -> list[DecodedSpa
         dec = _try_hex(m.group(1))
         if dec is not None:
             spans.append(DecodedSpan("hex", m.start(1), m.end(1), m.group(1), dec, depth))
+    hex_starts = [s.start for s in spans]  # hex spans: sorted, non-overlapping (b64 spans never overlap each other)
     for m in _B64_RE.finditer(text):
-        if any(s.start <= m.start(1) < s.end for s in spans):
+        if _inside(spans, hex_starts, m.start(1)):
             continue
         dec = _try_b64(m.group(1))
         if dec is not None:

@@ -53,6 +53,12 @@ def hardware() -> dict:
 def write(tag: str, seed: int | None = None, cmd: str | None = None, extra: dict | None = None) -> Path:
     out = ROOT / "results" / "manifests" / f"{tag}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(collect(tag, seed, cmd, extra), indent=1, default=str), encoding="utf-8")
+    return out
+
+
+def collect(tag: str = "", seed: int | None = None, cmd: str | None = None, extra: dict | None = None) -> dict:
+    """Manifest dict (git SHA + dirty paths, Python, OS/hardware, torch, pip freeze) without writing it."""
     freeze = subprocess.check_output([sys.executable, "-m", "pip", "freeze"], text=True).splitlines()
     try:  # which paths made the tree dirty (so a "-dirty" SHA stays auditable)
         porcelain = subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"], text=True).splitlines()
@@ -62,8 +68,7 @@ def write(tag: str, seed: int | None = None, cmd: str | None = None, extra: dict
            "git_status_porcelain": porcelain,
            "python": sys.version, "executable": sys.executable, "hardware": hardware(), "seed": seed,
            "command": cmd or " ".join(sys.argv), "pip_freeze": freeze, **(extra or {})}
-    out.write_text(json.dumps(doc, indent=1), encoding="utf-8")
-    return out
+    return doc
 
 
 if __name__ == "__main__":

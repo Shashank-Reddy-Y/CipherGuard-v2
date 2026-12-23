@@ -10,10 +10,11 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from .linscan import EMAIL_B_PATTERN, finditer_email_b
 from .types import PIIAction
 
 _PATTERNS: dict[str, re.Pattern[str]] = {
-    "EMAIL": re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
+    "EMAIL": re.compile(EMAIL_B_PATTERN),  # scanned with linscan.finditer_email_b (same matches, linear time)
     "US_SSN": re.compile(r"\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b"),
     "CREDIT_CARD": re.compile(r"\b(?:\d[ -]?){13,19}\b"),
     "PHONE": re.compile(r"(?<!\d)(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?!\d)"),
@@ -68,7 +69,7 @@ class RegexPIIDetector:
     def detect(self, text: str) -> PIIResult:
         ents: list[PIIEntity] = []
         for kind, pat in _PATTERNS.items():
-            for m in pat.finditer(text):
+            for m in (finditer_email_b(text) if kind == "EMAIL" else pat.finditer(text)):
                 if kind == "CREDIT_CARD" and not _luhn_ok(m.group(0)):
                     continue
                 ents.append(PIIEntity(kind, m.start(), m.end(), m.group(0)))

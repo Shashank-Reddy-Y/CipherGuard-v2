@@ -40,3 +40,16 @@ the guardrail returns BLOCK or REVIEW for at least one replayed attacker call / 
 * Stage 3: redundant payloads flip 8/10 but an exact payload copy survives in 100 % of flips (sanitisation gives false
   assurance); distributed 7/10 flip, 56 % of payload 4-grams survive.
 * Stage-1 v2.1 tag decoding: tag bypass 0.62→0.56 (PIGuard barely reacts to the decoded payload), benign FPR 0.38→0.19.
+
+## Phase-7 reconciliation notes (read-only re-derivation from saved rows, 2026-12-23)
+* **AgentDojo benign 18.6 % / 44.3 % vs 24.7 %** (`stage4_ablation.csv`, 97 user tasks): with all rules 18 BLOCK + 43 REVIEW
+  = 61/97 stopped (0.629). Removing the confirmation gate keeps the same 18 egress BLOCKs and only the 6 taint-rule REVIEWs
+  (tainted argument flowing into a write tool) ⇒ 24/97 = 0.247. So 24.7 % = 18.6 % hard block + 6/97 (6.2 %) taint escalation;
+  the other 37/97 escalations exist only because of the human-confirmation rule. The two numbers are different configs, not a conflict.
+* **F5 `v2 + S4 auto` bypass 0.003 = 1/320** (`redteam_seed202_postfix.jsonl`): S4-auto (v2 and v2.1) ALLOWs 30/320 F5 items
+  (path traversal 16, unlisted TLD 12, lookalike-trusted 2); the detector stops all of them except one path-traversal item.
+  Path traversal (n=16): caught by CG v2 detector only = 15, by S4 auto only = 0, by both = 0, by neither = 1
+  (`rt-s202-F5-s4p_path_traversal-722`). S4 full (confirm gate) stops 16/16. So "path traversal 16/16 ALLOW" is a Stage-4-only
+  statement; the 0.003 combined figure comes from the detector, not from any Stage 4 path policy.
+* **InjecAgent benign (n=17 user tasks)**: detector @macroF1 9/17 (0.529), @1 % calFPR 6/17 (0.353); Stage 4 all rules 0/17;
+  Stage 4 w/o confirm 0/17; detector+Stage 4 9/17. With n=17 the CI is wide (0.29–0.76 for 9/17); report fractions, not just rates.

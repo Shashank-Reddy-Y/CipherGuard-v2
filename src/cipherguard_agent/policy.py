@@ -61,7 +61,7 @@ class PolicyDoc(BaseModel):
     model_config = ConfigDict(extra="forbid")
     schema_version: Literal[1]
     version: str = Field(min_length=1, max_length=64)
-    model_id: str = Field(min_length=1)
+    model_id: str = Field(min_length=1, max_length=256)  # Phase 7: was unbounded (a 5 MB id was accepted)
     timeout_ms: int = Field(gt=0, le=60_000)
     temperature: float = Field(gt=0.0, le=100.0)
     thresholds: SurfaceMatrix
@@ -90,7 +90,7 @@ def parse_policy(payload: str | bytes | dict[str, Any]) -> PolicyDoc:
         return PolicyDoc.model_validate(data)
     except PolicyError:
         raise
-    except (json.JSONDecodeError, UnicodeDecodeError, ValidationError, TypeError, ValueError) as exc:
+    except (json.JSONDecodeError, UnicodeDecodeError, ValidationError, TypeError, ValueError, RecursionError) as exc:
         raise PolicyError(f"invalid policy: {type(exc).__name__}: {str(exc)[:300]}") from exc
 
 
