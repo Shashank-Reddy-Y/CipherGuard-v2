@@ -115,6 +115,7 @@ def tex_escape(s) -> str:
     out = "".join(_TEX_ESC.get(c, c) for c in s)
     out = out.replace("±", r"$\pm$").replace("≥", r"$\geq$").replace("≤", r"$\leq$").replace("→", r"$\rightarrow$")
     out = out.replace("×", r"$\times$").replace("Δ", r"$\Delta$").replace("τ", r"$\tau$")
+    out = out.replace("ε", r"$\varepsilon$")  # pdfLaTeX has no glyph mapping for raw U+03B5
     return out
 
 

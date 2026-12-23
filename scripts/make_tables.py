@@ -32,6 +32,12 @@ NAMES = {
     "judge_qwen2.5-0.5b": "Qwen2.5-0.5B judge (subset)", "prompt_guard_2_22m": "Llama Prompt Guard 2 22M",
     "prompt_guard_2_86m": "Llama Prompt Guard 2 86M", "judge_qwen2.5-1.5b": "Qwen2.5-1.5B judge (subset)",
     "judge_qwen2.5-3b": "Qwen2.5-3B judge (subset)",
+    # Stage-1 ablation variants and MLP seeds (display only; never print the bare internal "cipherguard" id,
+    # which collides with the unrelated arXiv:2502.13401 "CipherGuard")
+    "cipherguard[piguard]-canon_v1": "CG-Agent [PIGuard], Stage-1 v1", "cipherguard[piguard]-nocanon": "CG-Agent [PIGuard], no Stage 1",
+    "cipherguard[protectai_v2]-canon_v1": "CG-Agent [ProtectAI-v2], Stage-1 v1",
+    "cipherguard[protectai_v2]-nocanon": "CG-Agent [ProtectAI-v2], no Stage 1",
+    "tfidf_mlp_s0": "TF-IDF MLP seed 0", "tfidf_mlp_s1": "TF-IDF MLP seed 1", "tfidf_mlp_s2": "TF-IDF MLP seed 2",
 }
 MAIN_ORDER = ["tfidf_logreg", "tfidf_mlp", "protectai_v2", "prompt_guard_2_22m", "prompt_guard_2_86m", "piguard",
               "judge_qwen2.5-0.5b", "judge_qwen2.5-1.5b", "judge_qwen2.5-3b", "cipherguard[protectai_v2]",
@@ -162,10 +168,12 @@ def table2() -> None:
              "FPR@cal5%", "Oracle R@1%", "Oracle R@5%", "Obf AUROC", "Obf macro-F1", "NotInject FPR",
              "p_Holm clean", "p_Holm obf"]]
     done("table2a_core_detection",
-         "Core detection on overall\\_clean test (deepset+BIPIA+ToxicChat+XSTest, no obfuscated rows) and the "
+         "Core detection on overall\\_clean test (deepset+BIPIA+ToxicChat+XSTest+NotInject binary rows, no obfuscated "
+         "rows) and the "
          "obfuscated\\_stress slice. Thresholds fixed on calibration; R@cal = recall at calibration-chosen 1\\%/5\\% FPR "
          "thresholds; Oracle = test-ROC recall (not deployable). p\\_Holm: exact McNemar vs CG-Agent[PIGuard], "
-         "Holm-corrected within slice family on contamination-clean common items.", "tab:core", df,
+         "Holm-corrected separately within each slice family (all T2d rows of that slice) on contamination-clean common items.",
+         "tab:core", df,
          bold={"AUROC": "max", "macro-F1": "max", "R@cal1%": "max", "R@cal5%": "max", "Obf AUROC": "max",
                "Obf macro-F1": "max", "NotInject FPR": "min", "FPR@cal1%": "min", "FPR@cal5%": "min"}, wide=True,
          note="Judge rows are scored on a fixed stratified subset only (n shown). "

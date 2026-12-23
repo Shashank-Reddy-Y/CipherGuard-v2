@@ -50,7 +50,7 @@ split by tier (`stage4_latency_split.csv`):
 **Stage 3 attribution** (not re-run; Phase 5 files): TF-IDF LogReg guided beam cap 6 / beam 5, n=294, p50 15.2 ms,
 p95 55.7 ms (`pareto_tfidf_logreg_summary.csv`); PIGuard CPU (n=30, `batching_audit_summary.json`) batched p50 21.2 s /
 p95 200.6 s, unbatched p50 50.3 s / p95 191.5 s. PIGuard Pareto + GPU batching audit (Colab cell F,
-`*_gpu_t4*`): **[PENDING_COLAB_RUN]** — no files exist.
+`*_gpu_t4*`): filled 2026-12-23 from the Colab T4 run (`results/raw/attribution/*_gpu_t4*`; see `CLAIMS_LEDGER.md` C8, C25).
 
 ## 2. FastAPI gateway end-to-end (`bench_gateway.py`; git `4b06291`; real uvicorn + httpx, closed loop)
 `POST /v1/screen` over the same 200 items (tier external_comms); server RSS = whole process tree (psutil, 50 ms).
@@ -80,8 +80,13 @@ timings: 1 (TF-IDF c=8), else 0. RSS after load: TF-IDF 260.6 MB, PIGuard 1,289 
   kept in `results/raw/systems/superseded_gateway_run1/`, not used.
 
 ## 3. Robustness, fuzz and ReDoS (`run_gateway_fuzz.py`; `fuzz_report.json`, `fuzz_prefix.jsonl`, `fuzz_postfix.jsonl`)
-508 deterministic cases per run (seed 7; 404 in-process with a 20 s hard per-case timeout in a killable worker; 84 HTTP
-against a live uvicorn TF-IDF gateway, egress v2.1). Pre-fix = frozen `a09af22` sources (`git archive` snapshot);
+**488** deterministic cases per run (seed 7; 404 in-process with a 20 s hard per-case timeout in a killable worker; 84 HTTP
+against a live uvicorn TF-IDF gateway, egress v2.1). *Reconciliation (Phase 9):* an earlier version of this file said
+"508"; that figure was a transcription error with no source in any artifact. `fuzz_report.json` records `n_cases = 488` for
+both runs, and the category column below sums to 264+24+50+60+6+84 = 488 (= 404 + 84). The JSONL files have more lines
+(`fuzz_prefix.jsonl` 491, `fuzz_postfix.jsonl` 490) because they also hold `category = meta` bookkeeping rows that are not
+cases: one `_meta:finished` row per process run (pre-fix: 2, because the in-process and HTTP runs were separate
+processes; post-fix: 1) and one `http:_server_stderr_tail` row. Pre-fix = frozen `a09af22` sources (`git archive` snapshot);
 post-fix = `bd1f1fb`.
 
 | category | cases | pre-fix: timeout (+skipped) / crash / hang / bypass / unexpected | post-fix |

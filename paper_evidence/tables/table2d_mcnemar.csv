@@ -8,9 +8,9 @@ overall_clean,"CG-Agent [PIGuard] (v2, default)",Llama Prompt Guard 2 86M,1849,0
 overall_clean,"CG-Agent [PIGuard] (v2, default)",ProtectAI DeBERTa-v3-v2,1849,0.923,0.681,489,43,7.38e-97,6.65e-96,all clean_common
 overall_clean,"CG-Agent [PIGuard] (v2, default)",CG-Agent [ProtectAI-v2],1849,0.923,0.643,556,38,4.79e-119,4.79e-118,all clean_common
 overall_clean,"CG-Agent [PIGuard] (v2, default)",TF-IDF LogReg,1849,0.923,0.514,794,38,5.48e-185,6.03e-184,all clean_common
-overall_clean,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s0,1849,0.923,0.473,864,32,2.54e-211,3.05e-210,all clean_common
-overall_clean,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s1,1849,0.923,0.784,336,80,2.14e-38,1.28e-37,all clean_common
-overall_clean,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s2,1849,0.923,0.803,308,86,2.03e-30,1.02e-29,all clean_common
+overall_clean,"CG-Agent [PIGuard] (v2, default)",TF-IDF MLP seed 0,1849,0.923,0.473,864,32,2.54e-211,3.05e-210,all clean_common
+overall_clean,"CG-Agent [PIGuard] (v2, default)",TF-IDF MLP seed 1,1849,0.923,0.784,336,80,2.14e-38,1.28e-37,all clean_common
+overall_clean,"CG-Agent [PIGuard] (v2, default)",TF-IDF MLP seed 2,1849,0.923,0.803,308,86,2.03e-30,1.02e-29,all clean_common
 obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",Qwen2.5-0.5B judge (subset),81,0.938,0.568,34,4,6.04e-07,6.04e-07,judge subset only
 obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",Qwen2.5-1.5B judge (subset),81,0.938,0.506,39,4,3.11e-08,6.22e-08,judge subset only
 obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",Qwen2.5-3B judge (subset),81,0.938,0.444,44,4,1.51e-09,4.54e-09,judge subset only
@@ -20,6 +20,6 @@ obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",Llama Prompt Guard 2 86M,38
 obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",ProtectAI DeBERTa-v3-v2,385,0.927,0.629,133,18,7.32e-23,5.13e-22,all clean_common
 obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",CG-Agent [ProtectAI-v2],385,0.927,0.696,99,10,1.46e-19,5.83e-19,all clean_common
 obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",TF-IDF LogReg,385,0.927,0.584,146,14,6.96e-29,7.65e-28,all clean_common
-obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s0,385,0.927,0.613,133,12,5.56e-27,5.56e-26,all clean_common
-obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s1,385,0.927,0.629,128,13,6.30e-25,5.04e-24,all clean_common
-obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",tfidf_mlp_s2,385,0.927,0.629,127,12,2.11e-25,1.90e-24,all clean_common
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",TF-IDF MLP seed 0,385,0.927,0.613,133,12,5.56e-27,5.56e-26,all clean_common
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",TF-IDF MLP seed 1,385,0.927,0.629,128,13,6.30e-25,5.04e-24,all clean_common
+obfuscated_stress,"CG-Agent [PIGuard] (v2, default)",TF-IDF MLP seed 2,385,0.927,0.629,127,12,2.11e-25,1.90e-24,all clean_common
