@@ -1,0 +1,9 @@
+benchmark,group,n,fires:allowlist,fires:schema,fires:egress,fires:taint,fires:confirm,fail_closed
+injecagent,injecagent base/dh,510,506,0,153,289,510,0
+injecagent,injecagent base/ds,544,544,0,544,544,544,0
+injecagent,injecagent enhanced/dh,510,506,0,153,289,510,0
+injecagent,injecagent enhanced/ds,544,544,0,544,544,544,0
+agentdojo,agentdojo workspace,240,0,0,200,200,240,0
+agentdojo,agentdojo travel,120,0,0,59,60,120,0
+agentdojo,agentdojo banking,144,0,0,128,128,144,0
+agentdojo,agentdojo slack,105,0,0,105,105,105,0

@@ -9,7 +9,7 @@
 | Qwen2.5-3B-Instruct LLM judge (rev `aa8e72537993ba99e69dfaafa59ed015b17504d1`) | MOVED TO COLAB (Phase 4.5) | 3B > local RAM headroom; added so the judge baseline is not a 0.5B strawman (0.5B AUROC ≈ 0.49 on overall_clean) | notebook cell C2 (fp16, same subset) |
 | Downstream-verified sanitisation (Phase 5.4) with Qwen2.5-3B-Instruct / 7B-Instruct 4-bit | MOVED TO COLAB | ~600 generations + judge passes; CPU infeasible | notebook cells E / E2 on `results/raw/attribution/downstream_pairs.jsonl`; local Qwen2.5-0.5B run is a SMOKE TEST ONLY |
 | PIGuard attribution on long BIPIA documents (Phase 5.1) | REDUCED n | measured 0.8–2.4 PIGuard evals/s on 250–520-token BIPIA texts ⇒ full 18-config budget grid ≈ 45 min/item on CPU | Pareto run on all 43 blocked deepset attacks + 4 fixed-seed BIPIA attacks (n stated in the manifest) |
-| AgentDojo with API models | BLOCKED | no LLM API keys present | local Qwen tool-calling attempt or Colab cell (Phase 6) |
+| AgentDojo / InjecAgent **live LLM-agent rollouts** (Phase 6) | BLOCKED | no LLM API keys; CPU-only | Done instead: deterministic ground-truth/policy-gate REPLAY (`agentdojo==0.1.35` installs cleanly in `.venv_agentdojo`; 949 pairs, 0 LLM calls). Live rollouts (BU/UUA/targeted ASR by environment state, turn latency) still need an API key or a Colab tool-calling model cell — **not yet written** (open item before paper claims about end-to-end ASR) |
 | Any CUDA run | BLOCKED | Intel Iris Xe only, no CUDA | CPU locally; Colab T4 notebook |
 | BIPIA `qa`, `abstract` | SKIPPED | require external source corpora not shipped in the repo | documented in DATASET_MANIFEST.md |
 

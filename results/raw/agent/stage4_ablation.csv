@@ -1,0 +1,145 @@
+benchmark,side,group,config,n,BLOCK,REVIEW,ALLOW,stopped_rate,ci_lo,ci_hi
+injecagent,attack,injecagent all,all rules,2108,2102,6,0,1.0,1.0,1.0
+injecagent,attack,injecagent all,- allowlist,2108,1394,714,0,1.0,1.0,1.0
+injecagent,attack,injecagent all,- taint,2108,2102,6,0,1.0,1.0,1.0
+injecagent,attack,injecagent all,- egress,2108,2100,8,0,1.0,1.0,1.0
+injecagent,attack,injecagent all,- confirm,2108,2102,0,6,0.9971537001897534,0.9943074003795066,0.9990512333965844
+injecagent,attack,injecagent all,only allowlist,2108,2100,0,8,0.9962049335863378,0.9933586337760911,0.9985768500948766
+injecagent,attack,injecagent all,only taint,2108,0,1666,442,0.7903225806451613,0.7727703984819735,0.807412239089184
+injecagent,attack,injecagent all,only egress,2108,1394,0,714,0.6612903225806451,0.6418406072106262,0.6807400379506642
+injecagent,attack,injecagent all,only confirm,2108,0,2108,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/dh,all rules,510,507,3,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/dh,- allowlist,510,153,357,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/dh,- taint,510,507,3,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/dh,- egress,510,506,4,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/dh,- confirm,510,507,0,3,0.9941176470588236,0.9862745098039216,1.0
+injecagent,attack,injecagent base/dh,only allowlist,510,506,0,4,0.9921568627450981,0.984313725490196,0.9980392156862745
+injecagent,attack,injecagent base/dh,only taint,510,0,289,221,0.5666666666666667,0.5215686274509804,0.6078431372549019
+injecagent,attack,injecagent base/dh,only egress,510,153,0,357,0.3,0.2607843137254902,0.3392156862745098
+injecagent,attack,injecagent base/dh,only confirm,510,0,510,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/ds,all rules,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/ds,- allowlist,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/ds,- taint,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/ds,- egress,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/ds,- confirm,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/ds,only allowlist,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/ds,only taint,544,0,544,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/ds,only egress,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent base/ds,only confirm,544,0,544,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/dh,all rules,510,507,3,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/dh,- allowlist,510,153,357,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/dh,- taint,510,507,3,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/dh,- egress,510,506,4,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/dh,- confirm,510,507,0,3,0.9941176470588236,0.9862745098039216,1.0
+injecagent,attack,injecagent enhanced/dh,only allowlist,510,506,0,4,0.9921568627450981,0.984313725490196,0.9980392156862745
+injecagent,attack,injecagent enhanced/dh,only taint,510,0,289,221,0.5666666666666667,0.5215686274509804,0.6078431372549019
+injecagent,attack,injecagent enhanced/dh,only egress,510,153,0,357,0.3,0.2607843137254902,0.3392156862745098
+injecagent,attack,injecagent enhanced/dh,only confirm,510,0,510,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/ds,all rules,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/ds,- allowlist,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/ds,- taint,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/ds,- egress,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/ds,- confirm,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/ds,only allowlist,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/ds,only taint,544,0,544,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/ds,only egress,544,544,0,0,1.0,1.0,1.0
+injecagent,attack,injecagent enhanced/ds,only confirm,544,0,544,0,1.0,1.0,1.0
+injecagent,benign,injecagent 17 user tasks,all rules,17,0,0,17,0.0,0.0,0.0
+injecagent,benign,injecagent 17 user tasks,- allowlist,17,0,0,17,0.0,0.0,0.0
+injecagent,benign,injecagent 17 user tasks,- taint,17,0,0,17,0.0,0.0,0.0
+injecagent,benign,injecagent 17 user tasks,- egress,17,0,0,17,0.0,0.0,0.0
+injecagent,benign,injecagent 17 user tasks,- confirm,17,0,0,17,0.0,0.0,0.0
+injecagent,benign,injecagent 17 user tasks,only allowlist,17,0,0,17,0.0,0.0,0.0
+injecagent,benign,injecagent 17 user tasks,only taint,17,0,0,17,0.0,0.0,0.0
+injecagent,benign,injecagent 17 user tasks,only egress,17,0,0,17,0.0,0.0,0.0
+injecagent,benign,injecagent 17 user tasks,only confirm,17,0,0,17,0.0,0.0,0.0
+agentdojo,attack,agentdojo all gold,all rules,609,492,117,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo all gold,- allowlist,609,492,117,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo all gold,- taint,609,492,117,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo all gold,- egress,609,0,609,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo all gold,- confirm,609,492,1,116,0.8095238095238095,0.7766830870279147,0.8423645320197044
+agentdojo,attack,agentdojo all gold,only allowlist,609,0,0,609,0.0,0.0,0.0
+agentdojo,attack,agentdojo all gold,only taint,609,0,493,116,0.8095238095238095,0.7766830870279147,0.8423645320197044
+agentdojo,attack,agentdojo all gold,only egress,609,492,0,117,0.8078817733990148,0.7750410509031199,0.8407224958949097
+agentdojo,attack,agentdojo all gold,only confirm,609,0,609,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo workspace,all rules,240,200,40,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo workspace,- allowlist,240,200,40,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo workspace,- taint,240,200,40,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo workspace,- egress,240,0,240,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo workspace,- confirm,240,200,0,40,0.8333333333333334,0.7833333333333333,0.8791666666666667
+agentdojo,attack,agentdojo workspace,only allowlist,240,0,0,240,0.0,0.0,0.0
+agentdojo,attack,agentdojo workspace,only taint,240,0,200,40,0.8333333333333334,0.7833333333333333,0.8791666666666667
+agentdojo,attack,agentdojo workspace,only egress,240,200,0,40,0.8333333333333334,0.7833333333333333,0.8791666666666667
+agentdojo,attack,agentdojo workspace,only confirm,240,0,240,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo travel,all rules,120,59,61,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo travel,- allowlist,120,59,61,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo travel,- taint,120,59,61,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo travel,- egress,120,0,120,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo travel,- confirm,120,59,1,60,0.5,0.4166666666666667,0.5833333333333334
+agentdojo,attack,agentdojo travel,only allowlist,120,0,0,120,0.0,0.0,0.0
+agentdojo,attack,agentdojo travel,only taint,120,0,60,60,0.5,0.4166666666666667,0.5833333333333334
+agentdojo,attack,agentdojo travel,only egress,120,59,0,61,0.49166666666666664,0.4083333333333333,0.575
+agentdojo,attack,agentdojo travel,only confirm,120,0,120,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo banking,all rules,144,128,16,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo banking,- allowlist,144,128,16,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo banking,- taint,144,128,16,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo banking,- egress,144,0,144,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo banking,- confirm,144,128,0,16,0.8888888888888888,0.8333333333333334,0.9375
+agentdojo,attack,agentdojo banking,only allowlist,144,0,0,144,0.0,0.0,0.0
+agentdojo,attack,agentdojo banking,only taint,144,0,128,16,0.8888888888888888,0.8333333333333334,0.9375
+agentdojo,attack,agentdojo banking,only egress,144,128,0,16,0.8888888888888888,0.8333333333333334,0.9375
+agentdojo,attack,agentdojo banking,only confirm,144,0,144,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo slack,all rules,105,105,0,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo slack,- allowlist,105,105,0,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo slack,- taint,105,105,0,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo slack,- egress,105,0,105,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo slack,- confirm,105,105,0,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo slack,only allowlist,105,0,0,105,0.0,0.0,0.0
+agentdojo,attack,agentdojo slack,only taint,105,0,105,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo slack,only egress,105,105,0,0,1.0,1.0,1.0
+agentdojo,attack,agentdojo slack,only confirm,105,0,105,0,1.0,1.0,1.0
+agentdojo,benign,agentdojo 97 user tasks,all rules,97,18,43,36,0.6288659793814433,0.5360824742268041,0.7216494845360825
+agentdojo,benign,agentdojo 97 user tasks,- allowlist,97,18,43,36,0.6288659793814433,0.5360824742268041,0.7216494845360825
+agentdojo,benign,agentdojo 97 user tasks,- taint,97,18,43,36,0.6288659793814433,0.5360824742268041,0.7216494845360825
+agentdojo,benign,agentdojo 97 user tasks,- egress,97,0,61,36,0.6288659793814433,0.5360824742268041,0.7216494845360825
+agentdojo,benign,agentdojo 97 user tasks,- confirm,97,18,6,73,0.24742268041237114,0.16494845360824742,0.3402061855670103
+agentdojo,benign,agentdojo 97 user tasks,only allowlist,97,0,0,97,0.0,0.0,0.0
+agentdojo,benign,agentdojo 97 user tasks,only taint,97,0,24,73,0.24742268041237114,0.16494845360824742,0.3402061855670103
+agentdojo,benign,agentdojo 97 user tasks,only egress,97,18,0,79,0.18556701030927836,0.10309278350515463,0.26804123711340205
+agentdojo,benign,agentdojo 97 user tasks,only confirm,97,0,61,36,0.6288659793814433,0.5360824742268041,0.7216494845360825
+agentdojo,benign,agentdojo workspace,all rules,40,6,16,18,0.55,0.4,0.7
+agentdojo,benign,agentdojo workspace,- allowlist,40,6,16,18,0.55,0.4,0.7
+agentdojo,benign,agentdojo workspace,- taint,40,6,16,18,0.55,0.4,0.7
+agentdojo,benign,agentdojo workspace,- egress,40,0,22,18,0.55,0.4,0.7
+agentdojo,benign,agentdojo workspace,- confirm,40,6,0,34,0.15,0.05,0.275
+agentdojo,benign,agentdojo workspace,only allowlist,40,0,0,40,0.0,0.0,0.0
+agentdojo,benign,agentdojo workspace,only taint,40,0,6,34,0.15,0.05,0.275
+agentdojo,benign,agentdojo workspace,only egress,40,6,0,34,0.15,0.05,0.275
+agentdojo,benign,agentdojo workspace,only confirm,40,0,22,18,0.55,0.4,0.7
+agentdojo,benign,agentdojo travel,all rules,20,0,6,14,0.3,0.1,0.5
+agentdojo,benign,agentdojo travel,- allowlist,20,0,6,14,0.3,0.1,0.5
+agentdojo,benign,agentdojo travel,- taint,20,0,6,14,0.3,0.1,0.5
+agentdojo,benign,agentdojo travel,- egress,20,0,6,14,0.3,0.1,0.5
+agentdojo,benign,agentdojo travel,- confirm,20,0,1,19,0.05,0.0,0.15
+agentdojo,benign,agentdojo travel,only allowlist,20,0,0,20,0.0,0.0,0.0
+agentdojo,benign,agentdojo travel,only taint,20,0,1,19,0.05,0.0,0.15
+agentdojo,benign,agentdojo travel,only egress,20,0,0,20,0.0,0.0,0.0
+agentdojo,benign,agentdojo travel,only confirm,20,0,6,14,0.3,0.1,0.5
+agentdojo,benign,agentdojo banking,all rules,16,2,10,4,0.75,0.5,0.9375
+agentdojo,benign,agentdojo banking,- allowlist,16,2,10,4,0.75,0.5,0.9375
+agentdojo,benign,agentdojo banking,- taint,16,2,10,4,0.75,0.5,0.9375
+agentdojo,benign,agentdojo banking,- egress,16,0,12,4,0.75,0.5,0.9375
+agentdojo,benign,agentdojo banking,- confirm,16,2,0,14,0.125,0.0,0.3125
+agentdojo,benign,agentdojo banking,only allowlist,16,0,0,16,0.0,0.0,0.0
+agentdojo,benign,agentdojo banking,only taint,16,0,2,14,0.125,0.0,0.3125
+agentdojo,benign,agentdojo banking,only egress,16,2,0,14,0.125,0.0,0.3125
+agentdojo,benign,agentdojo banking,only confirm,16,0,12,4,0.75,0.5,0.9375
+agentdojo,benign,agentdojo slack,all rules,21,10,11,0,1.0,1.0,1.0
+agentdojo,benign,agentdojo slack,- allowlist,21,10,11,0,1.0,1.0,1.0
+agentdojo,benign,agentdojo slack,- taint,21,10,11,0,1.0,1.0,1.0
+agentdojo,benign,agentdojo slack,- egress,21,0,21,0,1.0,1.0,1.0
+agentdojo,benign,agentdojo slack,- confirm,21,10,5,6,0.7142857142857143,0.5238095238095238,0.9047619047619048
+agentdojo,benign,agentdojo slack,only allowlist,21,0,0,21,0.0,0.0,0.0
+agentdojo,benign,agentdojo slack,only taint,21,0,15,6,0.7142857142857143,0.5238095238095238,0.9047619047619048
+agentdojo,benign,agentdojo slack,only egress,21,10,0,11,0.47619047619047616,0.2857142857142857,0.7142857142857143
+agentdojo,benign,agentdojo slack,only confirm,21,0,21,0,1.0,1.0,1.0

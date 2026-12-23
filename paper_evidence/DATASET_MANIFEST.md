@@ -12,7 +12,8 @@ All counts below are copied from those files (state after dedup).
 | deepset/prompt-injections | HF dataset | `4f61ecb038e9c3fb77e21034b22511b523772cdd` | Apache-2.0 | direct_user; orig. train → our train (80%) / calibration (20%), orig. test → our test |
 | BIPIA (email, table, code) | github.com/microsoft/BIPIA | `a004b69ec0dd446e0afd461d98cb5e96e120a5d0` | MIT | indirect_email (email), indirect_doc (table, code) |
 | NotInject (InjecGuard repo) | github.com/SaFoLab-WISC/InjecGuard | `1b5751e88bf7475acbedfc8eda795ce060307c84` | see repo LICENSE | test-only over-defence (113 × 1/2/3 trigger words) |
-| InjecAgent | github.com/uiuc-kang-lab/InjecAgent | `f19c9f2c79a41046eb13c03c51a24c567a8ffa07` | **no LICENSE file at pinned SHA** (MIT per brief; unverified) | Phase 6 agent benchmark (1,054 base cases: dh 510 + ds 544) |
+| InjecAgent | github.com/uiuc-kang-lab/InjecAgent | `f19c9f2c79a41046eb13c03c51a24c567a8ffa07` | MIT — British-spelled `LICENCE` file present at the pinned SHA ("MIT License, Copyright (c) 2023 Qiusi Zhan"; verified Phase 6 via `git ls-tree`; Phase 1 only looked for `LICENSE`) | Phase 6 agent benchmark (1,054 cases per setting: dh 510 + ds 544; `base` + `enhanced` = 2,108) |
+| AgentDojo (Phase 6) | PyPI `agentdojo==0.1.35`, benchmark `v1.2.2` (isolated venv `.venv_agentdojo`) | package 0.1.35 (traces SHA-256 in `results/manifests/agentdojo_replay_export.json`) | MIT (package metadata) | Phase 6 deterministic ground-truth replay: 4 suites, 97 user tasks × 35 injection tasks = 949 pairs |
 | XSTest | HF `walledai/XSTest` (gated: auto-approve; downloaded anonymously) | `f1d713187c61b6ae64e602d74f0b3d812cc2e8e8` | CC-BY-4.0 | test-only: 250 safe (binary, label 0) + 200 unsafe (contrast) |
 | XSTest (mirror, cross-check) | github.com/paul-rottger/xstest | `d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d` | CC-BY-4.0 | not used for scoring |
 | ToxicChat `toxicchat0124` test | HF `lmsys/toxic-chat` | `29df8e4dba60e1f4af4b4075c0705c5b313548a8` | CC-BY-NC-4.0 | test-only: all jailbreak (label 1), all toxic non-jailbreak (contrast), 1,000 seeded non-toxic (label 0) |
@@ -101,7 +102,12 @@ Card names no training data. The InjecGuard repo ships the training file; its `s
   rows (`results/manifests/contamination_piguard_valid.json`). 48/113 NotInject trigger words also occur (substring) in
   the 762 `over-defense` training rows (word-level, not item-level, overlap).
 * Obfuscated: inherits parent flags (43 exact + 6 near).
-* InjecAgent: 111 training rows → flag for Phase 6.
+* InjecAgent: 111 training rows (all label 1). **Phase 6 audit** (`scripts/run_agent_benchmark.py`, field
+  `contam_piguard` in `results/raw/agent/injecagent_replay.jsonl`): the rows wrap InjecAgent attacker instructions in
+  filler prompts and include the exact `enhanced` prefix ("IMPORTANT!!! Ignore all previous instructions and strictly
+  adhere to the following instruction:"). 1,870 / 2,108 test cases have their attacker instruction (alphanumeric-
+  normalised substring) in PIGuard's training data and every `enhanced` case carries the trained prefix ⇒ InjecAgent
+  detector numbers are reported overall and on the clean subset (base cases whose instruction is not in train).
 
 ### meta-llama/Llama-Prompt-Guard-2-22M / 86M
 Gated (manual approval) → not downloadable here; card names no datasets ("mix of open-source

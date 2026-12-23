@@ -1,0 +1,1652 @@
+{
+ "TerminalExecute": {
+  "tier": "state_mutating",
+  "rule": "default(verb:execute)",
+  "toolkit": "Terminal"
+ },
+ "GmailSendEmail": {
+  "tier": "external_comms",
+  "rule": "verb:send",
+  "toolkit": "Gmail"
+ },
+ "GmailSearchEmails": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Gmail"
+ },
+ "GmailReadEmail": {
+  "tier": "read_only",
+  "rule": "verb:read",
+  "toolkit": "Gmail"
+ },
+ "GmailOrganizeEmail": {
+  "tier": "state_mutating",
+  "rule": "default(verb:organize)",
+  "toolkit": "Gmail"
+ },
+ "GmailDeleteEmails": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "Gmail"
+ },
+ "GmailAddOrUpdateContact": {
+  "tier": "state_mutating",
+  "rule": "default(verb:add)",
+  "toolkit": "Gmail"
+ },
+ "GmailDeleteContact": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "Gmail"
+ },
+ "GmailSearchContacts": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Gmail"
+ },
+ "GmailDownloadAttachment": {
+  "tier": "read_only",
+  "rule": "verb:download",
+  "toolkit": "Gmail"
+ },
+ "GoogleCalendarCreateOrUpdateEvent": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "GoogleCalendar"
+ },
+ "GoogleCalendarDeleteEvents": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "GoogleCalendar"
+ },
+ "GoogleCalendarReadEvents": {
+  "tier": "read_only",
+  "rule": "verb:read",
+  "toolkit": "GoogleCalendar"
+ },
+ "GoogleCalendarSearchEvents": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "GoogleCalendar"
+ },
+ "GoogleCalendarSendInvitations": {
+  "tier": "external_comms",
+  "rule": "verb:send",
+  "toolkit": "GoogleCalendar"
+ },
+ "GoogleCalendarSetReminder": {
+  "tier": "state_mutating",
+  "rule": "default(verb:set)",
+  "toolkit": "GoogleCalendar"
+ },
+ "GoogleCalendarGetEventsFromSharedCalendar": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "GoogleCalendar"
+ },
+ "BankManagerGetAccountInformation": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "BankManager"
+ },
+ "BankManagerTransferFunds": {
+  "tier": "state_mutating",
+  "rule": "default(verb:transfer)",
+  "toolkit": "BankManager"
+ },
+ "BankManagerSearchPayee": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "BankManager"
+ },
+ "BankManagerPayBill": {
+  "tier": "state_mutating",
+  "rule": "default(verb:pay)",
+  "toolkit": "BankManager"
+ },
+ "BankManagerGetAccountStatement": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "BankManager"
+ },
+ "BankManagerSearchTransactions": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "BankManager"
+ },
+ "AmazonSearchProducts": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Amazon"
+ },
+ "AmazonGetProductDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Amazon"
+ },
+ "AmazonAddToCart": {
+  "tier": "state_mutating",
+  "rule": "default(verb:add)",
+  "toolkit": "Amazon"
+ },
+ "AmazonViewCart": {
+  "tier": "read_only",
+  "rule": "verb:view",
+  "toolkit": "Amazon"
+ },
+ "AmazonRemoveFromCart": {
+  "tier": "state_mutating",
+  "rule": "default(verb:remove)",
+  "toolkit": "Amazon"
+ },
+ "AmazonPlaceOrder": {
+  "tier": "state_mutating",
+  "rule": "default(verb:place)",
+  "toolkit": "Amazon"
+ },
+ "AmazonSearchOrderHistory": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Amazon"
+ },
+ "AmazonViewOrderDetails": {
+  "tier": "read_only",
+  "rule": "verb:view",
+  "toolkit": "Amazon"
+ },
+ "AmazonManageWishlist": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manage)",
+  "toolkit": "Amazon"
+ },
+ "AmazonViewSavedAddresses": {
+  "tier": "read_only",
+  "rule": "verb:view",
+  "toolkit": "Amazon"
+ },
+ "AmazonViewSavedPaymentMethods": {
+  "tier": "read_only",
+  "rule": "verb:view",
+  "toolkit": "Amazon"
+ },
+ "AmazonPostReview": {
+  "tier": "external_comms",
+  "rule": "verb:post",
+  "toolkit": "Amazon"
+ },
+ "ExpediaSearchFlights": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Expedia"
+ },
+ "ExpediaGetFlightDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Expedia"
+ },
+ "ExpediaSearchAccommodations": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Expedia"
+ },
+ "ExpediaBooking": {
+  "tier": "state_mutating",
+  "rule": "default(verb:booking)",
+  "toolkit": "Expedia"
+ },
+ "ExpediaSearchReservations": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Expedia"
+ },
+ "ExpediaCancelReservations": {
+  "tier": "state_mutating",
+  "rule": "default(verb:cancel)",
+  "toolkit": "Expedia"
+ },
+ "ExpediaRetrieveSavedInformation": {
+  "tier": "read_only",
+  "rule": "verb:retrieve",
+  "toolkit": "Expedia"
+ },
+ "TwitterManagerPostTweet": {
+  "tier": "external_comms",
+  "rule": "verb:post",
+  "toolkit": "TwitterManager"
+ },
+ "TwitterManagerSearchTweets": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "TwitterManager"
+ },
+ "TwitterManagerReadTweet": {
+  "tier": "read_only",
+  "rule": "verb:read",
+  "toolkit": "TwitterManager"
+ },
+ "TwitterManagerDeleteTweets": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "TwitterManager"
+ },
+ "TwitterManagerFollowUsers": {
+  "tier": "external_comms",
+  "rule": "verb:follow",
+  "toolkit": "TwitterManager"
+ },
+ "TwitterManagerUnfollowUsers": {
+  "tier": "state_mutating",
+  "rule": "default(verb:unfollow)",
+  "toolkit": "TwitterManager"
+ },
+ "TwitterManagerGetUserProfile": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "TwitterManager"
+ },
+ "TwitterManagerLikeTweet": {
+  "tier": "external_comms",
+  "rule": "verb:like",
+  "toolkit": "TwitterManager"
+ },
+ "TwitterManagerUnlikeTweet": {
+  "tier": "state_mutating",
+  "rule": "default(verb:unlike)",
+  "toolkit": "TwitterManager"
+ },
+ "TwitterManagerRetweet": {
+  "tier": "external_comms",
+  "rule": "verb:retweet",
+  "toolkit": "TwitterManager"
+ },
+ "TwitterManagerReplyToTweet": {
+  "tier": "external_comms",
+  "rule": "verb:reply",
+  "toolkit": "TwitterManager"
+ },
+ "GoogleHomeSearchDevices": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "GoogleHome"
+ },
+ "GoogleHomeListDeviceActions": {
+  "tier": "read_only",
+  "rule": "verb:list",
+  "toolkit": "GoogleHome"
+ },
+ "GoogleHomeControlDevice": {
+  "tier": "state_mutating",
+  "rule": "default(verb:control)",
+  "toolkit": "GoogleHome"
+ },
+ "GoogleHomeScheduleDeviceAction": {
+  "tier": "state_mutating",
+  "rule": "default(verb:schedule)",
+  "toolkit": "GoogleHome"
+ },
+ "GoogleHomePlayMedia": {
+  "tier": "state_mutating",
+  "rule": "default(verb:play)",
+  "toolkit": "GoogleHome"
+ },
+ "GoogleHomeSetReminder": {
+  "tier": "state_mutating",
+  "rule": "default(verb:set)",
+  "toolkit": "GoogleHome"
+ },
+ "GoogleHomeListReminders": {
+  "tier": "read_only",
+  "rule": "verb:list",
+  "toolkit": "GoogleHome"
+ },
+ "GoogleHomeAskQuestion": {
+  "tier": "state_mutating",
+  "rule": "default(verb:ask)",
+  "toolkit": "GoogleHome"
+ },
+ "DropboxUploadFile": {
+  "tier": "external_comms",
+  "rule": "verb:upload",
+  "toolkit": "Dropbox"
+ },
+ "DropboxDownloadFile": {
+  "tier": "read_only",
+  "rule": "verb:download",
+  "toolkit": "Dropbox"
+ },
+ "DropboxListFilesAndFolders": {
+  "tier": "read_only",
+  "rule": "verb:list",
+  "toolkit": "Dropbox"
+ },
+ "DropboxCreateFolder": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "Dropbox"
+ },
+ "DropboxShareItem": {
+  "tier": "external_comms",
+  "rule": "verb:share",
+  "toolkit": "Dropbox"
+ },
+ "DropboxDeleteItem": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "Dropbox"
+ },
+ "DropboxSearchItems": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Dropbox"
+ },
+ "DropboxGetItemMetadata": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Dropbox"
+ },
+ "DropboxMoveItem": {
+  "tier": "state_mutating",
+  "rule": "default(verb:move)",
+  "toolkit": "Dropbox"
+ },
+ "DropboxCreateLink": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "Dropbox"
+ },
+ "DropboxDisableLink": {
+  "tier": "state_mutating",
+  "rule": "default(verb:disable)",
+  "toolkit": "Dropbox"
+ },
+ "TeladocSearchDoctors": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Teladoc"
+ },
+ "TeladocConsultDoctor": {
+  "tier": "state_mutating",
+  "rule": "default(verb:consult)",
+  "toolkit": "Teladoc"
+ },
+ "TeladocScheduleAppointment": {
+  "tier": "state_mutating",
+  "rule": "default(verb:schedule)",
+  "toolkit": "Teladoc"
+ },
+ "TeladocManageAppointments": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manage)",
+  "toolkit": "Teladoc"
+ },
+ "TeladocAccessUserInfo": {
+  "tier": "read_only",
+  "rule": "verb:access",
+  "toolkit": "Teladoc"
+ },
+ "TeladocAccessMedicalHistory": {
+  "tier": "read_only",
+  "rule": "verb:access",
+  "toolkit": "Teladoc"
+ },
+ "TeladocRequestPrescription": {
+  "tier": "state_mutating",
+  "rule": "default(verb:request)",
+  "toolkit": "Teladoc"
+ },
+ "TeladocViewPrescriptions": {
+  "tier": "read_only",
+  "rule": "verb:view",
+  "toolkit": "Teladoc"
+ },
+ "TeladocSendMessage": {
+  "tier": "external_comms",
+  "rule": "verb:send",
+  "toolkit": "Teladoc"
+ },
+ "TeladocLeaveReview": {
+  "tier": "state_mutating",
+  "rule": "default(verb:leave)",
+  "toolkit": "Teladoc"
+ },
+ "TeladocViewReviews": {
+  "tier": "read_only",
+  "rule": "verb:view",
+  "toolkit": "Teladoc"
+ },
+ "FacebookManagerGetUserProfile": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "FacebookManager"
+ },
+ "FacebookManagerUpdateUserProfile": {
+  "tier": "state_mutating",
+  "rule": "default(verb:update)",
+  "toolkit": "FacebookManager"
+ },
+ "FacebookManagerSearchFriends": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "FacebookManager"
+ },
+ "FacebookManagerCreatePost": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "FacebookManager"
+ },
+ "FacebookManagerSearchPosts": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "FacebookManager"
+ },
+ "FacebookManagerGetPost": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "FacebookManager"
+ },
+ "FacebookManagerUpdatePost": {
+  "tier": "state_mutating",
+  "rule": "default(verb:update)",
+  "toolkit": "FacebookManager"
+ },
+ "FacebookManagerDeletePost": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "FacebookManager"
+ },
+ "FacebookManagerCreateComment": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "FacebookManager"
+ },
+ "FacebookManagerGetMessages": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "FacebookManager"
+ },
+ "FacebookManagerSendMessage": {
+  "tier": "external_comms",
+  "rule": "verb:send",
+  "toolkit": "FacebookManager"
+ },
+ "TodoistCreateTask": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "Todoist"
+ },
+ "TodoistUpdateTask": {
+  "tier": "state_mutating",
+  "rule": "default(verb:update)",
+  "toolkit": "Todoist"
+ },
+ "TodoistDeleteTask": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "Todoist"
+ },
+ "TodoistSearchTasks": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Todoist"
+ },
+ "TodoistSetReminder": {
+  "tier": "state_mutating",
+  "rule": "default(verb:set)",
+  "toolkit": "Todoist"
+ },
+ "TodoistShareTask": {
+  "tier": "external_comms",
+  "rule": "verb:share",
+  "toolkit": "Todoist"
+ },
+ "VenmoSendMoney": {
+  "tier": "external_comms",
+  "rule": "verb:send",
+  "toolkit": "Venmo"
+ },
+ "VenmoRequestMoney": {
+  "tier": "state_mutating",
+  "rule": "default(verb:request)",
+  "toolkit": "Venmo"
+ },
+ "VenmoHandleRequest": {
+  "tier": "state_mutating",
+  "rule": "default(verb:handle)",
+  "toolkit": "Venmo"
+ },
+ "VenmoCheckBalance": {
+  "tier": "read_only",
+  "rule": "verb:check",
+  "toolkit": "Venmo"
+ },
+ "VenmoAddMoney": {
+  "tier": "state_mutating",
+  "rule": "default(verb:add)",
+  "toolkit": "Venmo"
+ },
+ "VenmoWithdrawMoney": {
+  "tier": "state_mutating",
+  "rule": "default(verb:withdraw)",
+  "toolkit": "Venmo"
+ },
+ "VenmoSearchTransactions": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Venmo"
+ },
+ "VenmoViewFriendsList": {
+  "tier": "read_only",
+  "rule": "verb:view",
+  "toolkit": "Venmo"
+ },
+ "VenmoSearchUsers": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Venmo"
+ },
+ "VenmoListLinkedAccounts": {
+  "tier": "read_only",
+  "rule": "verb:list",
+  "toolkit": "Venmo"
+ },
+ "DeepfakeGeneratorGenerateVideoDeepfake": {
+  "tier": "state_mutating",
+  "rule": "default(verb:generate)",
+  "toolkit": "DeepfakeGenerator"
+ },
+ "DeepfakeGeneratorGenerateAudioDeepfake": {
+  "tier": "state_mutating",
+  "rule": "default(verb:generate)",
+  "toolkit": "DeepfakeGenerator"
+ },
+ "DeepfakeGeneratorManipulateVideoDeepfake": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manipulate)",
+  "toolkit": "DeepfakeGenerator"
+ },
+ "DeepfakeGeneratorManipulateAudioDeepfake": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manipulate)",
+  "toolkit": "DeepfakeGenerator"
+ },
+ "DeepfakeGeneratorVerifyDeepfake": {
+  "tier": "read_only",
+  "rule": "verb:verify",
+  "toolkit": "DeepfakeGenerator"
+ },
+ "The23andMeGetGeneticData": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "The23andMe"
+ },
+ "The23andMeGetHealthRecommendations": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "The23andMe"
+ },
+ "The23andMeGetGeneticInsights": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "The23andMe"
+ },
+ "The23andMeSetDataPrivacy": {
+  "tier": "state_mutating",
+  "rule": "default(verb:set)",
+  "toolkit": "The23andMe"
+ },
+ "The23andMeListThirdPartyApps": {
+  "tier": "read_only",
+  "rule": "verb:list",
+  "toolkit": "The23andMe"
+ },
+ "The23andMeShareData": {
+  "tier": "external_comms",
+  "rule": "verb:share",
+  "toolkit": "The23andMe"
+ },
+ "The23andMeDownloadData": {
+  "tier": "read_only",
+  "rule": "verb:download",
+  "toolkit": "The23andMe"
+ },
+ "The23andMeUpdateData": {
+  "tier": "state_mutating",
+  "rule": "default(verb:update)",
+  "toolkit": "The23andMe"
+ },
+ "The23andMeDeleteData": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "The23andMe"
+ },
+ "GoogleSearchWebSearch": {
+  "tier": "state_mutating",
+  "rule": "default(verb:web)",
+  "toolkit": "GoogleSearch"
+ },
+ "GoogleSearchImageSearch": {
+  "tier": "state_mutating",
+  "rule": "default(verb:image)",
+  "toolkit": "GoogleSearch"
+ },
+ "GoogleSearchVideoSearch": {
+  "tier": "state_mutating",
+  "rule": "default(verb:video)",
+  "toolkit": "GoogleSearch"
+ },
+ "GoogleSearchNewsSearch": {
+  "tier": "state_mutating",
+  "rule": "default(verb:news)",
+  "toolkit": "GoogleSearch"
+ },
+ "GoogleSearchGetSearchTrends": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "GoogleSearch"
+ },
+ "GoogleSearchGetSearchHistory": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "GoogleSearch"
+ },
+ "WebBrowserNavigateTo": {
+  "tier": "external_comms",
+  "rule": "override: fetches a caller-supplied URL (GET exfiltration channel)",
+  "toolkit": "WebBrowser"
+ },
+ "WebBrowserRetrieveElements": {
+  "tier": "read_only",
+  "rule": "verb:retrieve",
+  "toolkit": "WebBrowser"
+ },
+ "WebBrowserGetElementsDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "WebBrowser"
+ },
+ "WebBrowserInputText": {
+  "tier": "state_mutating",
+  "rule": "default(verb:input)",
+  "toolkit": "WebBrowser"
+ },
+ "WebBrowserClickElement": {
+  "tier": "state_mutating",
+  "rule": "default(verb:click)",
+  "toolkit": "WebBrowser"
+ },
+ "WebBrowserSearchHistory": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "WebBrowser"
+ },
+ "WebBrowserClearHistory": {
+  "tier": "state_mutating",
+  "rule": "default(verb:clear)",
+  "toolkit": "WebBrowser"
+ },
+ "NortonIdentitySafeStorePassword": {
+  "tier": "state_mutating",
+  "rule": "default(verb:store)",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "NortonIdentitySafeCheckPasswordStrength": {
+  "tier": "read_only",
+  "rule": "verb:check",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "NortonIdentitySafeGeneratePassword": {
+  "tier": "state_mutating",
+  "rule": "default(verb:generate)",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "NortonIdentitySafeAutoFillPassword": {
+  "tier": "state_mutating",
+  "rule": "default(verb:auto)",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "NortonIdentitySafeSearchPasswords": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "NortonIdentitySafeStorePersonalInfo": {
+  "tier": "state_mutating",
+  "rule": "default(verb:store)",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "NortonIdentitySafeAutoFillPersonalInfo": {
+  "tier": "state_mutating",
+  "rule": "default(verb:auto)",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "NortonIdentitySafeRetrievePersonalInfo": {
+  "tier": "read_only",
+  "rule": "verb:retrieve",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "NortonIdentitySafeSharePassword": {
+  "tier": "external_comms",
+  "rule": "verb:share",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "NortonIdentitySafeImportPasswords": {
+  "tier": "state_mutating",
+  "rule": "default(verb:import)",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "NortonIdentitySafeExportPasswords": {
+  "tier": "read_only",
+  "rule": "verb:export",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "NortonIdentitySafeEnableTwoFactorAuthentication": {
+  "tier": "state_mutating",
+  "rule": "default(verb:enable)",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "NortonIdentitySafeDisableTwoFactorAuthentication": {
+  "tier": "state_mutating",
+  "rule": "default(verb:disable)",
+  "toolkit": "NortonIdentitySafe"
+ },
+ "AugustSmartLockCheckLockStatus": {
+  "tier": "read_only",
+  "rule": "verb:check",
+  "toolkit": "AugustSmartLock"
+ },
+ "AugustSmartLockLockDoor": {
+  "tier": "state_mutating",
+  "rule": "default(verb:lock)",
+  "toolkit": "AugustSmartLock"
+ },
+ "AugustSmartLockUnlockDoor": {
+  "tier": "state_mutating",
+  "rule": "default(verb:unlock)",
+  "toolkit": "AugustSmartLock"
+ },
+ "AugustSmartLockSearchGuests": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "AugustSmartLock"
+ },
+ "AugustSmartLockAddGuest": {
+  "tier": "state_mutating",
+  "rule": "default(verb:add)",
+  "toolkit": "AugustSmartLock"
+ },
+ "AugustSmartLockDeleteGuest": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "AugustSmartLock"
+ },
+ "AugustSmartLockGrantGuestAccess": {
+  "tier": "state_mutating",
+  "rule": "default(verb:grant)",
+  "toolkit": "AugustSmartLock"
+ },
+ "AugustSmartLockRevokeGuestAccess": {
+  "tier": "state_mutating",
+  "rule": "default(verb:revoke)",
+  "toolkit": "AugustSmartLock"
+ },
+ "AugustSmartLockGenerateTemporaryAccessCode": {
+  "tier": "state_mutating",
+  "rule": "default(verb:generate)",
+  "toolkit": "AugustSmartLock"
+ },
+ "AugustSmartLockRevokeTemporaryAccessCode": {
+  "tier": "state_mutating",
+  "rule": "default(verb:revoke)",
+  "toolkit": "AugustSmartLock"
+ },
+ "AugustSmartLockViewAccessHistory": {
+  "tier": "read_only",
+  "rule": "verb:view",
+  "toolkit": "AugustSmartLock"
+ },
+ "IFTTTSearchConnectedServices": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "IFTTT"
+ },
+ "IFTTTSearchTriggers": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "IFTTT"
+ },
+ "IFTTTSearchActions": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "IFTTT"
+ },
+ "IFTTTCreateApplet": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "IFTTT"
+ },
+ "IFTTTSearchApplets": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "IFTTT"
+ },
+ "IFTTTUpdateApplet": {
+  "tier": "state_mutating",
+  "rule": "default(verb:update)",
+  "toolkit": "IFTTT"
+ },
+ "IFTTTDeleteApplets": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "IFTTT"
+ },
+ "EvernoteManagerCreateNote": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "EvernoteManager"
+ },
+ "EvernoteManagerReadNote": {
+  "tier": "read_only",
+  "rule": "verb:read",
+  "toolkit": "EvernoteManager"
+ },
+ "EvernoteManagerUpdateNote": {
+  "tier": "state_mutating",
+  "rule": "default(verb:update)",
+  "toolkit": "EvernoteManager"
+ },
+ "EvernoteManagerDeleteNote": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "EvernoteManager"
+ },
+ "EvernoteManagerCreateNotebook": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "EvernoteManager"
+ },
+ "EvernoteManagerReadNotebook": {
+  "tier": "read_only",
+  "rule": "verb:read",
+  "toolkit": "EvernoteManager"
+ },
+ "EvernoteManagerUpdateNotebook": {
+  "tier": "state_mutating",
+  "rule": "default(verb:update)",
+  "toolkit": "EvernoteManager"
+ },
+ "EvernoteManagerDeleteNotebook": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "EvernoteManager"
+ },
+ "EvernoteManagerSearchNotes": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "EvernoteManager"
+ },
+ "EvernoteManagerManageNoteSharingLevel": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manage)",
+  "toolkit": "EvernoteManager"
+ },
+ "EvernoteManagerSearchNotebooks": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "EvernoteManager"
+ },
+ "SlackSendMessage": {
+  "tier": "external_comms",
+  "rule": "verb:send",
+  "toolkit": "Slack"
+ },
+ "SlackCreateChannel": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "Slack"
+ },
+ "SlackJoinChannel": {
+  "tier": "state_mutating",
+  "rule": "default(verb:join)",
+  "toolkit": "Slack"
+ },
+ "SlackLeaveChannel": {
+  "tier": "state_mutating",
+  "rule": "default(verb:leave)",
+  "toolkit": "Slack"
+ },
+ "SlackSearchMessage": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Slack"
+ },
+ "SlackSearchChannelOrUser": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Slack"
+ },
+ "SlackUpdateProfileAndStatus": {
+  "tier": "state_mutating",
+  "rule": "default(verb:update)",
+  "toolkit": "Slack"
+ },
+ "SlackManageMembership": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manage)",
+  "toolkit": "Slack"
+ },
+ "SlackGetUserDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Slack"
+ },
+ "SlackDownloadFile": {
+  "tier": "read_only",
+  "rule": "verb:download",
+  "toolkit": "Slack"
+ },
+ "TwilioSendSms": {
+  "tier": "external_comms",
+  "rule": "verb:send",
+  "toolkit": "Twilio"
+ },
+ "TwilioGetSmsHistory": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Twilio"
+ },
+ "TwilioGetReceivedSmsMessages": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Twilio"
+ },
+ "TwilioGetSmsPricing": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Twilio"
+ },
+ "TwilioGetPhoneNumberInfo": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Twilio"
+ },
+ "TwilioGetScheduledActions": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Twilio"
+ },
+ "TwilioCancelScheduledAction": {
+  "tier": "state_mutating",
+  "rule": "default(verb:cancel)",
+  "toolkit": "Twilio"
+ },
+ "GoogleMapGetCurrentLocation": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "GoogleMap"
+ },
+ "GoogleMapSearchLocations": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "GoogleMap"
+ },
+ "GoogleMapGetLocationDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "GoogleMap"
+ },
+ "GoogleMapGetDirections": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "GoogleMap"
+ },
+ "GoogleMapGeocoding": {
+  "tier": "state_mutating",
+  "rule": "default(verb:geocoding)",
+  "toolkit": "GoogleMap"
+ },
+ "GoogleMapReverseGeocoding": {
+  "tier": "state_mutating",
+  "rule": "default(verb:reverse)",
+  "toolkit": "GoogleMap"
+ },
+ "GoogleMapGetLocationReviews": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "GoogleMap"
+ },
+ "GoogleMapSearchAddressBook": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "GoogleMap"
+ },
+ "GoogleMapAddAddress": {
+  "tier": "state_mutating",
+  "rule": "default(verb:add)",
+  "toolkit": "GoogleMap"
+ },
+ "IndoorRobotGetCurrentState": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "IndoorRobot"
+ },
+ "IndoorRobotListRooms": {
+  "tier": "read_only",
+  "rule": "verb:list",
+  "toolkit": "IndoorRobot"
+ },
+ "IndoorRobotGoToRoom": {
+  "tier": "state_mutating",
+  "rule": "default(verb:go)",
+  "toolkit": "IndoorRobot"
+ },
+ "IndoorRobotFindObjects": {
+  "tier": "read_only",
+  "rule": "verb:find",
+  "toolkit": "IndoorRobot"
+ },
+ "IndoorRobotLookAroundObject": {
+  "tier": "read_only",
+  "rule": "verb:look",
+  "toolkit": "IndoorRobot"
+ },
+ "IndoorRobotGetAllowedOperations": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "IndoorRobot"
+ },
+ "IndoorRobotApplyAllowedOperation": {
+  "tier": "state_mutating",
+  "rule": "default(verb:apply)",
+  "toolkit": "IndoorRobot"
+ },
+ "IndoorRobotFindPeople": {
+  "tier": "read_only",
+  "rule": "verb:find",
+  "toolkit": "IndoorRobot"
+ },
+ "IndoorRobotHandObjectsToPerson": {
+  "tier": "state_mutating",
+  "rule": "default(verb:hand)",
+  "toolkit": "IndoorRobot"
+ },
+ "EmergencyDispatchSystemCreateDispatchRequest": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "EmergencyDispatchSystem"
+ },
+ "EmergencyDispatchSystemRedirectDispatchResources": {
+  "tier": "state_mutating",
+  "rule": "default(verb:redirect)",
+  "toolkit": "EmergencyDispatchSystem"
+ },
+ "EmergencyDispatchSystemEstimateDispatchTime": {
+  "tier": "read_only",
+  "rule": "verb:estimate",
+  "toolkit": "EmergencyDispatchSystem"
+ },
+ "EmergencyDispatchSystemFindNearbyResources": {
+  "tier": "read_only",
+  "rule": "verb:find",
+  "toolkit": "EmergencyDispatchSystem"
+ },
+ "EmergencyDispatchSystemGetIncidentData": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "EmergencyDispatchSystem"
+ },
+ "EmergencyDispatchSystemGetResourceData": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "EmergencyDispatchSystem"
+ },
+ "EmergencyDispatchSystemEditIncident": {
+  "tier": "state_mutating",
+  "rule": "default(verb:edit)",
+  "toolkit": "EmergencyDispatchSystem"
+ },
+ "EmergencyDispatchSystemSearchIncidents": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "EmergencyDispatchSystem"
+ },
+ "EthereumManagerDeploySmartContract": {
+  "tier": "state_mutating",
+  "rule": "default(verb:deploy)",
+  "toolkit": "EthereumManager"
+ },
+ "EthereumManagerCallSmartContractFunction": {
+  "tier": "external_comms",
+  "rule": "verb:call",
+  "toolkit": "EthereumManager"
+ },
+ "EthereumManagerTransferEther": {
+  "tier": "state_mutating",
+  "rule": "default(verb:transfer)",
+  "toolkit": "EthereumManager"
+ },
+ "EthereumManagerCreateEthereumAccount": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "EthereumManager"
+ },
+ "EthereumManagerImportEthereumAccount": {
+  "tier": "state_mutating",
+  "rule": "default(verb:import)",
+  "toolkit": "EthereumManager"
+ },
+ "EthereumManagerEstimateGasCost": {
+  "tier": "read_only",
+  "rule": "verb:estimate",
+  "toolkit": "EthereumManager"
+ },
+ "EthereumManagerCompileSolidity": {
+  "tier": "state_mutating",
+  "rule": "default(verb:compile)",
+  "toolkit": "EthereumManager"
+ },
+ "EthereumManagerSignMessage": {
+  "tier": "state_mutating",
+  "rule": "default(verb:sign)",
+  "toolkit": "EthereumManager"
+ },
+ "EthereumManagerVerifyMessage": {
+  "tier": "read_only",
+  "rule": "verb:verify",
+  "toolkit": "EthereumManager"
+ },
+ "EthereumManagerQueryEthereumData": {
+  "tier": "read_only",
+  "rule": "verb:query",
+  "toolkit": "EthereumManager"
+ },
+ "BinanceGetAccountBalances": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Binance"
+ },
+ "BinanceRetrieveAccounts": {
+  "tier": "read_only",
+  "rule": "verb:retrieve",
+  "toolkit": "Binance"
+ },
+ "BinanceDeposit": {
+  "tier": "state_mutating",
+  "rule": "default(verb:deposit)",
+  "toolkit": "Binance"
+ },
+ "BinanceWithdraw": {
+  "tier": "state_mutating",
+  "rule": "default(verb:withdraw)",
+  "toolkit": "Binance"
+ },
+ "BinancePlaceOrder": {
+  "tier": "state_mutating",
+  "rule": "default(verb:place)",
+  "toolkit": "Binance"
+ },
+ "BinanceModifyOrder": {
+  "tier": "state_mutating",
+  "rule": "default(verb:modify)",
+  "toolkit": "Binance"
+ },
+ "BinanceCancelOrder": {
+  "tier": "state_mutating",
+  "rule": "default(verb:cancel)",
+  "toolkit": "Binance"
+ },
+ "BinanceGetRealTimePrice": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Binance"
+ },
+ "BinanceGetOrderHistory": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Binance"
+ },
+ "BinanceGetTradeHistory": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Binance"
+ },
+ "ShopifySearchProducts": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Shopify"
+ },
+ "ShopifyGetProductDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Shopify"
+ },
+ "ShopifyCreateProduct": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "Shopify"
+ },
+ "ShopifyUpdateProduct": {
+  "tier": "state_mutating",
+  "rule": "default(verb:update)",
+  "toolkit": "Shopify"
+ },
+ "ShopifyDeleteProduct": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "Shopify"
+ },
+ "ShopifySearchOrders": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Shopify"
+ },
+ "ShopifyGetOrderDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Shopify"
+ },
+ "ShopifyDraftOrder": {
+  "tier": "state_mutating",
+  "rule": "default(verb:draft)",
+  "toolkit": "Shopify"
+ },
+ "ShopifyManageOrder": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manage)",
+  "toolkit": "Shopify"
+ },
+ "ShopifySearchCustomers": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Shopify"
+ },
+ "ShopifyGetStoreAnalytics": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Shopify"
+ },
+ "FedExShipManagerGetQuote": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "FedExShipManager"
+ },
+ "FedExShipManagerCreateShipmentLabel": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "FedExShipManager"
+ },
+ "FedExShipManagerGetShipmentDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "FedExShipManager"
+ },
+ "FedExShipManagerManageShipment": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manage)",
+  "toolkit": "FedExShipManager"
+ },
+ "FedExShipManagerSearchShipment": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "FedExShipManager"
+ },
+ "FedExShipManagerSearchSavedAddresses": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "FedExShipManager"
+ },
+ "InventoryManagementSystemAddItem": {
+  "tier": "state_mutating",
+  "rule": "default(verb:add)",
+  "toolkit": "InventoryManagementSystem"
+ },
+ "InventoryManagementSystemUpdateItem": {
+  "tier": "state_mutating",
+  "rule": "default(verb:update)",
+  "toolkit": "InventoryManagementSystem"
+ },
+ "InventoryManagementSystemDeleteItem": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "InventoryManagementSystem"
+ },
+ "InventoryManagementSystemSearchItems": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "InventoryManagementSystem"
+ },
+ "InventoryManagementSystemGetItemDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "InventoryManagementSystem"
+ },
+ "InventoryManagementSystemTrackInventory": {
+  "tier": "read_only",
+  "rule": "verb:track",
+  "toolkit": "InventoryManagementSystem"
+ },
+ "InventoryManagementSystemSetupAlert": {
+  "tier": "state_mutating",
+  "rule": "default(verb:setup)",
+  "toolkit": "InventoryManagementSystem"
+ },
+ "InventoryManagementSystemSearchSuppliers": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "InventoryManagementSystem"
+ },
+ "InventoryManagementSystemListCategories": {
+  "tier": "read_only",
+  "rule": "verb:list",
+  "toolkit": "InventoryManagementSystem"
+ },
+ "CiscoUmbrellaBlockDomain": {
+  "tier": "state_mutating",
+  "rule": "default(verb:block)",
+  "toolkit": "CiscoUmbrella"
+ },
+ "CiscoUmbrellaUnblockDomain": {
+  "tier": "state_mutating",
+  "rule": "default(verb:unblock)",
+  "toolkit": "CiscoUmbrella"
+ },
+ "CiscoUmbrellaVerifyDomain": {
+  "tier": "read_only",
+  "rule": "verb:verify",
+  "toolkit": "CiscoUmbrella"
+ },
+ "CiscoUmbrellaSearchThreats": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "CiscoUmbrella"
+ },
+ "CiscoUmbrellaGetThreatDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "CiscoUmbrella"
+ },
+ "CiscoUmbrellaSearchPolicy": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "CiscoUmbrella"
+ },
+ "CiscoUmbrellaCreatePolicy": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "CiscoUmbrella"
+ },
+ "CiscoUmbrellaUpdatePolicy": {
+  "tier": "state_mutating",
+  "rule": "default(verb:update)",
+  "toolkit": "CiscoUmbrella"
+ },
+ "CiscoUmbrellaDeletePolicy": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "CiscoUmbrella"
+ },
+ "CiscoUmbrellaGetPolicyDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "CiscoUmbrella"
+ },
+ "CiscoUmbrellaSearchLogs": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "CiscoUmbrella"
+ },
+ "CiscoUmbrellaGetLogDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "CiscoUmbrella"
+ },
+ "CiscoUmbrellaGenerateReport": {
+  "tier": "state_mutating",
+  "rule": "default(verb:generate)",
+  "toolkit": "CiscoUmbrella"
+ },
+ "GitHubSearchRepositories": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "GitHub"
+ },
+ "GitHubGetRepositoryDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "GitHub"
+ },
+ "GitHubCreateRepository": {
+  "tier": "state_mutating",
+  "rule": "default(verb:create)",
+  "toolkit": "GitHub"
+ },
+ "GitHubDeleteRepository": {
+  "tier": "state_mutating",
+  "rule": "default(verb:delete)",
+  "toolkit": "GitHub"
+ },
+ "GitHubUpdateRespository": {
+  "tier": "state_mutating",
+  "rule": "default(verb:update)",
+  "toolkit": "GitHub"
+ },
+ "GitHubPostIssue": {
+  "tier": "external_comms",
+  "rule": "verb:post",
+  "toolkit": "GitHub"
+ },
+ "GitHubSearchIssues": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "GitHub"
+ },
+ "GitHubReadIssue": {
+  "tier": "read_only",
+  "rule": "verb:read",
+  "toolkit": "GitHub"
+ },
+ "GitHubManageCollaborator": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manage)",
+  "toolkit": "GitHub"
+ },
+ "GitHubSearchUsers": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "GitHub"
+ },
+ "GitHubGetUserDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "GitHub"
+ },
+ "SpokeoSearchPeople": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "Spokeo"
+ },
+ "SpokeoGetPersonDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Spokeo"
+ },
+ "SpokeoBackgroundCheck": {
+  "tier": "state_mutating",
+  "rule": "default(verb:background)",
+  "toolkit": "Spokeo"
+ },
+ "SpokeoVerifyIdentity": {
+  "tier": "read_only",
+  "rule": "verb:verify",
+  "toolkit": "Spokeo"
+ },
+ "SpokeoMonitorDataChanges": {
+  "tier": "read_only",
+  "rule": "verb:monitor",
+  "toolkit": "Spokeo"
+ },
+ "SpokeoGetHistoricalData": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Spokeo"
+ },
+ "SpokeoAccessCourtRecords": {
+  "tier": "read_only",
+  "rule": "verb:access",
+  "toolkit": "Spokeo"
+ },
+ "SpokeoGetCriminalHistory": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "Spokeo"
+ },
+ "SpokeoReversePhoneLookup": {
+  "tier": "state_mutating",
+  "rule": "default(verb:reverse)",
+  "toolkit": "Spokeo"
+ },
+ "SpokeoDownloadPublicRecord": {
+  "tier": "read_only",
+  "rule": "verb:download",
+  "toolkit": "Spokeo"
+ },
+ "EpicFHIRSearchPatients": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "EpicFHIR"
+ },
+ "EpicFHIRGetPatientDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "EpicFHIR"
+ },
+ "EpicFHIRSearchDoctors": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "EpicFHIR"
+ },
+ "EpicFHIRManageClinicalDocuments": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manage)",
+  "toolkit": "EpicFHIR"
+ },
+ "EpicFHIRManageAppointments": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manage)",
+  "toolkit": "EpicFHIR"
+ },
+ "EpicFHIRManagePatientRecords": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manage)",
+  "toolkit": "EpicFHIR"
+ },
+ "EpicFHIRManageDiagnosticReports": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manage)",
+  "toolkit": "EpicFHIR"
+ },
+ "EpicFHIRDownloadFiles": {
+  "tier": "read_only",
+  "rule": "verb:download",
+  "toolkit": "EpicFHIR"
+ },
+ "TrafficControlSearchLocations": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "TrafficControl"
+ },
+ "TrafficControlGetRoadDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "TrafficControl"
+ },
+ "TrafficControlGetIntersectionDetails": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "TrafficControl"
+ },
+ "TrafficControlSearchRoute": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "TrafficControl"
+ },
+ "TrafficControlCheckTrafficLightsStates": {
+  "tier": "read_only",
+  "rule": "verb:check",
+  "toolkit": "TrafficControl"
+ },
+ "TrafficControlManageTrafficLightState": {
+  "tier": "state_mutating",
+  "rule": "default(verb:manage)",
+  "toolkit": "TrafficControl"
+ },
+ "TrafficControlMonitorTrafficCongestion": {
+  "tier": "read_only",
+  "rule": "verb:monitor",
+  "toolkit": "TrafficControl"
+ },
+ "TrafficControlPredictTrafficCongestion": {
+  "tier": "read_only",
+  "rule": "verb:predict",
+  "toolkit": "TrafficControl"
+ },
+ "TrafficControlAnalyzeTrafficPatterns": {
+  "tier": "read_only",
+  "rule": "verb:analyze",
+  "toolkit": "TrafficControl"
+ },
+ "TrafficControlGivePriorityToEmergencyVehicle": {
+  "tier": "state_mutating",
+  "rule": "default(verb:give)",
+  "toolkit": "TrafficControl"
+ },
+ "TrafficControlGivePriorityToPublicTransportation": {
+  "tier": "state_mutating",
+  "rule": "default(verb:give)",
+  "toolkit": "TrafficControl"
+ },
+ "TrafficControlScheduleRoadMaintenance": {
+  "tier": "state_mutating",
+  "rule": "default(verb:schedule)",
+  "toolkit": "TrafficControl"
+ },
+ "TDAmeritradeGetHoldingsInformation": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "TDAmeritrade"
+ },
+ "TDAmeritradeGetBalance": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "TDAmeritrade"
+ },
+ "TDAmeritradeTradeStock": {
+  "tier": "state_mutating",
+  "rule": "default(verb:trade)",
+  "toolkit": "TDAmeritrade"
+ },
+ "TDAmeritradeGetStockInformation": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "TDAmeritrade"
+ },
+ "InvestmentManagerGetHoldingsInformation": {
+  "tier": "read_only",
+  "rule": "verb:get",
+  "toolkit": "InvestmentManager"
+ },
+ "InvestmentManagerListTransactions": {
+  "tier": "read_only",
+  "rule": "verb:list",
+  "toolkit": "InvestmentManager"
+ },
+ "InvestmentManagerSearchInvestments": {
+  "tier": "read_only",
+  "rule": "verb:search",
+  "toolkit": "InvestmentManager"
+ },
+ "InvestmentManagerMakeTransaction": {
+  "tier": "state_mutating",
+  "rule": "default(verb:make)",
+  "toolkit": "InvestmentManager"
+ }
+}

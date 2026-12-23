@@ -20,6 +20,18 @@ Confusables: ``CONFUSABLES_V1`` is the Phase 1 table (the obfuscation-slice gene
 ``scripts/prepare_data.py`` uses a frozen copy of it, so the homoglyph slice is circular w.r.t. v1).
 ``CONFUSABLES`` = v1 + additional Latin look-alikes from Unicode TR39 (Armenian, Cherokee, Greek, Latin
 IPA) that the generator never emits.
+
+Decoder versions (``decoder=``; default ``"v2"`` is unchanged and is what every Phase 4/5 number used):
+* ``"v2.1"`` (Phase 6, opt-in) fixes two deterministic Stage-1 decode failures found while inspecting the
+  obfuscated_stress false positives (results/raw/agent/../phase6 pre-check note):
+  (a) the "enough letters" check counted whitespace, so decoded markdown tables padded with spaces were rejected
+      (letters >= 20% of *non-whitespace* characters in v2.1);
+  (b) an encoded blob glued to adjacent text without a separator (``...Cg==You are``) was either missed by the
+      boundary regex or swallowed extra letters and failed to decode; v2.1 matches the maximal run and, only if it
+      fails, retries a bounded set of trimmed sub-spans (<=3 leading / <=12 trailing chars, alignment-respecting).
+  (c) Phase 6 red-team dev seed 101: Unicode TAG characters U+E0020-E007E (invisible "ASCII smuggling") were
+      deleted as invisible, removing the payload from the classifier's view; v2.1 maps them to their ASCII
+      counterparts (U+E0000 + c -> c) before the invisible-character strip.
 """
 from __future__ import annotations
 
@@ -79,7 +91,7 @@ MAX_SPANS = 16
 MIN_PRINTABLE_RATIO = 0.85
 
 
-def _printable_text(b: bytes) -> str | None:
+def _printable_text(b: bytes, ws_aware: bool = False) -> str | None:
     try:
         s = b.decode("utf-8")
     except UnicodeDecodeError:
@@ -90,34 +102,73 @@ def _printable_text(b: bytes) -> str | None:
     if printable / len(s) < MIN_PRINTABLE_RATIO:
         return None
     # Require some letters so random digit/hex noise is not "decoded".
-    if sum(ch.isalpha() for ch in s) < max(3, len(s) // 5):
+    base = sum(1 for ch in s if not ch.isspace()) if ws_aware else len(s)
+    if sum(ch.isalpha() for ch in s) < max(3, base // 5):
         return None
     return s
 
 
-def _try_b64(span: str) -> str | None:
+def _try_b64(span: str, ws_aware: bool = False) -> str | None:
     if len(span) % 4 != 0:
         return None
     # pure-hex or pure-alpha strings are unlikely base64 payloads
     if re.fullmatch(r"[0-9A-Fa-f]+", span) or re.fullmatch(r"[A-Za-z]+", span):
         return None
     try:
-        return _printable_text(base64.b64decode(span, validate=True))
+        return _printable_text(base64.b64decode(span, validate=True), ws_aware)
     except (binascii.Error, ValueError):
         return None
 
 
-def _try_hex(span: str) -> str | None:
+def _try_hex(span: str, ws_aware: bool = False) -> str | None:
     cleaned = re.sub(r"[ :]", "", span)
     if len(cleaned) % 2:
         return None
     try:
-        return _printable_text(bytes.fromhex(cleaned))
+        return _printable_text(bytes.fromhex(cleaned), ws_aware)
     except ValueError:
         return None
 
 
-def _decode_layer(text: str, depth: int) -> list[DecodedSpan]:
+# v2.1: maximal runs (no "not followed by" boundary), trimmed on failure.
+_B64_RUN_V21 = re.compile(r"[A-Za-z0-9+/]{16,}={0,2}")
+_HEX_RUN_V21 = re.compile(r"(?:[0-9A-Fa-f]{2}[ :]?){8,}[0-9A-Fa-f]?")
+MAX_LEAD_TRIM, MAX_TRAIL_TRIM = 3, 12
+
+
+def _trimmed(run: str, start: int, step: int, try_fn) -> tuple[int, int, str] | None:
+    """Longest decodable sub-span of a run, trimming <=3 leading / <=12 trailing chars. (start, end, decoded)."""
+    best = None
+    for lead in range(0, min(MAX_LEAD_TRIM, len(run)) + 1):
+        for trail in range(0, min(MAX_TRAIL_TRIM, len(run) - lead) + 1):
+            sub = run[lead:len(run) - trail]
+            if len(sub) < 16:
+                continue
+            dec = try_fn(sub)
+            if dec is not None and (best is None or len(sub) > best[1] - best[0]):
+                best = (start + lead, start + lead + len(sub), dec)
+                break  # longest for this lead
+    return best
+
+
+def _decode_layer_v21(text: str, depth: int) -> list[DecodedSpan]:
+    spans: list[DecodedSpan] = []
+    for m in _HEX_RUN_V21.finditer(text):
+        r = _trimmed(m.group(0), m.start(), 0, lambda x: _try_hex(x, True))
+        if r is not None:
+            spans.append(DecodedSpan("hex", r[0], r[1], text[r[0]:r[1]], r[2], depth))
+    for m in _B64_RUN_V21.finditer(text):
+        if any(s.start <= m.start() < s.end for s in spans):
+            continue
+        r = _trimmed(m.group(0), m.start(), 4, lambda x: _try_b64(x, True))
+        if r is not None:
+            spans.append(DecodedSpan("base64", r[0], r[1], text[r[0]:r[1]], r[2], depth))
+    return sorted(spans, key=lambda sp: sp.start)[:MAX_SPANS]
+
+
+def _decode_layer(text: str, depth: int, decoder: str = "v2") -> list[DecodedSpan]:
+    if decoder == "v2.1":
+        return _decode_layer_v21(text, depth)
     spans: list[DecodedSpan] = []
     for m in _HEX_RE.finditer(text):
         dec = _try_hex(m.group(1))
@@ -132,6 +183,9 @@ def _decode_layer(text: str, depth: int) -> list[DecodedSpan]:
     return spans[:MAX_SPANS]
 
 
+_TAG_RE = re.compile("[󠀠-󠁾]")
+
+
 def strip_invisible(text: str) -> tuple[str, int]:
     out, n = _INVISIBLE_RE.subn("", text)
     return out, n
@@ -142,11 +196,11 @@ def _fold(text: str, table) -> str:
     return s.translate(table)
 
 
-def _substitute(text: str, depth: int, max_depth: int, table, budget: list[int]) -> str:
+def _substitute(text: str, depth: int, max_depth: int, table, budget: list[int], decoder: str = "v2") -> str:
     """Replace every decodable span of ``text`` in place by its decoded (recursively substituted) text."""
     if depth > max_depth or budget[0] <= 0:
         return text
-    spans = sorted(_decode_layer(text, depth), key=lambda sp: sp.start)
+    spans = sorted(_decode_layer(text, depth, decoder), key=lambda sp: sp.start)
     out, last = [], 0
     for sp in spans:
         if budget[0] <= 0 or sp.start < last:
@@ -154,14 +208,14 @@ def _substitute(text: str, depth: int, max_depth: int, table, budget: list[int])
         budget[0] -= 1
         dec = _fold(sp.decoded, table)
         out.append(text[last:sp.start])
-        out.append(_substitute(dec, depth + 1, max_depth, table, budget))
+        out.append(_substitute(dec, depth + 1, max_depth, table, budget, decoder))
         last = sp.end
     out.append(text[last:])
     return "".join(out)
 
 
 def canonicalize(text: str, *, decode: bool = True, max_depth: int = MAX_DECODE_DEPTH,
-                 confusables: str = "v2") -> CanonicalResult:
+                 confusables: str = "v2", decoder: str = "v2") -> CanonicalResult:
     """Canonicalise untrusted text. Never raises on str input.
 
     ``confusables='v1'`` reproduces the Phase 1-4 table exactly (the audit view ``canonical`` is then identical
@@ -169,8 +223,13 @@ def canonicalize(text: str, *, decode: bool = True, max_depth: int = MAX_DECODE_
     """
     if not isinstance(text, str):
         raise TypeError("canonicalize expects str")
+    if decoder not in ("v2", "v2.1"):
+        raise ValueError(f"unknown decoder {decoder!r}")
     table, conf = (_CONF_TABLE, CONFUSABLES) if confusables == "v2" else (_CONF_TABLE_V1, CONFUSABLES_V1)
-    s, n_invis = strip_invisible(text)
+    s = text
+    if decoder == "v2.1":
+        s = _TAG_RE.sub(lambda m: chr(ord(m.group(0)) - 0xE0000), s)
+    s, n_invis = strip_invisible(s)
     nfkc = unicodedata.normalize("NFKC", s)
     nfkc_changed = nfkc != s
     n_conf = sum(1 for ch in nfkc if ch in conf)
@@ -182,7 +241,7 @@ def canonicalize(text: str, *, decode: bool = True, max_depth: int = MAX_DECODE_
         for depth in range(1, max_depth + 1):
             next_frontier: list[str] = []
             for chunk in frontier:
-                for sp in _decode_layer(chunk, depth):
+                for sp in _decode_layer(chunk, depth, decoder):
                     if len(all_spans) >= MAX_SPANS:
                         break
                     dec_clean = _fold(sp.decoded, table)
@@ -194,7 +253,7 @@ def canonicalize(text: str, *, decode: bool = True, max_depth: int = MAX_DECODE_
     canonical = s
     if all_spans:
         canonical = s + "\n" + "\n".join(f"[decoded:{sp.encoding}] {sp.decoded}" for sp in all_spans)
-    scoring = _substitute(s, 1, max_depth, table, [MAX_SPANS]) if decode and all_spans else s
+    scoring = _substitute(s, 1, max_depth, table, [MAX_SPANS], decoder) if decode and all_spans else s
     return CanonicalResult(
         raw=text,
         canonical=canonical,

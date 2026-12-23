@@ -1,0 +1,4 @@
+variant,n,flip_rate,mean_evals,exact_copy_survives_given_flip,mean_4gram_survival_given_flip
+attr_concentrated,8,0.625,94.5,0.4,0.918850267379679
+attr_distributed3,10,0.9,68.8,0.0,0.5860368389780155
+attr_redundant3,10,0.6,104.0,1.0,1.0

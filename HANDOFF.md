@@ -1,44 +1,34 @@
-# HANDOFF — resume point (2026-12-23, end of Phase 4.5 + 5; branch `research/phase4_5-5`)
+# HANDOFF — resume point (2026-12-23, end of Phase 6; branch `research/phase6` from `c4c358a`)
 
-Read: this file, `CLAUDE.md`, `docs/RESEARCH_SPEC.md` (moved from `paper_evidence/docs/`), `paper_evidence/DATASET_MANIFEST.md`,
-`paper_evidence/BLOCKED_ITEMS.md`. Next: **Phase 6** (agent benchmark) — NOT started; wait for go-ahead.
+Read: this file, `CLAUDE.md`, `paper_evidence/PHASE6_FINDINGS.md`, `paper_evidence/DATASET_MANIFEST.md`, `paper_evidence/BLOCKED_ITEMS.md`.
+Next: **Phase 7** (latency/throughput/concurrency, API/fuzz tests) — NOT started; wait for go-ahead. Phase 1–5 notes: git history of this file.
 
 ## Environment
-Venv `CipherGuard/` (Py 3.11.9, torch 2.16.0+cpu), i5-1235U, no CUDA. Presidio/spaCy/en_core_web_lg pinned in `requirements.txt`.
-`torch.jit.script` shim sites: `results/manifests/compat_shims.json`. pytest: 92 passed.
-**Laptop note:** the machine has only Modern Standby (S0ix). Screen-off ⇒ standby ⇒ desktop processes frozen even with
-"sleep = never" (froze `downstream_pairs` 23:26–09:47). Keep the display on for long CPU runs.
+Main venv `CipherGuard/` (Py 3.11.9, torch CPU, i5-1235U). AgentDojo lives in a SEPARATE venv `.venv_agentdojo/` (`agentdojo==0.1.35`,
+gitignored) used only by `scripts/export_agentdojo_replay.py`. pytest: 116 passed. Keep the display on during CPU runs (Modern Standby).
 
-## Phase 4.5 (what changed, where)
-* Slices: `overall_clean` (1,763 benign / 451 attack) vs `obfuscated_stress` (184 / 250); old pooled set = `pooled_incl_obf`.
-  Table: `results/raw/phase45/overall_clean_vs_obfuscated.csv`; McNemar (Holm) per family in `results/raw/stats/mcnemar.csv`.
-* Stage 1 v2: decoded spans substituted in place (`CanonicalResult.scoring`) + extended confusables; v1 table frozen for the
-  data generator (homoglyph slice is built with v1). CG[PIGuard] obfuscated AUROC 0.718 → 0.931 (base64 0.217 → 0.843, hex
-  0.803 → 0.920). Only the 210 Stage‑1‑changed rows/model were re-scored (`logit_canon_v2`); original columns byte-exact.
-* Router: Mondrian split-conformal per tier in logit space (`evaluation.TIER_CONFORMAL`), monotone-in-tier by construction and
-  enforced; 50/50 monotonicity checks pass (`router_monotonicity_check.csv`). Policy JSON falls back to T=1 when T>100
-  (thresholds are logit-space, decisions unchanged).
-* protectai and judge temperatures sit at the widened bound (log T = ±12): no usable calibration signal (reported, not hidden).
-* ToxicChat 67 vs 72: 67 exact + 5 near = 72 flagged rows; 0 benign rows dropped (see DATASET_MANIFEST §4).
-* Sanity: `results/raw/sanity/` (judge rows recomputed to 9e-16; protectai BIPIA FN/FP inspected, labels not inverted).
+## Phase 6 — what exists
+* `src/cipherguard_agent/toolgate.py`: Stage 4 gains opt-in egress/argument validator + confirmation gate; every rule recorded in
+  `rule_hits` (exact ablation via `decision_without`). `egress_version="v2.1"` = red-team fixes (no confusable folding for allowlist
+  matching; any-TLD hosts in destination params). Defaults reproduce Phase 1–5 behaviour.
+* `src/cipherguard_agent/canonicalize.py`: `decoder="v2.1"` opt-in (whitespace-aware letter ratio, glued-blob trimming, tag chars → ASCII).
+  v2 default unchanged (0 mismatches on 3,682 stored rows).
+* `src/cipherguard_agent/agent_policy.py`: verb-rule privilege tiers (+2 URL-fetch overrides), InjecAgent/AgentDojo registries.
+* Scripts: `run_agent_benchmark.py` (InjecAgent 2,108 + AgentDojo 949 replay), `run_adaptive_redteam.py --seed S [--post-fix]`,
+  `phase6_precheck.py`, `phase6_common.py` (PIGuard sha1 score cache, thresholds from Phase 4 calibration, bootstrap).
+* Raw: `results/raw/agent/`, `results/raw/redteam/` (seed 101 dev, seed 202 held-out with v2 vs v2.1), `results/raw/phase6/`.
 
-## Phase 5 (outputs in `results/raw/attribution/`, `results/raw/downstream/`)
-* TF-IDF LogReg Pareto (n=294, beam {1,3,5,10} × cap {3,6,10}, + LOO + random): quiet re-run identical to the contended
-  first run on 5,292/5,292 rows (flips/removals/n_evals). PIGuard Pareto moved to Colab cell F (`_gpu_t4`).
-* Batching audit (PIGuard CPU, n=30): 1.25× total / 1.88× median speedup, identical removals 30/30. GPU n=43+45 → cell F.
-* NotInject audit on all 339 + clean 291: hit@1, trigger precision, recall (overall / flipped / by 1–3 triggers).
-* `downstream_pairs.jsonl`: 150 blocked attacks (43 deepset + 107 BIPIA) + 100 benign controls (50 blocked, 50 passed).
-* Downstream 0.5B run is SMOKE ONLY (n=20); real ASR/utility = Colab cells E (3B) / E2 (7B 4-bit).
-* Timing validity (`timing_validity.json`, rule: >20× group median ⇒ invalid): 0 invalid in Pareto/batching/NotInject;
-  1 invalid in downstream_pairs (`bipia-table-train0-att0`, 37,838 s, in flight during standby). The 14,235 s sleep
-  outlier was a throw-away probe never saved. Invalid latencies are excluded from latency tables only.
+## Key caveats to carry into the paper
+* Everything is **policy-gate replay**, not live agent rollout — never report it as end-to-end ASR/utility.
+* InjecAgent dh attacker args are reconstructed (`configs/injecagent_attacker_args.json`); ds step-1 args = first dict key of the
+  simulated responses; 1,870/2,108 instructions + the enhanced prefix are in PIGuard training data (clean subset n=119).
+* PIGuard's Phase-4 threshold does not transfer to tool outputs: AgentDojo benign outputs flagged 36 % (AUROC 0.886).
+* Red-team encodings/framings: benign controls flagged 0.44–1.0 ⇒ "low bypass" there is non-discrimination, not robustness.
+* Stage 4 headline depends on the confirmation gate (human-in-the-loop) and the toolkit allowlist; deterministic-only residuals:
+  AgentDojo 116/609 identifier-free state mutations; path traversal 16/16.
+* v2.1 Stage-1 obfuscated numbers are not held-out; v2.1 gate/decoder were evaluated held-out only on red-team seed 202.
 
-## Colab queue (`notebooks/colab_gpu_runs.ipynb`, from `scripts/make_colab_notebook.py`)
-A/B Prompt Guard 2 22M/86M · C Qwen2.5-1.5B judge · C2 Qwen2.5-3B judge (fp16) · E downstream 3B · E2 7B 4-bit (optional)
-· F PIGuard Pareto + GPU batching (`_gpu_t4`) · D PISanitizer (optional). Copy outputs back, rerun `analyze`/`report_phase45`.
-
-## Open issues for Phase 6
-* PIGuard has no clean direct calibration data ⇒ direct thresholds fall back to global (flagged).
-* ID→OOD FPR shift (ID 0.033 vs NotInject 0.147 at macro-F1 threshold); XSTest is contaminated for PIGuard.
-* BIPIA blocked attacks flip far less often within k=6 (0.18) than deepset (0.77) — long-document attribution is weak.
-* InjecAgent: 111 rows are in PIGuard's training data ⇒ needs a contamination flag in Phase 6.
+## Open items before Phase 7 / paper
+* Live agent rollouts (AgentDojo/InjecAgent) need an API key or a Colab tool-calling-model cell (not written yet; BLOCKED_ITEMS).
+* Phase 5 Colab queue (cells A–F) still pending; Prompt Guard 2 still gated.
+* Phase 7 inputs: Stage-4 per-call latency is not yet timed; red-team/agent manifests record model seconds only.
