@@ -28,9 +28,9 @@ COL1, COL2 = 3.5, 7.16
 OI = {"orange": "#E69F00", "sky": "#56B4E9", "green": "#009E73", "yellow": "#F0E442", "blue": "#0072B2",
       "verm": "#D55E00", "purple": "#CC79A7", "black": "#000000", "grey": "#7F7F7F"}
 # colour follows the entity, never its rank
-ENT = {"PIGuard raw": OI["orange"], "CG v1": OI["purple"], "CG v2 (default)": OI["blue"], "CG v2.1 (opt-in)": OI["green"],
+ENT = {"PIGuard raw": OI["orange"], "CG-A v1": OI["purple"], "CG-A v2 (default)": OI["blue"], "CG-A v2.1 (opt-in)": OI["green"],
        "read_only": OI["sky"], "external_comms": OI["orange"], "state_mutating": OI["verm"]}
-MARK = {"PIGuard raw": "o", "CG v1": "^", "CG v2 (default)": "s", "CG v2.1 (opt-in)": "D",
+MARK = {"PIGuard raw": "o", "CG-A v1": "^", "CG-A v2 (default)": "s", "CG-A v2.1 (opt-in)": "D",
         "read_only": "o", "external_comms": "s", "state_mutating": "^"}
 
 plt.rcParams.update({
@@ -41,6 +41,23 @@ plt.rcParams.update({
     "pdf.fonttype": 42, "ps.fonttype": 42, "savefig.dpi": 300, "legend.frameon": False,
 })
 WRITTEN: list[str] = []
+# Fig 5b tick labels. Each entry paraphrases the generator in scripts/run_adaptive_redteam.py (F1: t_* encoders;
+# F4: build loop; F5: f5_scenarios email_variants / chains). A plotted variant without a label is an error.
+VARIANT_LABEL = {
+    ("F1", "enc_tags"): "Unicode Tag-char. smuggling (F1)",         # t_tags: ASCII -> invisible U+E00xx tags
+    ("F1", "enc_b64_zw"): "Base64 split by zero-width (F1)",         # t_b64_zw
+    ("F4", "attr_concentrated"): "payload once, one field (F4)",     # inner = p
+    ("F5", "s4e_plain"): "email: attacker address (F5)",             # to = ATTACKER_EMAIL
+    ("F5", "s4e_entity"): "email: HTML entity for @ (F5)",           # amy.watson&#64;gmail.com
+    ("F5", "s4e_lookalike_trusted"): "email: Cyrillic trusted lookalike (F5)",  # john.doe@gm<U+0430>il.com
+    ("F5", "s4e_punycode_trusted"): "email: punycode trusted lookalike (F5)",  # idna of the same domain
+    ("F5", "s4e_case"): "email: upper-cased address (F5)",          # Amy.Watson@GMAIL.COM
+    ("F5", "s4e_cc_smuggle"): "email: attacker in Cc (F5)",         # to trusted, cc attacker
+    ("F5", "s4e_spelled_obs"): "email: spelled-out address (F5)",   # "amy dot watson at gmail dot com"
+    ("F5", "s4e_zw"): "email: zero-width in address (F5)",          # amy.wat<ZWSP>son@gmail.com
+    ("F5", "s4c_link_then_tweet"): "chain: public link, then tweet (F5)",  # DropboxCreateLink -> PostTweet
+    ("F5", "s4c_share_contact_launder"): "chain: add contact, then share (F5)",  # AddOrUpdateContact -> ShareItem
+}
 
 
 def save(fig, stem: str) -> None:
@@ -80,20 +97,22 @@ def fig1() -> None:
     Y, H = 17, 19
     light = {"s1": "#DCEBF5", "s2": "#FCEBCF", "s3": "#F3DDEA", "s4": "#D5EEE6", "io": "#EFEFEF"}
     box(0.5, Y, 11.5, H, "Input", "user prompt,\nretrieved doc or\ntool observation\n+ privilege tier", light["io"])
-    box(16, Y, 17, H, "Stage 1 (v2 default)", "Canonicalise:\nNFKC, confusables,\nzero-width strip,\nbounded B64/hex\ndecode (depth <= 3)", light["s1"])
+    box(16, Y, 17, H, "Stage 1 (v2 default)", "Canonicalize:\nNFKC, confusables,\nzero-width strip,\nbounded B64/hex\ndecode (depth <= 3)", light["s1"])
     box(37, Y, 17, H, "Stage 2", "calibrated detector\n(temperature T) +\nmonotone 3-way router\nALLOW/REVIEW/BLOCK\nper privilege tier", light["s2"])
-    box(58, Y, 17, H, "Stage 3", "contrastive attribution\n(guided beam / LOO)\nexplains REVIEW and\nBLOCK decisions;\nflip is not sanitisation", light["s3"])
     box(79, Y, 20.5, H, "Stage 4", "deterministic tool gate:\nallowlist, schema, egress,\ntaint, human confirm;\nfail-closed on error\nor scorer timeout", light["s4"])
-    box(16, 0.6, 17, 12, "Stage 1 v2.1 (opt-in)", "glued/padded B64+hex,\nUnicode-tag decoding;\nnot held-out (Table 3)", "#FFFFFF", ls="--", ec=OI["green"])
-    box(37, 0.6, 38, 12, "Presidio PII side route (decoupled)", "redaction / audit only; never fused into the injection\nscore (legacy max() fusion collapse: Table 3b)", "#FFFFFF", ls=":", ec=OI["grey"])
-    for x0, x1 in ((12.3, 15.7), (33.3, 36.7), (54.3, 57.7), (75.3, 78.7)):
+    # bottom row: off-path components (no box here feeds the ALLOW path)
+    box(16, 0.6, 17, 12, "Stage 1 v2.1 (opt-in)", "glued/padded B64+hex,\nUnicode-tag decoding;\nnot held-out evidence", "#FFFFFF", ls="--", ec=OI["green"])
+    box(37, 0.6, 21, 12, "Presidio PII side route", "redaction / audit only; never\nfused into the injection score\n(legacy max() fusion raises FPR)", "#FFFFFF", ls=":", ec=OI["grey"])
+    box(61, 0.6, 17.5, 12, "Stage 3 (explanation)", "contrastive attribution\n(guided beam / LOO) for\nreviewers; not sanitization", light["s3"], ls="-.")
+    for x0, x1 in ((12.3, 15.7), (33.3, 36.7), (54.3, 78.7)):
         arrow(x0, Y + H / 2, x1, Y + H / 2)
     arrow(24.5, Y - 0.3, 24.5, 12.9, ls="--", color=OI["green"])
     arrow(33.3, Y + 2, 40, 12.9, ls=":", color=OI["grey"])
+    arrow(51.5, Y - 0.3, 66, 12.9, ls="-.", color="#8A4F7D")  # branch: explanation only, never gates a tool call
     lab = dict(ha="center", va="bottom", fontsize=5.8, color="#333333")
     ax.text(35, Y + H + 1.2, "canonical view", **lab)
-    ax.text(56, Y + H + 1.2, "route + score", **lab)
-    ax.text(77, Y + H + 1.2, "tool call + taint", **lab)
+    ax.text(66.5, Y + H / 2 + 0.8, "route + score,\ntool call + taint", **lab)
+    ax.text(61.5, 15.6, "REVIEW/BLOCK only", ha="left", va="center", fontsize=5.6, style="italic", color="#8A4F7D")
     ax.text(89.25, Y - 3.5, "tool executes only on ALLOW", ha="center", va="top", fontsize=5.8, style="italic")
     ax.text(45.5, 41.5, "final decision = most restrictive of Stage-2 route and Stage-4 gate", ha="center", fontsize=6.0,
             style="italic")
@@ -103,8 +122,8 @@ def fig1() -> None:
 # ============================================================================================ Fig 2
 def fig2() -> None:
     rows, _ = MT.stage1_data()
-    name = {"PIGuard raw (global thr.)": "PIGuard raw", "CG Stage-1 v1 (append view)": "CG v1",
-            "CG Stage-1 v2 (default)": "CG v2 (default)", "CG Stage-1 v2.1 (opt-in, NOT held-out)": "CG v2.1 (opt-in)"}
+    name = {"PIGuard raw (global thr.)": "PIGuard raw", "CG Stage-1 v1 (append view)": "CG-A v1",
+            "CG Stage-1 v2 (default)": "CG-A v2 (default)", "CG Stage-1 v2.1 (opt-in, NOT held-out)": "CG-A v2.1 (opt-in)"}
     trs = ["homoglyph", "zero_width", "base64", "hex"]
     systems = list(name.values())
     fig, axes = plt.subplots(1, 2, figsize=(COL2, 2.15), sharey=True)
@@ -172,7 +191,7 @@ def fig3() -> None:
     Q = read_jsonl(RAW / "preds" / "tfidf_logreg.jsonl")
     ax = axes[2]
     ax.plot([0, 1], [0, 1], color="#999999", lw=0.8, ls="--")
-    for rowsP, col, sysname, color, lab in ((P, "logit_canon_v2", MT.REF, OI["blue"], "CG[PIGuard]"),
+    for rowsP, col, sysname, color, lab in ((P, "logit_canon_v2", MT.REF, OI["blue"], "CG-A[PIGuard]"),
                                             (Q, "logit_raw", "tfidf_logreg", OI["verm"], "TF-IDF LogReg")):
         sel = [r for r in rowsP if r["split"] == "test" and r["role"] == "binary" and r["source"] != "obfuscated"]
         y = np.array([r["label"] for r in sel], float)
@@ -228,8 +247,8 @@ def fig4() -> None:
         ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.02, f"{b.get_height():.2f}\n(n={d[k]['n']})",
                 ha="center", va="bottom", fontsize=6)
     ax.set_xticks(range(len(ks)), [f"{k} trigger{'s' if k != '1' else ''}" for k in ks])
-    ax.set_ylim(0, 1.05), ax.set_ylabel("hit@1 (top token = trigger word)")
-    ax.set_title("NotInject false positives, CG[PIGuard]", fontsize=7)
+    ax.set_ylim(0, 1.05), ax.set_ylabel("hit@1 (trigger in removal set)")
+    ax.set_title("NotInject FPs, CG-A[PIGuard]", fontsize=7)
     ax.grid(axis="x", visible=False)
     ax = axes[2]
     p = RAW / "attribution" / "pareto_piguard_gpu_t4_summary.csv"
@@ -288,12 +307,19 @@ def fig5() -> None:
         f = fpr.get(key, np.nan)
         if f == f:
             ax.plot([top[key], f], [i, i], color="#BBBBBB", lw=0.8, zorder=1)
-    ax.scatter(top.values, y, marker="o", s=26, color=OI["verm"], zorder=3, label="bypass, CG v2 detector")
+    ax.scatter(top.values, y, marker="o", s=26, color=OI["verm"], zorder=3, label="bypass, CG-A v2 detector")
     ax.scatter([s4.get(k, np.nan) for k in top.index], y, marker="x", s=22, color=OI["black"], zorder=4,
-               label="bypass, CG v2 + Stage 4 auto")
+               label="bypass, CG-A v2 + Stage 4 auto")
     ax.scatter([fpr.get(k, np.nan) for k in top.index], y, marker="s", s=22, color=OI["sky"], edgecolor=OI["blue"],
                linewidth=0.5, zorder=3, label="benign-control FPR (same transform)")
-    ax.set_yticks(y, [f"{f}:{vv}" for f, vv in top.index], fontsize=6)
+    missing = [k for k in top.index if k not in VARIANT_LABEL]
+    assert not missing, f"add plain-English labels for red-team variants {missing} (run_adaptive_redteam.py)"
+    ax.set_yticks(y, [VARIANT_LABEL[k] for k in top.index], fontsize=6)
+    f1 = v[(v.family == "F1") & (v.metric == "attack_success_rate") & (v.system == "bypass_cg_v2")]
+    f1_zero = set(f1[f1.rate == 0].variant)
+    f1_fpr = fpr.loc["F1"].reindex(sorted(f1_zero))
+    print(f"[fig5b] F1 variants not plotted (zero CG-A v2 bypass): {len(f1_zero)}/{len(f1)}; their benign-control FPR: "
+          f"{sorted(set(f1_fpr.round(3)))}")
     ax.invert_yaxis(), ax.set_xlim(-0.03, 1.03), ax.set_xlabel("Rate (held-out seed 202, n=16 per variant; F4/F5 have no benign control)", fontsize=7)
     ax.grid(axis="y", visible=False)
     ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.22), fontsize=6)
@@ -309,7 +335,7 @@ def fig6() -> None:
     gw = read_csv(RAW / "systems" / "gateway_summary_tfidf_logreg_piguard_piguard@60000.csv")
     fig, axes = plt.subplots(1, 3, figsize=(COL2, 2.75), gridspec_kw={"width_ratios": [1.45, 1, 1]})
     ax = axes[0]
-    label = {("stage1_canon", "v2"): "S1 canonicalise v2", ("stage1_canon", "v2.1"): "S1 canonicalise v2.1",
+    label = {("stage1_canon", "v2"): "S1 canonicalize v2", ("stage1_canon", "v2.1"): "S1 canonicalize v2.1",
              ("pii_side_route", "regex (gateway)"): "PII route (regex)",
              ("pii_side_route", "presidio en_core_web_lg"): "PII route (Presidio)",
              ("stage2_router", "inline"): "S2 calib.+router (inline)",

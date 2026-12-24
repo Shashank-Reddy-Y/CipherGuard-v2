@@ -1,7 +1,7 @@
 Slice,Fusion,n att/ben,TPR,FPR,macro-F1,AUROC,PII-detected rate
-overall,Decoupled (PII side route),701/1947,0.933,0.111,0.881,0.947,0.484
-overall,"Legacy max(), same τ",701/1947,0.983,0.424,0.675,0.928,0.484
-overall,"Legacy max(), recalibrated τ",701/1947,0.836,0.069,0.880,0.928,0.484
+pooled (clean + obf.),Decoupled (PII side route),701/1947,0.933,0.111,0.881,0.947,0.484
+pooled (clean + obf.),"Legacy max(), same τ",701/1947,0.983,0.424,0.675,0.928,0.484
+pooled (clean + obf.),"Legacy max(), recalibrated τ",701/1947,0.836,0.069,0.880,0.928,0.484
 direct,Decoupled (PII side route),148/1296,0.838,0.052,0.848,0.947,0.350
 direct,"Legacy max(), same τ",148/1296,0.926,0.354,0.575,0.895,0.350
 direct,"Legacy max(), recalibrated τ",148/1296,0.588,0.010,0.837,0.895,0.350

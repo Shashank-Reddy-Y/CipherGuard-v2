@@ -1,6 +1,6 @@
 {
  "generator": "scripts/make_tables.py",
- "git_head_at_generation": "0ba23982ac2772b06039fd29edf9a629253d688b",
+ "git_head_at_generation": "b2ef233ad806399b0b3a012d0d8a5a433efdf2a6",
  "pending_marker": "[PENDING_COLAB_RUN]",
  "pending_rows_total": 0,
  "tables": [
@@ -86,7 +86,8 @@
    "rows": 21,
    "pending_rows": 0,
    "sources": [
-    "results/raw/legacy_presidio_max.json"
+    "results/raw/legacy_presidio_max.json",
+    "results/raw/metrics/calibration.json"
    ]
   },
   {
@@ -184,7 +185,7 @@
   {
    "stem": "table6c_redteam_seed202",
    "label": "tab:redteam",
-   "rows": 29,
+   "rows": 37,
    "pending_rows": 0,
    "sources": [
     "results/raw/redteam/summary_seed202_postfix.csv"

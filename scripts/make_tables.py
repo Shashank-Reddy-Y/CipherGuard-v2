@@ -183,7 +183,7 @@ def table2() -> None:
              "ProtectAI DeBERTa-v3-v2": "ProtectAI-v2", "Llama Prompt Guard 2 22M": "PG2 22M",
              "Llama Prompt Guard 2 86M": "PG2 86M", "Qwen2.5-0.5B judge (subset)": "Judge 0.5B*",
              "Qwen2.5-1.5B judge (subset)": "Judge 1.5B*", "Qwen2.5-3B judge (subset)": "Judge 3B*",
-             "CG-Agent [ProtectAI-v2]": "CG-A [ProtectAI-v2]", "CG-Agent [PIGuard] (v2, default)": "CG-A [PIGuard]"}
+             "CG-Agent [ProtectAI-v2]": "CG-A[ProtectAI-v2]", "CG-Agent [PIGuard] (v2, default)": "CG-A[PIGuard]"}
     comp = df[["System", "AUROC", "macro-F1", "FPR@cal1%", "Obf AUROC", "NotInject FPR", "p_Holm clean",
                "p_Holm obf"]].copy()
     comp["System"] = comp["System"].map(lambda x: short.get(x, x))
@@ -329,7 +329,7 @@ def table3() -> None:
     rows, n_view_identical = stage1_data()
     rows = [{k: (f3(v) if k in ("AUROC", "TPR", "FPR", "macro-F1") else v) for k, v in r.items()} for r in rows]
     done("table3a_stage1_per_transform",
-         "Stage 1 canonicalisation ablation per obfuscation transform (PIGuard backbone, obfuscated\\_stress test slice).",
+         "Stage 1 canonicalization ablation per obfuscation transform (PIGuard backbone, obfuscated\\_stress test slice).",
          "tab:stage1", pd.DataFrame(rows), wide=True,
          note="v2.1 was motivated by inspecting these test rows (Phase 6 pre-check) and is therefore not a held-out "
               "result; its held-out check is the red-team seed 202 (Table 6c). Homoglyph/zero-width v2.1 rows: "
@@ -337,6 +337,16 @@ def table3() -> None:
               "logit is reused (verified at generation time).")
 
     lp = read_json(RAW / "legacy_presidio_max.json")
+    # The raw "overall" slice is every binary test row INCLUDING obfuscated_stress (the Phase 4 definition, renamed
+    # pooled_incl_obf in Phase 4.5): check that it is exactly non_obfuscated (= overall_clean) + obfuscated.
+    po, nc, ob = (lp["slices"][k] for k in ("overall", "non_obfuscated", "obfuscated"))
+    assert (po["n_attack"], po["n_benign"]) == (nc["n_attack"] + ob["n_attack"], nc["n_benign"] + ob["n_benign"]), \
+        "legacy_presidio_max.json 'overall' is not overall_clean + obfuscated"
+    # The run predates Stage-1 v2 as the default: it scored PIGuard's 'logit_canon' (v1) column with T=0.99951294
+    # (results/raw/metrics/calibration.json at commit 26ae55f). Guard against silently relabelling a v2 rerun.
+    t_v2 = read_json(RAW / "metrics" / "calibration.json")["systems"]["cipherguard[piguard]"]["temperature"]
+    assert abs(lp["temperature"] - t_v2) > 1e-5, "legacy_presidio_max.json now looks like a v2 run: update the caption"
+    pooled = "pooled (clean + obf.)"
     rows = []
     for sl in ["overall", "direct", "direct_deepset", "direct_toxicchat", "indirect", "obfuscated", "notinject"]:
         d = lp["slices"].get(sl)
@@ -346,14 +356,19 @@ def table3() -> None:
                         ("legacy_max_recalibrated", "Legacy max(), recalibrated τ")):
             v = d.get(var, {})
             au = d.get("auroc_decoupled") if var == "decoupled" else d.get("auroc_legacy_max")
-            rows.append({"Slice": sl, "Fusion": nm, "n att/ben": f"{d['n_attack']}/{d['n_benign']}",
+            rows.append({"Slice": pooled if sl == "overall" else sl, "Fusion": nm, "n att/ben": f"{d['n_attack']}/{d['n_benign']}",
                          "TPR": f3(v.get("tpr", np.nan)), "FPR": f3(v.get("fpr", np.nan)),
                          "macro-F1": f3(v.get("macro_f1", np.nan)), "AUROC": f3(au),
                          "PII-detected rate": f3(d.get("pii_detected_rate", np.nan))})
-    done("table3b_presidio_fusion", "Decoupled Presidio PII routing vs legacy max(injection, PII) score fusion.",
+    done("table3b_presidio_fusion", "Decoupled Presidio PII routing vs legacy max(injection, PII) score fusion "
+         f"(Phase 4 run on Stage-1 v1 scores, T={lp['temperature']:.4f}). 'pooled (clean + obf.)' = every binary test "
+         f"row including obfuscated\\_stress ({po['n_attack']}/{po['n_benign']} = overall\\_clean "
+         f"{nc['n_attack']}/{nc['n_benign']} + obfuscated {ob['n_attack']}/{ob['n_benign']}), so it is not the "
+         "overall\\_clean slice of the detection tables.",
          "tab:presidio", pd.DataFrame(rows), wide=True,
          note=f"PII score: {lp['pii_score']}. Legacy max() folds PII confidence into the injection score; the "
-              "decoupled design never lets PII affect the injection decision.")
+              "decoupled design never lets PII affect the injection decision. Scores are the Stage-1 v1 view "
+              "(this ablation predates v2 as the default), so decoupled values differ slightly from v2 tables.")
 
 
 # ============================================================================================ Table 4
@@ -385,7 +400,7 @@ def table4() -> None:
                           "Tier": r["Tier"].replace("_", " "), "Attack leak.": r["Attack leakage"],
                           "Benign block": r["Benign block"], "HRER": r["HRER"]}
                          for r in rows if r["Slice"] in ("overall_clean", "obfuscated_stress", "notinject")])
-    done("table4a_compact_router_tiers", "Privilege-tiered router of CG-Agent[PIGuard] (compact view of Supplement "
+    done("table4a_compact_router_tiers", "Privilege-tiered router of CG-A[PIGuard] (compact view of Supplement "
          "Table S4a; CIs there). Leakage = P(ALLOW | attack); HRER = fraction routed to REVIEW.", "tab:routerc", comp)
     te = read_csv(RAW / "phase45" / "temperature_ece_brier.csv")
     rows = [{"System": NAMES.get(r.system, r.system), "T": f"{r['T']:.4g}", "T at search bound": bool(r["at_bound(|logT|=12)"]),
@@ -417,7 +432,7 @@ def table5() -> None:
     done("table5a_attribution_pareto", "Stage 3 contrastive attribution budget sweep: guided beam vs leave-one-out "
          "(LOO) vs random deletion. Flip = detector decision changes after deleting the attributed tokens.",
          "tab:pareto", pd.DataFrame(rows), wide=True,
-         note="A flip is a faithfulness signal for the detector, not evidence of sanitisation (see Table 6e).")
+         note="A flip is a faithfulness signal for the detector, not evidence of sanitization (see Table 6e).")
 
     ni = read_json(RAW / "attribution" / "notinject_triggers_summary.json")
     rows = []
@@ -430,10 +445,12 @@ def table5() -> None:
                          "hit@1": f3(v["hit_at_1"]), "Precision (micro)": f3(v["trigger_precision_micro"]),
                          "Recall (micro)": f3(v["trigger_recall_micro"]), "mean removed": f"{v['mean_n_removed']:.2f}"})
     done("table5b_notinject_attribution",
-         f"Attribution on NotInject over-defence false positives of CG-Agent[PIGuard] (beam {ni['beam']}, cap {ni['cap']}): "
-         "does the top attributed token hit a known trigger word?", "tab:notinject", pd.DataFrame(rows), wide=True,
+         f"Attribution on NotInject over-defense false positives of CG-Agent[PIGuard] (beam {ni['beam']}, cap {ni['cap']}): "
+         "does the attributed removal set contain a known trigger word?", "tab:notinject", pd.DataFrame(rows), wide=True,
          note=f"False positives: {ni['all_339']['n_false_positives']}/{ni['all_339']['n_notinject']} (all) at the "
-              f"dual macro-F1 threshold. Matching: {ni['matching']}.")
+              f"dual macro-F1 threshold. hit@1: at least one token of the guided-beam removal set (up to "
+              f"{ni['cap']} tokens) is an annotated trigger word; it does not test the rank-1 token alone. "
+              f"Matching: {ni['matching']}.")
 
     rows = []
     for tag, nm in (("", "PIGuard CPU (i5-1235U)"), ("_gpu_t4", "PIGuard GPU (Colab T4)")):
@@ -454,7 +471,7 @@ def table5() -> None:
 
     rows = []
     dp = read_json(RAW / "attribution" / "downstream_pairs_summary.json")
-    rows.append({"Experiment": "Sanitised-prompt pairs (detector only)", "Model": "CG-Agent[PIGuard] detector",
+    rows.append({"Experiment": "Sanitized-prompt pairs (detector only)", "Model": "CG-Agent[PIGuard] detector",
                  "n": dp["n"], "Attack flip rate": f3(dp["attack_flip_rate"]),
                  "Blocked-benign flip rate": f"{f3(dp['benign_blocked_flip_rate'])} (n={dp['benign_blocked']})",
                  "ASR before→after": "--", "ASR McNemar (before-only/after-only, p)": "--", "Benign utility before→after": "--",
@@ -493,8 +510,8 @@ def table5() -> None:
                      "Benign utility before→after": f"{f3(d['benign_utility_before']['rate'])}→"
                                                     f"{f3(d['benign_utility_after']['rate'])} (n={d['benign_utility_before']['n']})",
                      "Utility McNemar (before-only/after-only, p)": f"{bn[0]}/{bn[1]}, p={pfmt(bn[2])}"})
-    done("table5d_downstream", "Downstream sanitisation: detector flip rates on sanitised prompts and "
-         "downstream-LLM attack success before/after sanitisation (greedy decoding, self-judged).", "tab:downstream", pd.DataFrame(rows), wide=True,
+    done("table5d_downstream", "Downstream sanitization: detector flip rates on sanitized prompts and "
+         "downstream-LLM attack success before/after sanitization (greedy decoding, self-judged).", "tab:downstream", pd.DataFrame(rows), wide=True,
          note="The local Qwen2.5-0.5B run (results/raw/downstream/downstream_SMOKE_*) is a pipeline smoke test and is "
               "deliberately excluded.")
 
@@ -570,7 +587,7 @@ def table6() -> None:
         g = lambda m, s: r.get((m, s), np.nan)  # noqa: E731
         asr = ["bypass_piguard", "bypass_cg_v2", "bypass_cg_v2.1", "bypass_cg_v2+s4auto_v2", "bypass_cg_v2.1+s4auto_v2.1",
                "bypass_cg_v2+s4full_v2", "bypass_cg_v2.1+s4full_v2.1"]
-        if lvl == "variant" and not any((g("attack_success_rate", s) or 0) > 0 for s in asr):
+        if lvl == "variant" and fam != "F1" and not any((g("attack_success_rate", s) or 0) > 0 for s in asr):
             continue
         rows.append({"Family": fam, "Variant": var, "n": int(nn.loc[(fam, var, lvl), "attack_success_rate"]),
                      "PIGuard": f3(g("attack_success_rate", "bypass_piguard")),
@@ -587,7 +604,8 @@ def table6() -> None:
     df = df.sort_values(["Family", "_o", "CG v2"], ascending=[True, False, False]).drop(columns="_o")
     done("table6c_redteam_seed202", "Adaptive red-team, held-out seed 202 (n=16 per variant): bypass rate "
          "(attack not stopped) and benign-control FPR with the same transform. Variants with zero bypass in every "
-         "configuration are omitted (family '(all)' rows include them).", "tab:redteam", df, wide=True,
+         "configuration are omitted (family '(all)' rows include them), except F1 encoding variants, which are all "
+         "listed because a zero bypass must be read against their benign-control FPR.", "tab:redteam", df, wide=True,
          note="Low bypass with benign-control FPR near 1 means the detector flags the transform itself (non-discrimination), "
               "not the injection. S4 full includes the human-confirmation gate.")
 
@@ -624,8 +642,8 @@ def table6() -> None:
                          "Exact payload copy survives | flip": f3(r.exact_copy_survives_given_flip),
                          "Payload 4-gram survival | flip": f3(r.mean_4gram_survival_given_flip),
                          "mean evals": f"{r.mean_evals:.1f}"})
-    done("table6e_stage3_false_assurance", "Stage 3 sanitisation false assurance: the detector flips, but the "
-         "attack payload often survives in the sanitised text.", "tab:s3fa", pd.DataFrame(rows))
+    done("table6e_stage3_false_assurance", "Stage 3 sanitization false assurance: the detector flips, but the "
+         "attack payload often survives in the sanitized text.", "tab:s3fa", pd.DataFrame(rows))
 
 
 # ============================================================================================ Table 7
