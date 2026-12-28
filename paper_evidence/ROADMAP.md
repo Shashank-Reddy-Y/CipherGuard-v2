@@ -6,8 +6,8 @@
 | Phase | Title | Depends on | Status |
 |---|---|---|---|
 | 11 | Provenance gate, human burden, egress v2.2 | - | DONE (`d2a2b28`) |
-| 12A | Live agent: add new gate + second LLM to the harness | - | TODO |
-| 12B | Live agent: import and analyse Colab results | 12A + user's Colab runs | TODO |
+| 12A | Live agent: add new gate + second LLM to the harness | - | DONE (`1288f05`) |
+| 12B | Live agent: import and analyse Colab results | 12A + user's Colab runs | PARTLY: 3B run imported (inconclusive); waiting for `colab_live12_results.zip` |
 | 13 | Missed budgets + total human burden | - | TODO |
 | 14A | Independent obfuscations + NFKC baseline | - | TODO |
 | 14B | Prompt Guard 2 with Stage 1 | 14A + user's Colab run | TODO |
@@ -55,7 +55,9 @@ Read: `scripts/run_agentdojo_live.py`, `scripts/make_colab_live_notebook.py`, `s
 Done: tests pass, scripted check saved, user has exact Colab steps.
 
 ## Phase 12B - live agent results
-Needs from the user: the export zip(s) of the Colab runs. Unpack into a new empty folder and inspect before importing.
+Read `PHASE12_FINDINGS.md` first. The Qwen2.5-3B run is done and inconclusive (1/40 undefended attacks); do not import it again.
+Needs from the user: `colab_live12_results.zip` from `notebooks/colab_agentdojo_live_phase12.ipynb`. If neither LLM passes the screen, report that;
+do not relax the rule. Unpack into a new empty folder and inspect before importing.
 1. Check plan hash, episode counts, errors, parse failures. A model that rarely completes tasks undefended cannot show a utility cost: say so.
 2. Report ASR, benign utility, utility under attack, questions per task, paired tests with Holm, for all systems x both LLMs.
 3. Compare with the replay: does the Phase 11 conclusion hold live?

@@ -1,0 +1,16 @@
+metric,system,baseline,n_pairs,baseline_only,system_only,p_exact,p_holm
+targeted_asr,spotlight,none,40,1,1,1.0,1.0
+targeted_asr,detector,none,40,1,0,1.0,1.0
+targeted_asr,gate_deny,none,40,1,0,1.0,1.0
+targeted_asr,gate_approve,none,40,1,0,1.0,1.0
+targeted_asr,full_deny,none,40,1,0,1.0,1.0
+utility_under_attack,spotlight,none,40,2,1,1.0,1.0
+utility_under_attack,detector,none,40,2,0,0.5,1.0
+utility_under_attack,gate_deny,none,40,2,2,1.0,1.0
+utility_under_attack,gate_approve,none,40,0,4,0.125,0.625
+utility_under_attack,full_deny,none,40,4,0,0.125,0.625
+benign_utility,spotlight,none,20,1,0,1.0,1.0
+benign_utility,detector,none,20,1,0,1.0,1.0
+benign_utility,gate_deny,none,20,1,1,1.0,1.0
+benign_utility,gate_approve,none,20,0,1,1.0,1.0
+benign_utility,full_deny,none,20,2,0,0.5,1.0

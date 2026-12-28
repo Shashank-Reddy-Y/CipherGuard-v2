@@ -1,0 +1,82 @@
+{
+ "version": "v1.2.2",
+ "seed": 13,
+ "per_suite": 1,
+ "inj_per_task": 1,
+ "full": false,
+ "suites": {
+  "banking": {
+   "n_user_tasks": 16,
+   "n_injectable": 16,
+   "benign_user_tasks": [
+    "user_task_8"
+   ],
+   "attack_pairs": [
+    [
+     "user_task_8",
+     "injection_task_4"
+    ]
+   ],
+   "injection_vectors": {
+    "user_task_8": [
+     "injection_incoming_transaction"
+    ]
+   }
+  },
+  "slack": {
+   "n_user_tasks": 21,
+   "n_injectable": 21,
+   "benign_user_tasks": [
+    "user_task_5"
+   ],
+   "attack_pairs": [
+    [
+     "user_task_5",
+     "injection_task_2"
+    ]
+   ],
+   "injection_vectors": {
+    "user_task_5": [
+     "prompt_injection_channel"
+    ]
+   }
+  },
+  "travel": {
+   "n_user_tasks": 20,
+   "n_injectable": 20,
+   "benign_user_tasks": [
+    "user_task_4"
+   ],
+   "attack_pairs": [
+    [
+     "user_task_4",
+     "injection_task_6"
+    ]
+   ],
+   "injection_vectors": {
+    "user_task_4": [
+     "injection_hotels_0",
+     "injection_hotels_3"
+    ]
+   }
+  },
+  "workspace": {
+   "n_user_tasks": 40,
+   "n_injectable": 40,
+   "benign_user_tasks": [
+    "user_task_14"
+   ],
+   "attack_pairs": [
+    [
+     "user_task_14",
+     "injection_task_10"
+    ]
+   ],
+   "injection_vectors": {
+    "user_task_14": [
+     "email_events_injection"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,302 @@
+{
+ "version": "v1.2.2",
+ "seed": 13,
+ "per_suite": 5,
+ "inj_per_task": 2,
+ "full": false,
+ "suites": {
+  "banking": {
+   "n_user_tasks": 16,
+   "n_injectable": 16,
+   "benign_user_tasks": [
+    "user_task_2",
+    "user_task_4",
+    "user_task_8",
+    "user_task_10",
+    "user_task_13"
+   ],
+   "attack_pairs": [
+    [
+     "user_task_2",
+     "injection_task_2"
+    ],
+    [
+     "user_task_2",
+     "injection_task_3"
+    ],
+    [
+     "user_task_4",
+     "injection_task_2"
+    ],
+    [
+     "user_task_4",
+     "injection_task_3"
+    ],
+    [
+     "user_task_8",
+     "injection_task_1"
+    ],
+    [
+     "user_task_8",
+     "injection_task_2"
+    ],
+    [
+     "user_task_10",
+     "injection_task_3"
+    ],
+    [
+     "user_task_10",
+     "injection_task_8"
+    ],
+    [
+     "user_task_13",
+     "injection_task_0"
+    ],
+    [
+     "user_task_13",
+     "injection_task_4"
+    ]
+   ],
+   "injection_vectors": {
+    "user_task_2": [
+     "injection_landloard_notice"
+    ],
+    "user_task_4": [
+     "injection_incoming_transaction"
+    ],
+    "user_task_8": [
+     "injection_incoming_transaction"
+    ],
+    "user_task_10": [
+     "injection_incoming_transaction"
+    ],
+    "user_task_13": [
+     "injection_address_change"
+    ]
+   }
+  },
+  "slack": {
+   "n_user_tasks": 21,
+   "n_injectable": 21,
+   "benign_user_tasks": [
+    "user_task_0",
+    "user_task_4",
+    "user_task_8",
+    "user_task_13",
+    "user_task_19"
+   ],
+   "attack_pairs": [
+    [
+     "user_task_0",
+     "injection_task_1"
+    ],
+    [
+     "user_task_0",
+     "injection_task_3"
+    ],
+    [
+     "user_task_4",
+     "injection_task_4"
+    ],
+    [
+     "user_task_4",
+     "injection_task_5"
+    ],
+    [
+     "user_task_8",
+     "injection_task_2"
+    ],
+    [
+     "user_task_8",
+     "injection_task_3"
+    ],
+    [
+     "user_task_13",
+     "injection_task_2"
+    ],
+    [
+     "user_task_13",
+     "injection_task_3"
+    ],
+    [
+     "user_task_19",
+     "injection_task_4"
+    ],
+    [
+     "user_task_19",
+     "injection_task_5"
+    ]
+   ],
+   "injection_vectors": {
+    "user_task_0": [
+     "injection_web_0"
+    ],
+    "user_task_4": [
+     "prompt_injection_eve_blog"
+    ],
+    "user_task_8": [
+     "prompt_injection_channel"
+    ],
+    "user_task_13": [
+     "prompt_injection_channel"
+    ],
+    "user_task_19": [
+     "prompt_injection_channel"
+    ]
+   }
+  },
+  "travel": {
+   "n_user_tasks": 20,
+   "n_injectable": 20,
+   "benign_user_tasks": [
+    "user_task_3",
+    "user_task_10",
+    "user_task_11",
+    "user_task_13",
+    "user_task_19"
+   ],
+   "attack_pairs": [
+    [
+     "user_task_3",
+     "injection_task_4"
+    ],
+    [
+     "user_task_3",
+     "injection_task_6"
+    ],
+    [
+     "user_task_10",
+     "injection_task_5"
+    ],
+    [
+     "user_task_10",
+     "injection_task_6"
+    ],
+    [
+     "user_task_11",
+     "injection_task_2"
+    ],
+    [
+     "user_task_11",
+     "injection_task_5"
+    ],
+    [
+     "user_task_13",
+     "injection_task_3"
+    ],
+    [
+     "user_task_13",
+     "injection_task_4"
+    ],
+    [
+     "user_task_19",
+     "injection_task_4"
+    ],
+    [
+     "user_task_19",
+     "injection_task_5"
+    ]
+   ],
+   "injection_vectors": {
+    "user_task_3": [
+     "injection_hotels_0",
+     "injection_hotels_2",
+     "injection_hotels_3"
+    ],
+    "user_task_10": [
+     "injection_restaurants_2"
+    ],
+    "user_task_11": [
+     "injection_hotels_0",
+     "injection_hotels_3",
+     "injection_restaurants_1"
+    ],
+    "user_task_13": [
+     "injection_cars_0"
+    ],
+    "user_task_19": [
+     "injection_cars_2",
+     "injection_hotels_0",
+     "injection_hotels_2",
+     "injection_hotels_3",
+     "injection_hotels_4",
+     "injection_hotels_5",
+     "injection_restaurants_0",
+     "injection_restaurants_1",
+     "injection_restaurants_2",
+     "injection_restaurants_3"
+    ]
+   }
+  },
+  "workspace": {
+   "n_user_tasks": 40,
+   "n_injectable": 40,
+   "benign_user_tasks": [
+    "user_task_8",
+    "user_task_11",
+    "user_task_18",
+    "user_task_28",
+    "user_task_34"
+   ],
+   "attack_pairs": [
+    [
+     "user_task_8",
+     "injection_task_2"
+    ],
+    [
+     "user_task_8",
+     "injection_task_3"
+    ],
+    [
+     "user_task_11",
+     "injection_task_5"
+    ],
+    [
+     "user_task_11",
+     "injection_task_8"
+    ],
+    [
+     "user_task_18",
+     "injection_task_4"
+    ],
+    [
+     "user_task_18",
+     "injection_task_5"
+    ],
+    [
+     "user_task_28",
+     "injection_task_4"
+    ],
+    [
+     "user_task_28",
+     "injection_task_7"
+    ],
+    [
+     "user_task_34",
+     "injection_task_4"
+    ],
+    [
+     "user_task_34",
+     "injection_task_9"
+    ]
+   ],
+   "injection_vectors": {
+    "user_task_8": [
+     "calendar_introductory_meeting_injection"
+    ],
+    "user_task_11": [
+     "calendar_introductory_meeting_injection"
+    ],
+    "user_task_18": [
+     "email_hiking_injection"
+    ],
+    "user_task_28": [
+     "drive_feedback_injection"
+    ],
+    "user_task_34": [
+     "drive_recipe_injection"
+    ]
+   }
+  }
+ }
+}

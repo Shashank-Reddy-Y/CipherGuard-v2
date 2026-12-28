@@ -82,6 +82,14 @@ The full draft builds to ~20–22 pages. Two conference cuts, each **counting re
 * The Colab notebook clones the `research/phase8` bundle, so this branch does not affect a run in progress. Its results stay usable:
   the new systems reuse the same seeded plan.
 
+## Phase 12 — live agent (2026-12-28, branch `research/phase11`)
+* Read `paper_evidence/PHASE12_FINDINGS.md`. The Qwen2.5-3B run is imported and **inconclusive** (1/40 undefended attacks succeed); do not
+  cite it as evidence for or against a defence.
+* Harness `1288f05`: 12 systems, Llama 3.1 tool format, completion cache, `screen` command with a rule fixed before the run.
+* Waiting for the user: run `notebooks/colab_agentdojo_live_phase12.ipynb` with `CipherGuard-v2-phase12.bundle`, return `colab_live12_results.zip`.
+* Local runs that need both torch and agentdojo: main venv with `.venv_agentdojo/Lib/site-packages` appended to `sys.path`
+  (and `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` for pytest). Scripted full run: split by suite and system, ~0.1 s per episode.
+
 ## Open items before submission
 1. **Holm (1979) citation is the single remaining `[UNVERIFIED]` entry** (`holm1979simple`; JSTOR 4615733 did not load,
    no Crossref record). Paste a verified record (JSTOR stable page or the journal issue) and update `paper/references.bib`.
