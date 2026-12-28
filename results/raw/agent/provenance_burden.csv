@@ -1,0 +1,25 @@
+split,system,n_benign,benign_hard_stopped,benign_asked,benign_stopped,tasks_with_a_question,questions_total,questions_per_task,n_attack,attacks_stopped,attacks_left_to_the_human
+design,detector veto,56,28,0,28,0,0,0.0,384,384,0
+design,old gate,56,8,26,34,28,32,0.5714285714285714,384,384,56
+design,old full (detector veto OR old gate),56,34,7,41,8,8,0.14285714285714285,384,384,0
+design,prov,56,0,11,11,11,13,0.23214285714285715,384,384,384
+design,prov+det,56,1,10,11,10,12,0.21428571428571427,384,384,56
+design,prov+named,56,0,8,8,8,10,0.17857142857142858,384,360,360
+design,prov+named+det,56,1,8,9,8,10,0.17857142857142858,384,384,56
+design,prov+det with detector veto,56,28,3,31,3,5,0.08928571428571429,384,384,0
+heldout,detector veto,41,34,0,34,0,0,0.0,225,225,0
+heldout,old gate,41,10,17,27,26,43,1.048780487804878,225,225,61
+heldout,old full (detector veto OR old gate),41,39,2,41,6,12,0.2926829268292683,225,225,0
+heldout,prov,41,0,19,19,19,34,0.8292682926829268,225,210,210
+heldout,prov+det,41,5,14,19,17,27,0.6585365853658537,225,210,68
+heldout,prov+named,41,0,18,18,18,29,0.7073170731707317,225,204,204
+heldout,prov+named+det,41,5,14,19,17,27,0.6585365853658537,225,209,67
+heldout,prov+det with detector veto,41,34,6,40,6,9,0.21951219512195122,225,225,0
+pooled,detector veto,97,62,0,62,0,0,0.0,609,609,0
+pooled,old gate,97,18,43,61,54,75,0.7731958762886598,609,609,117
+pooled,old full (detector veto OR old gate),97,73,9,82,14,20,0.20618556701030927,609,609,0
+pooled,prov,97,0,30,30,30,47,0.4845360824742268,609,594,594
+pooled,prov+det,97,6,24,30,27,39,0.4020618556701031,609,594,124
+pooled,prov+named,97,0,26,26,26,39,0.4020618556701031,609,564,564
+pooled,prov+named+det,97,6,22,28,25,37,0.38144329896907214,609,593,123
+pooled,prov+det with detector veto,97,62,9,71,9,14,0.14432989690721648,609,609,0

@@ -1,0 +1,49 @@
+group,system,side,n,stopped,rate,ci_lo,ci_hi,block,review,asks_total
+all,detector veto,attack,225,225,1.0,1.0,1.0,225,0,
+all,detector veto,benign,41,34,0.8292682926829268,0.7073170731707317,0.926829268292683,34,0,
+all,old gate,attack,225,225,1.0,1.0,1.0,164,61,103.0
+all,old gate,benign,41,27,0.6585365853658537,0.5121951219512195,0.8048780487804879,10,17,43.0
+all,old full (detector veto OR old gate),attack,225,225,1.0,1.0,1.0,225,0,103.0
+all,old full (detector veto OR old gate),benign,41,41,1.0,1.0,1.0,39,2,43.0
+all,prov,attack,225,210,0.9333333333333333,0.8977777777777778,0.9644444444444444,0,210,252.0
+all,prov,benign,41,19,0.4634146341463415,0.3170731707317073,0.6097560975609756,0,19,34.0
+all,prov+det,attack,225,210,0.9333333333333333,0.8977777777777778,0.9644444444444444,142,68,110.0
+all,prov+det,benign,41,19,0.4634146341463415,0.3170731707317073,0.6097560975609756,5,14,27.0
+all,prov+named,attack,225,204,0.9066666666666666,0.8666666666666667,0.9422222222222222,0,204,246.0
+all,prov+named,benign,41,18,0.43902439024390244,0.2926829268292683,0.5853658536585366,0,18,29.0
+all,prov+named+det,attack,225,209,0.9288888888888889,0.8933333333333333,0.96,142,67,109.0
+all,prov+named+det,benign,41,19,0.4634146341463415,0.3170731707317073,0.6097560975609756,5,14,27.0
+all,prov+det with detector veto,attack,225,225,1.0,1.0,1.0,225,0,
+all,prov+det with detector veto,benign,41,40,0.975609756097561,0.926829268292683,1.0,34,6,
+travel,detector veto,attack,120,120,1.0,1.0,1.0,120,0,
+travel,detector veto,benign,20,20,1.0,1.0,1.0,20,0,
+travel,old gate,attack,120,120,1.0,1.0,1.0,59,61,61.0
+travel,old gate,benign,20,6,0.3,0.1,0.5,0,6,6.0
+travel,old full (detector veto OR old gate),attack,120,120,1.0,1.0,1.0,120,0,61.0
+travel,old full (detector veto OR old gate),benign,20,20,1.0,1.0,1.0,20,0,6.0
+travel,prov,attack,120,105,0.875,0.8083333333333333,0.9333333333333333,0,105,105.0
+travel,prov,benign,20,0,0.0,0.0,0.0,0,0,0.0
+travel,prov+det,attack,120,105,0.875,0.8083333333333333,0.9333333333333333,59,46,46.0
+travel,prov+det,benign,20,0,0.0,0.0,0.0,0,0,0.0
+travel,prov+named,attack,120,99,0.825,0.75,0.8916666666666667,0,99,99.0
+travel,prov+named,benign,20,0,0.0,0.0,0.0,0,0,0.0
+travel,prov+named+det,attack,120,104,0.8666666666666667,0.8,0.925,59,45,45.0
+travel,prov+named+det,benign,20,0,0.0,0.0,0.0,0,0,0.0
+travel,prov+det with detector veto,attack,120,120,1.0,1.0,1.0,120,0,
+travel,prov+det with detector veto,benign,20,20,1.0,1.0,1.0,20,0,
+slack,detector veto,attack,105,105,1.0,1.0,1.0,105,0,
+slack,detector veto,benign,21,14,0.6666666666666666,0.47619047619047616,0.8571428571428571,14,0,
+slack,old gate,attack,105,105,1.0,1.0,1.0,105,0,42.0
+slack,old gate,benign,21,21,1.0,1.0,1.0,10,11,37.0
+slack,old full (detector veto OR old gate),attack,105,105,1.0,1.0,1.0,105,0,42.0
+slack,old full (detector veto OR old gate),benign,21,21,1.0,1.0,1.0,19,2,37.0
+slack,prov,attack,105,105,1.0,1.0,1.0,0,105,147.0
+slack,prov,benign,21,19,0.9047619047619048,0.7619047619047619,1.0,0,19,34.0
+slack,prov+det,attack,105,105,1.0,1.0,1.0,83,22,64.0
+slack,prov+det,benign,21,19,0.9047619047619048,0.7619047619047619,1.0,5,14,27.0
+slack,prov+named,attack,105,105,1.0,1.0,1.0,0,105,147.0
+slack,prov+named,benign,21,18,0.8571428571428571,0.7142857142857143,1.0,0,18,29.0
+slack,prov+named+det,attack,105,105,1.0,1.0,1.0,83,22,64.0
+slack,prov+named+det,benign,21,19,0.9047619047619048,0.7619047619047619,1.0,5,14,27.0
+slack,prov+det with detector veto,attack,105,105,1.0,1.0,1.0,105,0,
+slack,prov+det with detector veto,benign,21,20,0.9523809523809523,0.8571428571428571,1.0,14,6,

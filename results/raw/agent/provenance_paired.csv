@@ -1,0 +1,13 @@
+split,side,baseline,system,n,only_baseline_stops,only_system_stops,p_exact,p_holm
+design,benign,old full (detector veto OR old gate),prov+det,56,30,0,1.862645149230957e-09,1.862645149230957e-09
+design,benign,old full (detector veto OR old gate),prov+named+det,56,32,0,4.656612873077393e-10,9.313225746154785e-10
+design,attack,old full (detector veto OR old gate),prov+det,384,0,0,1.0,1.0
+design,attack,old full (detector veto OR old gate),prov+named+det,384,0,0,1.0,1.0
+heldout,benign,old full (detector veto OR old gate),prov+det,41,22,0,4.76837158203125e-07,9.5367431640625e-07
+heldout,benign,old full (detector veto OR old gate),prov+named+det,41,22,0,4.76837158203125e-07,9.5367431640625e-07
+heldout,attack,old full (detector veto OR old gate),prov+det,225,15,0,6.103515625e-05,6.103515625e-05
+heldout,attack,old full (detector veto OR old gate),prov+named+det,225,16,0,3.0517578125e-05,6.103515625e-05
+pooled,benign,old full (detector veto OR old gate),prov+det,97,52,0,4.440892098500626e-16,4.440892098500626e-16
+pooled,benign,old full (detector veto OR old gate),prov+named+det,97,54,0,1.1102230246251565e-16,2.220446049250313e-16
+pooled,attack,old full (detector veto OR old gate),prov+det,609,15,0,6.103515625e-05,6.103515625e-05
+pooled,attack,old full (detector veto OR old gate),prov+named+det,609,16,0,3.0517578125e-05,6.103515625e-05
