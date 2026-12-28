@@ -61,6 +61,20 @@ The full draft builds to ~20–22 pages. Two conference cuts, each **counting re
   Holm wording (12 comparisons per slice family, not one family of 24); bib verification commentary moved from `note`
   to `annote` so it never prints in the reference list.
 
+## Phase 10 — live AgentDojo rollouts (2026-12-24, harness only; no results yet)
+* `scripts/run_agentdojo_live.py run|summarize`: Qwen2.5-Instruct agent (transformers, greedy, Qwen `<tool_call>` format,
+  system-prefix KV cache: byte-identical outputs to no-cache on the CPU smoke test) on AgentDojo v1.2.2; injection text
+  identical to the Phase 6 replay; gate = Phase 6 config; detector = CG[PIGuard] v2 at the Phase 4 indirect macro-F1
+  threshold, flagged outputs omitted (AgentDojo transform). Gated calls get a tool error and are excluded from the judged
+  trace. Systems: none, spotlight, detector, gate_deny/approve, full_deny/approve (REVIEW declined/approved).
+* `notebooks/colab_agentdojo_live.ipynb` (generator `scripts/make_colab_live_notebook.py`; separate from
+  `colab_gpu_runs.ipynb`): install (agentdojo constrained to the project pins: resolves with no pin changes), pilot with
+  time projection, resumable main run on Drive, summary, export zip -> `results/raw/agent_live/` + `results/manifests/`.
+* Validation (scratch outputs, not in results/): scripted always-follow agent over all 949 pairs: none ASR 0.608,
+  gate_deny 0.000, gate_approve 0.116; benign hard block 18/97 = replay. `tests/test_agentdojo_live.py` (7 tests; the
+  scripted one skips without agentdojo). pytest: 163 passed, 1 skipped.
+* After the Colab run: import files, then add tables/figure + paper text (live results change the replay caveats).
+
 ## Open items before submission
 1. **Holm (1979) citation is the single remaining `[UNVERIFIED]` entry** (`holm1979simple`; JSTOR 4615733 did not load,
    no Crossref record). Paste a verified record (JSTOR stable page or the journal issue) and update `paper/references.bib`.
