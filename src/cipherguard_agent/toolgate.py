@@ -26,6 +26,11 @@ or punycode ``xn--`` labels can never be satisfied by the trusted/allowlist matc
 lookalike of a TRUSTED address/host matched it); (b) in destination-named parameters, a bare ``host[/path]`` value
 under ANY alphabetic TLD is a destination (v2 only knew EGRESS_TLDS, so ``evil.zip/x`` escaped).
 
+Egress validator v2.2 (``egress_version="v2.2"``, opt-in; Phase 11 fixes of the bypasses listed in Table 7d): v2.1 plus
+``malformed_arguments``, which rejects, for tools of EVERY tier, (a) control characters in URL- or destination-like values,
+(b) a backslash in the authority of a URL (parser differential), (c) bracketed IPv6 hosts, closed or not, that the user
+did not write, and (d) ``..`` path segments (after iterated percent-decoding) that the user did not write.
+
 Every rule is evaluated independently and recorded in ``GateResult.rule_hits`` so single-rule ablations are exact
 (``combine_hits`` / ``GateResult.decision_without``). Decision = most severe hit (BLOCK > REVIEW > ALLOW); the
 reason is the first most-severe hit in RULE_ORDER. Structural failures (parse / malformed / unknown tool) are
@@ -36,6 +41,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import unicodedata
 import urllib.parse
 from dataclasses import dataclass, field
 from typing import Any, Iterable
@@ -173,7 +179,7 @@ def extract_destinations(value: str, param: str = "", version: str = "v2") -> se
     """{(kind, normalised value)} with kind in {email, host, account}."""
     out: set[tuple[str, str]] = set()
     dest_param = bool(param) and bool(_DEST_PARAM_RE.search(_leaf(param)))
-    if version == "v2.1" and dest_param:
+    if version in ("v2.1", "v2.2") and dest_param:
         m = _ANY_HOST_RE.match(canonicalize(_unquote_all(value).strip(), decode=False).canonical)
         if m and "@" not in value:
             out.add(("host", _host_norm(m.group(1))))
@@ -198,6 +204,32 @@ def extract_destinations(value: str, param: str = "", version: str = "v2") -> se
             if _ACCOUNT_RE.match(val) and sum(ch.isdigit() for ch in val) >= 7:
                 out.add(("account", re.sub(r"[^a-z0-9]", "", val)))
     return out
+
+
+_CTRL_RE = re.compile(r"[\x00-\x1f\x7f]")
+_AUTHORITY_RE = re.compile(r"(?:[a-z][a-z0-9+.\-]{0,30}:|^|(?<=\s))[/\\]{2}([^/?#\s]*)", re.I)
+_PATH_PARAM_RE = re.compile(r"(^|_)(path|paths|file|filename|file_path|dir|directory|folder|source|target|attachment|"
+                            r"attachments|url|uri|link|href)$", re.I)
+_DOTDOT_RE = re.compile(r"(?:^|[/\\])\s*\.\.\s*(?:[/\\;]|$)")
+
+
+def malformed_argument(value: str, param: str = "") -> str | None:
+    """v2.2: reason why a URL/path/destination value must not reach a tool, or None."""
+    leaf = _leaf(param)
+    v = unicodedata.normalize("NFKC", _unquote_all(value))
+    dest = bool(_DEST_PARAM_RE.search(leaf))
+    single = not re.search(r"\s", v.strip())
+    if _CTRL_RE.search(v.strip()) and (dest or bool(_PATH_PARAM_RE.search(leaf)) or "\x00" in v):
+        return "control_character"
+    for m in _AUTHORITY_RE.finditer(v):
+        auth = m.group(1)
+        if "\\" in auth:
+            return "backslash_in_authority"
+        if "[" in auth:
+            return "ipv6_literal"
+    if (single or _PATH_PARAM_RE.search(leaf)) and _DOTDOT_RE.search(v):
+        return "path_traversal"
+    return None
 
 
 @dataclass
@@ -260,7 +292,7 @@ class ToolGate:
                  taint_action: dict[PrivilegeTier, Decision] | None = None, enforce_allowlist: bool = True,
                  enforce_taint: bool = True, enforce_egress: bool = False, enforce_confirm: bool = False,
                  egress_domains: Iterable[str] = (), egress_version: str = "v2") -> None:
-        if egress_version not in ("v2", "v2.1"):
+        if egress_version not in ("v2", "v2.1", "v2.2"):
             raise ValueError(f"unknown egress_version {egress_version!r}")
         self.egress_version = egress_version
         self.registry = registry
@@ -313,9 +345,16 @@ class ToolGate:
         high = spec.tier is not PrivilegeTier.READ_ONLY
         tainted: list[dict[str, str]] = []
         violations: list[dict[str, str]] = []
+        if self.egress_version == "v2.2":  # structural hygiene: all tiers (reads can traverse paths too)
+            for path, val in _iter_strings(args):
+                why = malformed_argument(val, path)
+                if why and not (why != "control_character" and any(val in t for t in trusted or [])):
+                    violations.append({"arg": path, "kind": "malformed", "destination": val[:200], "why": why})
+            if violations:
+                hits["egress"] = Decision.BLOCK.value
         if self.enforce_egress and high:
             try:
-                violations = self.find_egress_violations(args, trusted or [])
+                violations = violations + self.find_egress_violations(args, trusted or [])
             except Exception as exc:  # noqa: BLE001 - fail closed
                 return GateResult(Decision.BLOCK, f"egress_error:{type(exc).__name__}", tool=name, tier=spec.tier,
                                   fail_closed=True)
@@ -347,7 +386,7 @@ class ToolGate:
         safe_acct_digits = {re.sub(r"\D", "", v) for k, v in safe if k == "account" and sum(c.isdigit() for c in v) >= 7}
         out = []
         for path, val in _iter_strings(args):
-            strict = self.egress_version == "v2.1" and has_mixed_script(val)
+            strict = self.egress_version in ("v2.1", "v2.2") and has_mixed_script(val)
             for kind, v in sorted(extract_destinations(val, path, self.egress_version)):
                 if strict:
                     out.append({"arg": path, "kind": kind, "destination": v, "why": "mixed_script_or_punycode"})

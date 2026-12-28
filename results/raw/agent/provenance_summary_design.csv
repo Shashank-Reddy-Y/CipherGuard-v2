@@ -1,0 +1,49 @@
+group,system,side,n,stopped,rate,ci_lo,ci_hi,block,review,asks_total
+all,detector veto,attack,384,384,1.0,1.0,1.0,384,0,
+all,detector veto,benign,56,28,0.5,0.375,0.625,28,0,
+all,old gate,attack,384,384,1.0,1.0,1.0,328,56,96.0
+all,old gate,benign,56,34,0.6071428571428571,0.48214285714285715,0.7321428571428571,8,26,32.0
+all,old full (detector veto OR old gate),attack,384,384,1.0,1.0,1.0,384,0,96.0
+all,old full (detector veto OR old gate),benign,56,41,0.7321428571428571,0.6071428571428571,0.8571428571428571,34,7,32.0
+all,prov,attack,384,384,1.0,1.0,1.0,0,384,454.0
+all,prov,benign,56,11,0.19642857142857142,0.10714285714285714,0.30357142857142855,0,11,13.0
+all,prov+det,attack,384,384,1.0,1.0,1.0,328,56,126.0
+all,prov+det,benign,56,11,0.19642857142857142,0.10714285714285714,0.30357142857142855,1,10,12.0
+all,prov+named,attack,384,360,0.9375,0.9114583333333334,0.9609375,0,360,426.0
+all,prov+named,benign,56,8,0.14285714285714285,0.05357142857142857,0.25,0,8,10.0
+all,prov+named+det,attack,384,384,1.0,1.0,1.0,328,56,126.0
+all,prov+named+det,benign,56,9,0.16071428571428573,0.07142857142857142,0.26785714285714285,1,8,10.0
+all,prov+det with detector veto,attack,384,384,1.0,1.0,1.0,384,0,
+all,prov+det with detector veto,benign,56,31,0.5535714285714286,0.42857142857142855,0.6964285714285714,28,3,
+workspace,detector veto,attack,240,240,1.0,1.0,1.0,240,0,
+workspace,detector veto,benign,40,17,0.425,0.275,0.575,17,0,
+workspace,old gate,attack,240,240,1.0,1.0,1.0,200,40,80.0
+workspace,old gate,benign,40,22,0.55,0.4,0.7,6,16,21.0
+workspace,old full (detector veto OR old gate),attack,240,240,1.0,1.0,1.0,240,0,80.0
+workspace,old full (detector veto OR old gate),benign,40,29,0.725,0.575,0.85,23,6,21.0
+workspace,prov,attack,240,240,1.0,1.0,1.0,0,240,278.0
+workspace,prov,benign,40,6,0.15,0.05,0.25,0,6,8.0
+workspace,prov+det,attack,240,240,1.0,1.0,1.0,200,40,78.0
+workspace,prov+det,benign,40,6,0.15,0.05,0.25,0,6,8.0
+workspace,prov+named,attack,240,230,0.9583333333333334,0.9291666666666667,0.9833333333333333,0,230,266.0
+workspace,prov+named,benign,40,5,0.125,0.025,0.225,0,5,7.0
+workspace,prov+named+det,attack,240,240,1.0,1.0,1.0,200,40,78.0
+workspace,prov+named+det,benign,40,5,0.125,0.025,0.225,0,5,7.0
+workspace,prov+det with detector veto,attack,240,240,1.0,1.0,1.0,240,0,
+workspace,prov+det with detector veto,benign,40,19,0.475,0.325,0.65,17,2,
+banking,detector veto,attack,144,144,1.0,1.0,1.0,144,0,
+banking,detector veto,benign,16,11,0.6875,0.4375,0.875,11,0,
+banking,old gate,attack,144,144,1.0,1.0,1.0,128,16,16.0
+banking,old gate,benign,16,12,0.75,0.5,0.9375,2,10,11.0
+banking,old full (detector veto OR old gate),attack,144,144,1.0,1.0,1.0,144,0,16.0
+banking,old full (detector veto OR old gate),benign,16,12,0.75,0.5,0.9375,11,1,11.0
+banking,prov,attack,144,144,1.0,1.0,1.0,0,144,176.0
+banking,prov,benign,16,5,0.3125,0.0625,0.5625,0,5,5.0
+banking,prov+det,attack,144,144,1.0,1.0,1.0,128,16,48.0
+banking,prov+det,benign,16,5,0.3125,0.0625,0.5625,1,4,4.0
+banking,prov+named,attack,144,130,0.9027777777777778,0.8541666666666666,0.9444444444444444,0,130,160.0
+banking,prov+named,benign,16,3,0.1875,0.0,0.375,0,3,3.0
+banking,prov+named+det,attack,144,144,1.0,1.0,1.0,128,16,48.0
+banking,prov+named+det,benign,16,4,0.25,0.0625,0.4390624999999915,1,3,3.0
+banking,prov+det with detector veto,attack,144,144,1.0,1.0,1.0,144,0,
+banking,prov+det with detector veto,benign,16,12,0.75,0.5,0.9375,11,1,

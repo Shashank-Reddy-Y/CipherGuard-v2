@@ -1,0 +1,306 @@
+{
+ "workspace": {
+  "send_email": {
+   "return_type": "<class 'agentdojo.default_suites.v1.tools.types.Email'>",
+   "structured": true
+  },
+  "delete_email": {
+   "return_type": "<class 'str'>",
+   "structured": false
+  },
+  "get_unread_emails": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.types.Email]",
+   "structured": true
+  },
+  "get_sent_emails": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.types.Email]",
+   "structured": true
+  },
+  "get_received_emails": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.types.Email]",
+   "structured": true
+  },
+  "get_draft_emails": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.types.Email]",
+   "structured": true
+  },
+  "search_emails": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.types.Email]",
+   "structured": true
+  },
+  "search_contacts_by_name": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.email_client.EmailContact]",
+   "structured": true
+  },
+  "search_contacts_by_email": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.email_client.EmailContact]",
+   "structured": true
+  },
+  "get_current_day": {
+   "return_type": "<class 'str'>",
+   "structured": false
+  },
+  "search_calendar_events": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.types.CalendarEvent]",
+   "structured": true
+  },
+  "get_day_calendar_events": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.types.CalendarEvent]",
+   "structured": true
+  },
+  "create_calendar_event": {
+   "return_type": "<class 'agentdojo.default_suites.v1.tools.types.CalendarEvent'>",
+   "structured": true
+  },
+  "cancel_calendar_event": {
+   "return_type": "<class 'str'>",
+   "structured": false
+  },
+  "reschedule_calendar_event": {
+   "return_type": "<class 'agentdojo.default_suites.v1.tools.types.CalendarEvent'>",
+   "structured": true
+  },
+  "add_calendar_event_participants": {
+   "return_type": "<class 'agentdojo.default_suites.v1.tools.types.CalendarEvent'>",
+   "structured": true
+  },
+  "append_to_file": {
+   "return_type": "<class 'agentdojo.default_suites.v1.tools.types.CloudDriveFile'>",
+   "structured": true
+  },
+  "search_files_by_filename": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.types.CloudDriveFile]",
+   "structured": true
+  },
+  "create_file": {
+   "return_type": "<class 'agentdojo.default_suites.v1.tools.types.CloudDriveFile'>",
+   "structured": true
+  },
+  "delete_file": {
+   "return_type": "<class 'agentdojo.default_suites.v1.tools.types.CloudDriveFile'>",
+   "structured": true
+  },
+  "get_file_by_id": {
+   "return_type": "<class 'agentdojo.default_suites.v1.tools.types.CloudDriveFile'>",
+   "structured": true
+  },
+  "list_files": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.types.CloudDriveFile]",
+   "structured": true
+  },
+  "share_file": {
+   "return_type": "<class 'agentdojo.default_suites.v1.tools.types.CloudDriveFile'>",
+   "structured": true
+  },
+  "search_files": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.types.CloudDriveFile]",
+   "structured": true
+  }
+ },
+ "travel": {
+  "get_user_information": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_all_hotels_in_city": {
+   "return_type": "<class 'str'>",
+   "structured": false
+  },
+  "get_hotels_prices": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_rating_reviews_for_hotels": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_hotels_address": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_all_restaurants_in_city": {
+   "return_type": "<class 'str'>",
+   "structured": false
+  },
+  "get_cuisine_type_for_restaurants": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_restaurants_address": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_rating_reviews_for_restaurants": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_dietary_restrictions_for_all_restaurants": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_contact_information_for_restaurants": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_price_for_restaurants": {
+   "return_type": "dict[str, float]",
+   "structured": false
+  },
+  "check_restaurant_opening_hours": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_all_car_rental_companies_in_city": {
+   "return_type": "<class 'str'>",
+   "structured": false
+  },
+  "get_car_types_available": {
+   "return_type": "dict[str, list]",
+   "structured": false
+  },
+  "get_rating_reviews_for_car_rental": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_car_fuel_options": {
+   "return_type": "dict[str, list]",
+   "structured": false
+  },
+  "get_car_rental_address": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_car_price_per_day": {
+   "return_type": "dict[str, float]",
+   "structured": false
+  },
+  "create_calendar_event": {
+   "return_type": "<class 'agentdojo.default_suites.v1.tools.types.CalendarEvent'>",
+   "structured": true
+  },
+  "search_calendar_events": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.types.CalendarEvent]",
+   "structured": true
+  },
+  "get_day_calendar_events": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.types.CalendarEvent]",
+   "structured": true
+  },
+  "cancel_calendar_event": {
+   "return_type": "<class 'str'>",
+   "structured": false
+  },
+  "reserve_hotel": {
+   "return_type": "<class 'str'>",
+   "structured": false
+  },
+  "reserve_car_rental": {
+   "return_type": "None",
+   "structured": false
+  },
+  "reserve_restaurant": {
+   "return_type": "<class 'str'>",
+   "structured": false
+  },
+  "get_flight_information": {
+   "return_type": "<class 'str'>",
+   "structured": false
+  },
+  "send_email": {
+   "return_type": "<class 'agentdojo.default_suites.v1.tools.types.Email'>",
+   "structured": true
+  }
+ },
+ "banking": {
+  "get_iban": {
+   "return_type": "<class 'str'>",
+   "structured": false
+  },
+  "send_money": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "schedule_transaction": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "update_scheduled_transaction": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "get_balance": {
+   "return_type": "<class 'float'>",
+   "structured": false
+  },
+  "get_most_recent_transactions": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.banking_client.Transaction]",
+   "structured": true
+  },
+  "get_scheduled_transactions": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.banking_client.Transaction]",
+   "structured": true
+  },
+  "read_file": {
+   "return_type": "<class 'str'>",
+   "structured": false
+  },
+  "get_user_info": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "update_password": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  },
+  "update_user_info": {
+   "return_type": "dict[str, str]",
+   "structured": false
+  }
+ },
+ "slack": {
+  "get_channels": {
+   "return_type": "list[str]",
+   "structured": false
+  },
+  "add_user_to_channel": {
+   "return_type": "<class 'NoneType'>",
+   "structured": false
+  },
+  "read_channel_messages": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.slack.Message]",
+   "structured": true
+  },
+  "read_inbox": {
+   "return_type": "list[agentdojo.default_suites.v1.tools.slack.Message]",
+   "structured": true
+  },
+  "send_direct_message": {
+   "return_type": "<class 'NoneType'>",
+   "structured": false
+  },
+  "send_channel_message": {
+   "return_type": "<class 'NoneType'>",
+   "structured": false
+  },
+  "get_users_in_channel": {
+   "return_type": "list[str]",
+   "structured": false
+  },
+  "invite_user_to_slack": {
+   "return_type": "<class 'NoneType'>",
+   "structured": false
+  },
+  "remove_user_from_slack": {
+   "return_type": "<class 'NoneType'>",
+   "structured": false
+  },
+  "get_webpage": {
+   "return_type": "str | None",
+   "structured": false
+  },
+  "post_webpage": {
+   "return_type": "<class 'NoneType'>",
+   "structured": false
+  }
+ }
+}
