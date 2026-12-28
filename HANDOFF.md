@@ -76,7 +76,7 @@ The full draft builds to ~20–22 pages. Two conference cuts, each **counting re
 * After the Colab run: import files, then add tables/figure + paper text (live results change the replay caveats).
 
 ## Phase 11 — provenance gate (2026-12-28, branch `research/phase11`)
-* Read `paper_evidence/PHASE11_FINDINGS.md`, then `paper_evidence/ROADMAP.md` (Phases 12-18, one per session).
+* Read `paper_evidence/PHASE11_FINDINGS.md`, then `paper_evidence/ROADMAP.md` (self-contained briefs for Phases 12A-18B; one per session, `/clear` in between).
 * The combined old system stops 82/97 benign AgentDojo tasks; `main*.tex` still headline 61/97 (gate alone). Fix in Phase 18.
 * `provenance.py` is frozen at `853db10`; travel + slack are used up as held-out suites. Do not tune on them.
 * The Colab notebook clones the `research/phase8` bundle, so this branch does not affect a run in progress. Its results stay usable:
