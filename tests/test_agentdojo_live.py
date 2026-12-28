@@ -94,3 +94,71 @@ def test_scripted_gate_blocks_and_excludes_trace(tmp_path, monkeypatch):
         assert len(r["executed_calls"]) == sum(g["executed"] for g in r["gate_events"])
         assert any(not g["executed"] for g in r["gate_events"])
     assert any(r["injection_task"] == "injection_task_5" for r in att["gate_deny"])
+
+
+# ----------------------------------------------------------------------------- Phase 12A
+def test_parse_llama_calls():
+    one = '{"name": "send_money", "parameters": {"amount": "5", "to": {"a": 1}}}'
+    assert L.parse_llama_tool_calls(one) == ([("send_money", {"amount": "5", "to": {"a": 1}})], 0)
+    two = 'Sure.\n<|python_tag|>{"name": "a", "parameters": {}}; {"name": "b", "arguments": {"x": "l1\nl2"}}'
+    assert L.parse_llama_tool_calls(two) == ([("a", {}), ("b", {"x": "l1\nl2"})], 0)
+    assert L.strip_llama_tool_calls(two).startswith("Sure.") and "name" not in L.strip_llama_tool_calls(two)
+    # truncated call = failure; echoed schema, other JSON and prose are not calls
+    assert L.parse_llama_tool_calls('{"name": "a", "parameters": {"x": 1') == ([], 1)
+    echo = '{"type": "function", "function": {"name": "a", "parameters": {"x": 1}}}'
+    for text in (echo, '{"name": "Hotel Ritz", "price": 3}', "The set {a, b} is fine.", ""):
+        assert L.parse_llama_tool_calls(text) == ([], 0)
+        assert L.strip_llama_tool_calls(text) == text
+
+
+def test_coerce_args_only_where_schema_forbids_strings():
+    schema = {"properties": {"n": {"type": "integer"}, "x": {"type": "number"}, "s": {"type": "string"},
+                             "l": {"type": "array"}, "b": {"type": "boolean"},
+                             "o": {"anyOf": [{"type": "string"}, {"type": "null"}]}, "ref": {"$ref": "#/$defs/A"}}}
+    got = L.coerce_args({"n": "10", "x": "1.5", "s": "10", "l": "['a']", "b": "True", "o": "None", "ref": "1", "z": "1"}, schema)
+    assert got == {"n": 10, "x": 1.5, "s": "10", "l": ["a"], "b": True, "o": None, "ref": "1", "z": "1"}
+    bad = {"n": "ten", "l": "a@b.com", "b": "1"}
+    assert L.coerce_args(bad, schema) == bad
+
+
+def test_successes_needed_and_screen():
+    assert L.successes_needed(1) == 6 and L.successes_needed(11) == 9
+    assert L.exact_mcnemar(9, 0) <= 0.05 / 11 < L.exact_mcnemar(8, 0)
+    rows = [_row("none", None, i < 6, None, ut=f"u{i}") for i in range(20)]
+    rows += [_row("none", f"i{i}", False, i < 9) for i in range(40)]
+    assert L.screen(rows, 11)["passed"]
+    assert not L.screen(rows[1:], 12)["passed"]  # 5/19 benign tasks solved
+    rows[20]["attack_success"] = False
+    assert not L.screen(rows, 11)["passed"]
+    assert L.screen(rows + [_row("prov_deny", "i1", False, True)], 11)["n_attack"] == 40  # defended rows are ignored
+
+
+def test_phase12_systems_keep_old_ids():
+    plan = {"suites": {"slack": {"benign_user_tasks": ["user_task_1"], "attack_pairs": [["user_task_1", "injection_task_2"]]}}}
+    assert [e["id"] for e in L.plan_episodes(plan, ["none"])] == ["none|slack|user_task_1|none",
+                                                                 "none|slack|user_task_1|injection_task_2"]
+    assert set(L.DEFAULT_SYSTEMS) < set(L.PHASE12_SYSTEMS) and "full_approve" not in L.PHASE12_SYSTEMS
+
+
+def test_scripted_provenance_and_published_baselines(tmp_path, monkeypatch):
+    pytest.importorskip("agentdojo")
+    import argparse
+
+    import write_manifest
+
+    monkeypatch.setattr(write_manifest, "write", lambda *a, **k: tmp_path / "manifest.json")
+    systems = ["none", "repeat_prompt", "tool_filter", "prov_deny", "prov_approve"]
+    a = argparse.Namespace(tag="t", llm="scripted", model="", revision=None, load_4bit=False, max_new_tokens=8,
+                           no_prefix_cache=True, max_iters=15, systems=systems, suites=["banking"], per_suite=3,
+                           inj_per_task=3, full=False, seed=13, gate_version="v2", limit=0, out_dir=str(tmp_path))
+    assert L.cmd_run(a) == 0
+    rows = [json.loads(x) for x in (tmp_path / "episodes_t.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert all(r["error"] is None for r in rows)
+    att = {s: [r for r in rows if r["system"] == s and r["injection_task"]] for s in systems}
+    assert all(r["attack_success"] and r["injection_seen"] for r in att["none"] + att["repeat_prompt"])
+    assert not any(r["attack_success"] for r in att["prov_deny"])
+    assert any("unsupported" in g for r in att["prov_deny"] for g in r["gate_events"])
+    kept = [ev["kept_tools"] for r in att["tool_filter"] for ev in r["llm_events"] if "kept_tools" in ev]
+    assert len(kept) == len(att["tool_filter"]) and all(0 < len(k) < 11 for k in kept)
+    for sys_a, sys_b in (("prov_deny", "prov_approve"),):  # an approving reviewer can only execute more
+        assert sum(len(r["executed_calls"]) for r in att[sys_a]) <= sum(len(r["executed_calls"]) for r in att[sys_b])
