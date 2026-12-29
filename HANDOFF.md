@@ -90,6 +90,14 @@ The full draft builds to ~20–22 pages. Two conference cuts, each **counting re
 * Local runs that need both torch and agentdojo: main venv with `.venv_agentdojo/Lib/site-packages` appended to `sys.path`
   (and `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` for pytest). Scripted full run: split by suite and system, ~0.1 s per episode.
 
+## Phase 12 live run moved to a Mac (2026-12-29; free Colab ran out; prepared, not run)
+* `scripts/setup_mac.sh`, then `notebooks/mac_agentdojo_live_phase12.ipynb` (Apple silicon, >= 16 GB). Runner option `--backend mlx`
+  (`mlx-lm` 0.29.1, 4-bit converted locally from the same pinned revisions). The default `hf` path is unchanged.
+* Same seed, plan, systems and screen rule. Deviation to report: MLX affine 4-bit, not bitsandbytes NF4. Tags
+  `llama3.1-8b-mlx4`, `qwen2.5-7b-mlx4`; the user returns `mac_live12_results.zip` (paths are repo-relative).
+* MLX itself has not been executed (no Mac here): only its cache bookkeeping is tested, with stand-ins. The notebook's
+  pilot compares outputs with and without the KV cache.
+
 ## Open items before submission
 1. **Holm (1979) citation is the single remaining `[UNVERIFIED]` entry** (`holm1979simple`; JSTOR 4615733 did not load,
    no Crossref record). Paste a verified record (JSTOR stable page or the journal issue) and update `paper/references.bib`.

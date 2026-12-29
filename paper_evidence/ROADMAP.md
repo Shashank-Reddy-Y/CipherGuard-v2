@@ -7,7 +7,7 @@
 |---|---|---|---|
 | 11 | Provenance gate, human burden, egress v2.2 | - | DONE (`d2a2b28`) |
 | 12A | Live agent: add new gate + second LLM to the harness | - | DONE (`1288f05`) |
-| 12B | Live agent: import and analyse Colab results | 12A + user's Colab runs | PARTLY: 3B run imported (inconclusive); waiting for `colab_live12_results.zip` |
+| 12B | Live agent: import and analyse Colab results | 12A + user's Colab runs | PARTLY: 3B run imported (inconclusive); waiting for `mac_live12_results.zip` (Mac run) |
 | 13 | Missed budgets + total human burden | - | TODO |
 | 14A | Independent obfuscations + NFKC baseline | - | TODO |
 | 14B | Prompt Guard 2 with Stage 1 | 14A + user's Colab run | TODO |

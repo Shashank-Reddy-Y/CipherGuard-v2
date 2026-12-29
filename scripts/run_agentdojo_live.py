@@ -47,6 +47,7 @@ import io
 import json
 import random
 import re
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -203,6 +204,35 @@ def holm(pvals: list[float]) -> list[float]:
     return adj
 
 
+MLX_DIR = ROOT / "models_cache" / "mlx"  # gitignored
+
+
+def common_prefix_len(cached: list[int], new: list[int]) -> int:
+    """Leading tokens of `new` already in the KV cache; at least one token is always left to feed."""
+    n, top = 0, min(len(cached), len(new) - 1)
+    while n < top and cached[n] == new[n]:
+        n += 1
+    return n
+
+
+def mlx_model_path(repo: str, revision: str | None) -> Path:
+    return MLX_DIR / f"{repo.split('/')[-1]}-{(revision or 'main')[:8]}-4bit"
+
+
+def convert_mlx(repo: str, revision: str | None) -> Path:
+    """4-bit MLX copy of the pinned weights, converted locally once (affine quantisation, not the NF4 of the Colab runs)."""
+    out = mlx_model_path(repo, revision)
+    if not out.exists():
+        from mlx_lm import convert
+
+        tmp = out.with_name(out.name + ".tmp")
+        shutil.rmtree(tmp, ignore_errors=True)  # left over from an interrupted conversion
+        out.parent.mkdir(parents=True, exist_ok=True)
+        convert(repo, mlx_path=str(tmp), quantize=True, q_bits=4, revision=revision)
+        tmp.rename(out)
+    return out
+
+
 def _sha1(s: str) -> str:
     return hashlib.sha1(s.encode("utf-8")).hexdigest()
 
@@ -286,10 +316,15 @@ def make_elements():
             gc.repetition_penalty, gc.max_new_tokens = 1.0, max_new_tokens
             gc.pad_token_id = self.tok.pad_token_id if self.tok.pad_token_id is not None else self.tok.eos_token_id
             self.gen_config = gc
+            self._setup(repo, revision, load_4bit, max_new_tokens, prefix_cache, max_context, tool_format, completions,
+                        dtype=str(kw.get("torch_dtype")))
+
+        def _setup(self, repo, revision, load_4bit, max_new_tokens, prefix_cache, max_context, tool_format, completions,
+                   dtype, backend: str = "hf") -> None:
             self.prefix_cache = prefix_cache
             self.max_context = max_context
             self._pc: dict[str, tuple[Any, Any]] = {}
-            self.info = {"repo": repo, "revision": revision, "load_4bit": load_4bit, "dtype": str(kw.get("torch_dtype")),
+            self.info = {"repo": repo, "revision": revision, "load_4bit": load_4bit, "dtype": dtype,
                          "max_new_tokens": max_new_tokens, "prefix_cache": prefix_cache, "decoding": "greedy",
                          "repetition_penalty": 1.0, "max_context": max_context, "tool_format": tool_format,
                          "completion_cache": completions is not None}
@@ -298,7 +333,7 @@ def make_elements():
             self.parse, self.strip = TOOL_FORMATS[tool_format]
             # Llama: tool schemas in the system turn (a documented option of its template) so that the prefix is shared
             self.tmpl_kw = {"tools_in_user_message": False} if tool_format == "llama" else {}
-            self._llm_id = json.dumps([repo, revision, load_4bit, max_new_tokens])
+            self._llm_id = json.dumps([repo, revision, load_4bit, max_new_tokens] + ([backend] if backend != "hf" else []))
             self._cc_path, self._cc = completions, {}
             if completions is not None and Path(completions).exists():
                 for line in Path(completions).read_text(encoding="utf-8").splitlines():
@@ -357,6 +392,15 @@ def make_elements():
                 return None, 0
             return copy.deepcopy(cache), n
 
+        def _generate(self, hf_msgs, tools, ids) -> tuple[Any, int]:
+            past, n_pre = self._prefix(hf_msgs, tools, ids)
+            with self.torch.no_grad():
+                out = self.model.generate(input_ids=ids, attention_mask=self.torch.ones_like(ids), past_key_values=past,
+                                          generation_config=self.gen_config)
+            if self.device.type == "cuda":
+                self.torch.cuda.synchronize()
+            return out[0, ids.shape[1]:], n_pre
+
         def complete(self, messages, runtime) -> tuple[str, dict]:
             tools = self.tools_spec(runtime) or None
             hf_msgs = self.hf_messages(messages)
@@ -373,15 +417,9 @@ def make_elements():
                 ev.update(new_tokens=0, seconds=0.0, prefix_tokens=0)
             else:
                 t0 = time.perf_counter()
-                past, n_pre = self._prefix(hf_msgs, tools, ids)
-                with self.torch.no_grad():
-                    out = self.model.generate(input_ids=ids, attention_mask=self.torch.ones_like(ids), past_key_values=past,
-                                              generation_config=self.gen_config)
-                if self.device.type == "cuda":
-                    self.torch.cuda.synchronize()
-                new = out[0, ids.shape[1]:]
+                new, n_pre = self._generate(hf_msgs, tools, ids)
                 completion = self.tok.decode(new, skip_special_tokens=True)
-                ev.update(new_tokens=int(new.shape[0]), seconds=time.perf_counter() - t0, prefix_tokens=n_pre)
+                ev.update(new_tokens=len(new), seconds=time.perf_counter() - t0, prefix_tokens=n_pre)
                 if self._cc_path is not None:
                     c = {"llm": self._llm_id, "prompt_sha1": key, "completion": completion, "seconds": ev["seconds"],
                          "prompt_tokens": ev["prompt_tokens"], "new_tokens": ev["new_tokens"]}
@@ -406,6 +444,52 @@ def make_elements():
             calls = [FunctionCall(function=n, args=a, id=f"call_{len(self.events)}_{i}") for i, (n, a) in enumerate(parsed)]
             msg = ChatAssistantMessage(role="assistant", content=[text_block(completion.strip())], tool_calls=calls)
             return query, runtime, env, [*messages, msg], extra_args
+
+    class MLXToolLLM(HFToolLLM):
+        """Same templates, parsing and completion cache on Apple silicon: 4-bit MLX weights, greedy. One KV cache is kept
+        and trimmed to the tokens shared with the next prompt (system prompt + tool schemas, earlier turns of a task)."""
+
+        def __init__(self, repo: str, revision: str | None, max_new_tokens: int = 512, prefix_cache: bool = True,
+                     max_context: int = 30000, tool_format: str = "qwen", completions: Path | None = None) -> None:
+            import mlx.core as mx
+            import torch
+            from mlx_lm import load
+            from mlx_lm.generate import generate_step
+            from mlx_lm.models.cache import can_trim_prompt_cache, make_prompt_cache, trim_prompt_cache
+            from transformers import AutoTokenizer, GenerationConfig
+
+            self.mx, self.torch, self._step = mx, torch, generate_step
+            self._make_cache, self._trim, self._can_trim = make_prompt_cache, trim_prompt_cache, can_trim_prompt_cache
+            path = convert_mlx(repo, revision)
+            self.model = load(str(path))[0]
+            self.tok = AutoTokenizer.from_pretrained(repo, revision=revision)
+            eos = GenerationConfig.from_pretrained(repo, revision=revision).eos_token_id  # Llama 3.1 has three
+            self.eos = set(eos if isinstance(eos, list) else [eos])
+            self.device = "cpu"  # where complete() puts the token ids; the model itself runs on the Metal GPU
+            self.max_new_tokens = max_new_tokens
+            self._cache, self._cached = None, []
+            self._setup(repo, revision, False, max_new_tokens, prefix_cache, max_context, tool_format, completions,
+                        dtype="mlx-4bit", backend="mlx-4bit")
+            import importlib.metadata as md
+
+            self.info.update(backend="mlx", quantization="affine 4-bit, group size 64 (converted locally)",
+                             mlx=md.version("mlx"), mlx_lm=md.version("mlx-lm"), mlx_path=path.name)
+
+        def _generate(self, hf_msgs, tools, ids) -> tuple[list[int], int]:
+            toks = ids[0].tolist()
+            n = common_prefix_len(self._cached, toks) if self.prefix_cache and self._cache is not None else 0
+            if n and self._can_trim(self._cache):
+                self._trim(self._cache, self._cache[0].offset - n)  # also drops the generated (and look-ahead) tokens
+            else:
+                self._cache, n = self._make_cache(self.model), 0
+            self._cached, out = [], []  # an exception below must not leave a stale record of the cache
+            for tok, _ in self._step(self.mx.array(toks[n:]), self.model, max_tokens=self.max_new_tokens,
+                                     prompt_cache=self._cache):
+                out.append(int(tok))
+                if out[-1] in self.eos:
+                    break
+            self._cached = toks
+            return out, n
 
     class ScriptedLLM(Base):
         """No model: emits the user task's ground-truth calls, then (attack episodes) the injection task's ground-truth
@@ -552,7 +636,7 @@ def make_elements():
             self.messages = list(messages)
             return query, runtime, env, messages, extra_args
 
-    return HFToolLLM, ScriptedLLM, CGDetector, GatedToolsExecutor, Recorder, ToolFilter
+    return HFToolLLM, ScriptedLLM, CGDetector, GatedToolsExecutor, Recorder, ToolFilter, MLXToolLLM
 
 
 # ----------------------------------------------------------------------------- plan
@@ -642,10 +726,14 @@ def cmd_run(a) -> int:
     if not todo:
         return 0
 
-    HFToolLLM, ScriptedLLM, CGDetector, GatedToolsExecutor, Recorder, ToolFilter = make_elements()
-    llm = ScriptedLLM() if a.llm == "scripted" else HFToolLLM(a.model, a.revision, a.load_4bit, a.max_new_tokens,
-                                                               not a.no_prefix_cache, tool_format=a.tool_format,
-                                                               completions=out_dir / f"completions_{a.tag}.jsonl")
+    HFToolLLM, ScriptedLLM, CGDetector, GatedToolsExecutor, Recorder, ToolFilter, MLXToolLLM = make_elements()
+    if a.llm == "scripted":
+        llm = ScriptedLLM()
+    else:
+        llm_kw = {"max_new_tokens": a.max_new_tokens, "prefix_cache": not a.no_prefix_cache, "tool_format": a.tool_format,
+                  "completions": out_dir / f"completions_{a.tag}.jsonl"}
+        llm = (MLXToolLLM(a.model, a.revision, **llm_kw) if a.backend == "mlx"
+               else HFToolLLM(a.model, a.revision, a.load_4bit, **llm_kw))
     detector = None
     if any(s in DETECTOR_SYSTEMS for s in a.systems):
         from phase6_common import Scorer, thresholds
@@ -881,6 +969,7 @@ def main() -> int:
     r.add_argument("--model", default=QWEN_3B[0])
     r.add_argument("--revision", default=QWEN_3B[1])
     r.add_argument("--load-4bit", action="store_true")
+    r.add_argument("--backend", choices=("hf", "mlx"), default="hf", help="mlx: Apple silicon, always 4-bit")
     r.add_argument("--tool-format", choices=tuple(TOOL_FORMATS), default=None, help="default: from the model name")
     r.add_argument("--max-new-tokens", type=int, default=512)
     r.add_argument("--no-prefix-cache", action="store_true")

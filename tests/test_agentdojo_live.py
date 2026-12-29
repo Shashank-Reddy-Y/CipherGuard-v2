@@ -162,3 +162,41 @@ def test_scripted_provenance_and_published_baselines(tmp_path, monkeypatch):
     assert len(kept) == len(att["tool_filter"]) and all(0 < len(k) < 11 for k in kept)
     for sys_a, sys_b in (("prov_deny", "prov_approve"),):  # an approving reviewer can only execute more
         assert sum(len(r["executed_calls"]) for r in att[sys_a]) <= sum(len(r["executed_calls"]) for r in att[sys_b])
+
+
+def test_common_prefix_len_leaves_a_token_to_feed():
+    assert L.common_prefix_len([], [1, 2]) == 0
+    assert L.common_prefix_len([1, 2, 9], [1, 2, 3, 4]) == 2
+    assert L.common_prefix_len([1, 2, 3], [1, 2, 3]) == 2
+
+
+def test_mlx_generate_reuses_and_trims_cache():
+    """The cache bookkeeping with stand-ins for MLX (MLX itself only runs on Apple silicon)."""
+    pytest.importorskip("agentdojo")
+    torch = pytest.importorskip("torch")
+    cls = L.make_elements()[-1]
+
+    class Cache:
+        offset = 0
+
+    fed: list[list[int]] = []
+
+    def step(prompt, model, max_tokens, prompt_cache):
+        fed.append(list(prompt))
+        prompt_cache[0].offset += len(prompt)
+        for t in (7, 0, 8):  # 0 is EOS
+            prompt_cache[0].offset += 1
+            yield t, None
+
+    def trim(cache, n):
+        cache[0].offset -= n
+
+    llm = object.__new__(cls)
+    llm.mx = type("MX", (), {"array": staticmethod(list)})
+    llm.model, llm._step, llm._make_cache, llm._trim = None, step, lambda m: [Cache()], trim
+    llm._can_trim = lambda c: True
+    llm.eos, llm.max_new_tokens, llm.prefix_cache, llm._cache, llm._cached = {0}, 512, True, None, []
+    assert llm._generate(None, None, torch.tensor([[1, 2, 3]])) == ([7, 0], 0)
+    assert llm._generate(None, None, torch.tensor([[1, 2, 4, 5]])) == ([7, 0], 2)
+    assert fed == [[1, 2, 3], [4, 5]]
+    assert llm._cache[0].offset == 4 + 2  # prompt + generated, nothing stale

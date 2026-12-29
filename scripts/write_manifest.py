@@ -37,6 +37,11 @@ def hardware() -> dict:
                 ["powershell", "-NoProfile", "-Command", "(Get-CimInstance Win32_Processor).Name"], text=True).strip()
         except Exception:  # noqa: BLE001
             pass
+    if sys.platform == "darwin":
+        try:
+            info["cpu_name"] = subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip()
+        except Exception:  # noqa: BLE001
+            pass
     try:
         import torch
         info["torch"] = torch.__version__
