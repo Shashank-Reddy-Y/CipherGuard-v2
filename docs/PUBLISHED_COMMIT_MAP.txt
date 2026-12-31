@@ -1,0 +1,18 @@
+# Commits on GitHub vs the local originals cited in results/manifests/ (paper files are filtered out of this copy).
+# published original subject
+426e2e1 1025214 Phase 12: run the live AgentDojo runs on Apple silicon (MLX backend, Mac setup script and notebook; no results yet)
+f9e2ad5 63e6baa Phase 12: import first live run (inconclusive), scripted validation of the provenance gate, findings and next-run plan
+3695942 1288f05 Phase 12A: live harness with provenance gate, Llama 3.1 format, published baselines, completion cache and a pre-registered screen
+8a5cc73 86572b3 Roadmap: self-contained phase briefs, one per session
+f3fa78a d2a2b28 Phase 11: held-out provenance gate results, human burden, paired tests, findings and roadmap
+7d2db3e 853db10 Phase 11: provenance gate + egress v2.2, frozen on the design suites (workspace, banking) before the held-out run
+cf14e5b 18f3789 Phase 10: live AgentDojo rollout harness + Colab notebook (no results yet)
+f93a4bd b6bee63 Phase 9 review fixes: name the Presidio slice, correct hit@1 wording, beam-vs-LOO cause, judge subset label, Fig 1/4b redraw, CG-A labels, US spelling
+09a3d0a b2ef233 Phase 9: 6-page and 8-page IEEE versions (refs inside the limit) + one-column supplement with all 23 tables
+fe431b6 0ba2398 Phase 9: draft paper/main.tex (IEEEtran) with generated tables \input directly, plus scripts/audit_paper.py numeric/citation/ref provenance audit (PASS)
+5c961a5 84ebda6 Phase 8 Colab fill: import T4 results (Prompt Guard 2 22M/86M, Qwen2.5-1.5B/3B judges, PIGuard GPU attribution Pareto + batching audit, Qwen2.5-3B downstream); re-analysis (Holm 8->12 per slice family), tables T1-T7 and figures F1-F6 with 0 pending slots, ledger C21-C25
+291e593 6c3e09a Phase 8: reproducible evidence tables (T1-T7) and vector figures (F1-F6) from results/raw, verified references.bib + literature check, claims ledger
+6da57bc ce6f1ac Phase 7 results: component latency, FastAPI gateway c=1/4/8 + RSS, pre/post-fix fuzz & ReDoS report, findings, handoff
+055f2e7 4b06291 Phase 7 bench: measure server process-tree RSS (venv launcher pid was a 10 MB stub); diagnostic scorer-timeout override; Stage-4 tier split
+267a976 bd1f1fb Phase 7: ReDoS-safe exact scanners, fail-closed gate/gateway hardening, systems bench + fuzz harnesses
+a7f3a32 a09af22 Phase 6: agent-state policy-gate replay, Stage 4 ablation, adaptive red-team
