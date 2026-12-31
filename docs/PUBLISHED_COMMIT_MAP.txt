@@ -16,3 +16,4 @@ fe431b6 0ba2398 Phase 9: draft paper/main.tex (IEEEtran) with generated tables \
 055f2e7 4b06291 Phase 7 bench: measure server process-tree RSS (venv launcher pid was a 10 MB stub); diagnostic scorer-timeout override; Stage-4 tier split
 267a976 bd1f1fb Phase 7: ReDoS-safe exact scanners, fail-closed gate/gateway hardening, systems bench + fuzz harnesses
 a7f3a32 a09af22 Phase 6: agent-state policy-gate replay, Stage 4 ablation, adaptive red-team
+19ba6f8 f74fab4 Add LNCS figure script and saved outputs of the earlier local notebook run
